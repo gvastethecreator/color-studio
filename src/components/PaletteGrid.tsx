@@ -75,10 +75,18 @@ export default function PaletteGrid({
 
       switch (event.key) {
         case 'ArrowRight':
-          nextStepIndex = Math.min(stepIndex + 1, stepsCount - 1);
+          if (viewMode === 'rows') {
+            nextStepIndex = Math.min(stepIndex + 1, stepsCount - 1);
+          } else {
+            nextFamilyIndex = Math.min(familyIndex + 1, palettes.length - 1);
+          }
           break;
         case 'ArrowLeft':
-          nextStepIndex = Math.max(stepIndex - 1, 0);
+          if (viewMode === 'rows') {
+            nextStepIndex = Math.max(stepIndex - 1, 0);
+          } else {
+            nextFamilyIndex = Math.max(familyIndex - 1, 0);
+          }
           break;
         case 'ArrowDown':
           if (viewMode === 'rows') {
@@ -355,11 +363,13 @@ function ColumnView({
       <ViewHeader palettes={palettes} colorFormat={colorFormat} />
       <div className="overflow-x-auto pb-2 transition-all duration-300 w-full flex-1 min-h-0">
         <table
-          className="border-collapse w-full"
+          className="grid gap-0.5 w-full h-full"
           aria-label="Generated color palette grid (columns)"
           style={
             {
               '--col-min-width': `${minColWidth}rem`,
+              gridTemplateColumns: `2rem repeat(${palettes.length}, minmax(var(--col-min-width), 1fr))`,
+              gridTemplateRows: `2.25rem repeat(${stepCount}, minmax(1.75rem, 1fr))`,
             } as React.CSSProperties
           }
         >
@@ -424,6 +434,14 @@ function ColumnView({
                   </th>
                   {palettes.map((family, familyIndex) => {
                     const familyStep = family.steps[stepIndex];
+                    if (!familyStep)
+                      return (
+                        <td
+                          key={`${family.id}-${stepIndex}`}
+                          aria-label="No color at this step"
+                          className="relative flex-1 min-h-0"
+                        />
+                      );
                     return (
                       <td key={`${family.id}-${stepIndex}`} className="relative flex-1 min-h-0">
                         <SwatchButton
@@ -510,7 +528,7 @@ function CompactGridView({
                 className="h-6 flex items-center justify-center truncate text-center text-[8.5px] text-muted-foreground shrink-0"
                 title={family.name}
               >
-                {family.name.slice(0, 6)}
+                {family.name}
               </div>
 
               {family.steps.map((familyStep, stepIndex) => {

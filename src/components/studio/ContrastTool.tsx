@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   IconArrowsExchange,
   IconCheck,
@@ -6,9 +7,12 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { ColorField } from '@/components/studio/ColorField';
+import { ContrastMatrix } from '@/components/studio/ContrastMatrix';
+import { PaletteStrip } from '@/components/studio/PaletteStrip';
 import { NumberField, NumberFieldGroup, NumberFieldInput } from '@/components/ui/number-field';
-import { getContrastRatio } from '@/lib/accessibility';
+import { getContrastRatio, getReadableTextColor } from '@/lib/accessibility';
 import { mixHexColors } from '@/lib/studio-color';
+import { suggestContrastColor } from '@/lib/contrast-suggestions';
 import type { ContrastStudioState, MixerStudioState } from '@/types/studio';
 
 interface ContrastToolProps {
@@ -17,6 +21,7 @@ interface ContrastToolProps {
   onContrastChange: (state: ContrastStudioState) => void;
   onMixerChange: (state: MixerStudioState) => void;
   onCopy: (text: string, label: string) => void;
+  paletteColors: string[];
 }
 
 function ResultBadge({ label, pass }: { label: string; pass: boolean }) {
@@ -34,20 +39,25 @@ export function ContrastTool({
   onContrastChange,
   onMixerChange,
   onCopy,
+  paletteColors,
 }: ContrastToolProps) {
   const ratio = getContrastRatio(contrast.foreground, contrast.background);
   const ratioLabel = `${ratio.toFixed(2)}:1`;
-  const mixed = mixHexColors(mixer.start, mixer.end, mixer.amount);
-  const oklabMix = `color-mix(in oklab, ${mixer.start} ${100 - mixer.amount}%, ${mixer.end} ${mixer.amount}%)`;
+  const mixed = mixHexColors(mixer.start, mixer.end, mixer.amount, mixer.space);
+  const mixCss = `color-mix(in ${mixer.space}, ${mixer.start} ${100 - mixer.amount}%, ${mixer.end} ${mixer.amount}%)`;
+  const suggestion = useMemo(
+    () => suggestContrastColor(contrast.foreground, contrast.background),
+    [contrast.foreground, contrast.background],
+  );
 
   return (
     <section className="studio-tool-workspace" aria-labelledby="contrast-title">
       <div className="studio-artifact-panel contrast-artifact-panel">
         <header className="studio-tool-header">
           <div>
-            <p className="studio-eyebrow">Accessibility evidence</p>
+            <p className="studio-eyebrow">04 / Clarity is a color decision</p>
             <h2 id="contrast-title">Contrast + Mix</h2>
-            <p>Test a real foreground pair, then build a deliberate bridge between two colors.</p>
+            <p>Find pairs that read well. Make your palette work for more people.</p>
           </div>
           <span
             className="contrast-ratio-pill"
@@ -110,20 +120,46 @@ export function ContrastTool({
               <p className="studio-eyebrow">Color mixer</p>
               <h3 id="mixer-title">A measured middle</h3>
             </div>
-            <span className="studio-pill">sRGB result</span>
+            <label className="mixer-space">
+              Mix in
+              <select
+                className="studio-select"
+                aria-label="Mix color space"
+                value={mixer.space}
+                onChange={(event) =>
+                  onMixerChange({
+                    ...mixer,
+                    space: event.target.value as MixerStudioState['space'],
+                  })
+                }
+              >
+                <option value="srgb">sRGB</option>
+                <option value="oklab">OKLab</option>
+                <option value="oklch">OKLCH</option>
+              </select>
+            </label>
           </div>
 
           <div
             className="mixer-field"
             style={{ '--mix-start': mixer.start, '--mix-end': mixer.end } as React.CSSProperties}
           >
-            <div className="mixer-color mixer-color-start" style={{ backgroundColor: mixer.start }}>
+            <div
+              className="mixer-color mixer-color-start"
+              style={{ backgroundColor: mixer.start, color: getReadableTextColor(mixer.start) }}
+            >
               <span>{mixer.start}</span>
             </div>
-            <div className="mixer-color mixer-color-result" style={{ backgroundColor: mixed }}>
+            <div
+              className="mixer-color mixer-color-result"
+              style={{ backgroundColor: mixed, color: getReadableTextColor(mixed) }}
+            >
               <span>{mixed}</span>
             </div>
-            <div className="mixer-color mixer-color-end" style={{ backgroundColor: mixer.end }}>
+            <div
+              className="mixer-color mixer-color-end"
+              style={{ backgroundColor: mixer.end, color: getReadableTextColor(mixer.end) }}
+            >
               <span>{mixer.end}</span>
             </div>
           </div>
@@ -174,10 +210,10 @@ export function ContrastTool({
             <button
               type="button"
               className="studio-button"
-              onClick={() => onCopy(oklabMix, 'Oklab color-mix CSS')}
+              onClick={() => onCopy(mixCss, 'Color-mix CSS')}
             >
               <IconDropletHalf2 aria-hidden="true" />
-              Copy Oklab mix
+              Copy mix CSS
             </button>
             <button
               type="button"
@@ -195,6 +231,10 @@ export function ContrastTool({
             </button>
           </div>
         </article>
+        <ContrastMatrix
+          colors={paletteColors}
+          onSelect={(foreground, background) => onContrastChange({ foreground, background })}
+        />
       </div>
 
       <aside className="studio-inspector" aria-label="Contrast and mix controls">
@@ -231,6 +271,39 @@ export function ContrastTool({
           <IconArrowsExchange aria-hidden="true" />
           Swap pair
         </button>
+        {ratio < 4.5 && suggestion && (
+          <div className="contrast-suggestion">
+            <strong>A more readable option</strong>
+            <p>Adjust foreground lightness to reach normal-text AA.</p>
+            <button
+              type="button"
+              className="studio-button studio-button-wide"
+              onClick={() => onContrastChange({ ...contrast, foreground: suggestion })}
+            >
+              <span className="gradient-stop-chip" style={{ backgroundColor: suggestion }} />
+              Use {suggestion}
+              <span>{getContrastRatio(suggestion, contrast.background).toFixed(2)}:1</span>
+            </button>
+          </div>
+        )}
+        <div className="studio-field">
+          <span className="studio-label">Use as foreground</span>
+          <PaletteStrip
+            colors={paletteColors}
+            compact
+            label="Set foreground"
+            onSelect={(foreground) => onContrastChange({ ...contrast, foreground })}
+          />
+        </div>
+        <div className="studio-field">
+          <span className="studio-label">Use as background</span>
+          <PaletteStrip
+            colors={paletteColors}
+            compact
+            label="Set background"
+            onSelect={(background) => onContrastChange({ ...contrast, background })}
+          />
+        </div>
 
         <div className="studio-inspector-divider" />
 
@@ -254,8 +327,8 @@ export function ContrastTool({
         <div className="studio-boundary-note">
           <strong>Truthful interpolation</strong>
           <p>
-            Displayed HEX is a numerical sRGB mix. The copied enhanced expression asks CSS for Oklab
-            interpolation.
+            The result and CSS use your selected color space. HEX exports fit sRGB by reducing
+            chroma when needed; browser gamut mapping can differ.
           </p>
         </div>
       </aside>

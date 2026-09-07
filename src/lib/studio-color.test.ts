@@ -42,3 +42,12 @@ describe('studio color domain', () => {
     expect(generatePaletteCss(['#FF0000', '#00FF00'])).toContain('--color-palette-2: #00FF00;');
   });
 });
+
+it('mixes perceptual spaces numerically and preserves exact endpoints', () => {
+  expect(mixHexColors('#000000', '#FFFFFF', 50, 'oklab')).toBe('#636363');
+  expect(mixHexColors('#FF0000', '#0000FF', 0, 'oklch')).toBe('#FF0000');
+  expect(mixHexColors('#FF0000', '#0000FF', 100, 'oklch')).toBe('#0000FF');
+  expect(mixHexColors('#FF0000', '#0000FF', 50, 'oklch')).not.toBe(
+    mixHexColors('#FF0000', '#0000FF', 50, 'srgb'),
+  );
+});

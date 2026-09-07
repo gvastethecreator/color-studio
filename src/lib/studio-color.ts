@@ -4,10 +4,10 @@ import {
   hexToRgb,
   normalizeHex,
   normalizeHue,
-  oklchToHex,
   rgbToHex,
 } from '@/lib/color-formats';
-import type { HarmonyId, PaletteSize } from '@/types/studio';
+import type { GradientInterpolation, HarmonyId, PaletteSize } from '@/types/studio';
+import { fitOklch } from '@/lib/color-input';
 
 export {
   hexToOklch,
@@ -48,6 +48,12 @@ export const HARMONY_OPTIONS: ReadonlyArray<{
     label: 'Monochromatic',
     shortDescription: 'One hue expressed through lightness and chroma.',
   },
+  {
+    id: 'tetradic',
+    label: 'Tetradic',
+    shortDescription: 'Two complementary pairs, balanced around the wheel.',
+  },
+  { id: 'square', label: 'Square', shortDescription: 'Four hue anchors at equal intervals.' },
 ];
 
 const clamp = (value: number, min: number, max: number): number =>
@@ -58,7 +64,7 @@ export const formatHexAsOklch = (hex: string): string => {
   return formatOklch(color.l, color.c, color.h);
 };
 
-const HARMONY_OFFSETS: Record<HarmonyId, Record<PaletteSize, number[]>> = {
+const HARMONY_OFFSETS: Record<HarmonyId, Partial<Record<PaletteSize, number[]>>> = {
   analogous: {
     5: [-54, -27, 0, 27, 54],
     6: [-60, -36, -12, 12, 36, 60],
@@ -79,21 +85,37 @@ const HARMONY_OFFSETS: Record<HarmonyId, Record<PaletteSize, number[]>> = {
     5: [0, 0, 0, 0, 0],
     6: [0, 0, 0, 0, 0, 0],
   },
+  tetradic: {},
+  square: {},
 };
 
-const LIGHTNESS_OFFSETS: Record<PaletteSize, number[]> = {
+const LIGHTNESS_OFFSETS: Partial<Record<PaletteSize, number[]>> = {
   5: [0.16, 0.08, 0, -0.09, -0.18],
   6: [0.18, 0.11, 0.04, -0.04, -0.12, -0.2],
 };
 
-const CHROMA_FACTORS: Record<PaletteSize, number[]> = {
+const CHROMA_FACTORS: Partial<Record<PaletteSize, number[]>> = {
   5: [0.7, 0.88, 1, 0.92, 0.72],
   6: [0.66, 0.8, 0.96, 1, 0.86, 0.68],
 };
 
-export const getHarmonyHueOffsets = (harmony: HarmonyId, count: PaletteSize): number[] => [
-  ...HARMONY_OFFSETS[harmony][count],
-];
+export const getHarmonyHueOffsets = (harmony: HarmonyId, count: PaletteSize): number[] => {
+  const exact = HARMONY_OFFSETS[harmony][count];
+  if (exact) return [...exact];
+  const anchors: Record<HarmonyId, number[]> = {
+    analogous: [0, -30, 30, -60, 60],
+    complementary: [0, 180],
+    'split-complementary': [0, 150, 210],
+    triadic: [0, 120, 240],
+    monochromatic: [0],
+    tetradic: [0, 60, 180, 240],
+    square: [0, 90, 180, 270],
+  };
+  return Array.from(
+    { length: count },
+    (_, index) => anchors[harmony][index % anchors[harmony].length]!,
+  );
+};
 
 export const generateHarmonyPalette = ({
   seed,
@@ -110,8 +132,12 @@ export const generateHarmonyPalette = ({
 }): string[] => {
   const seedColor = hexToOklch(seed);
   const offsets = getHarmonyHueOffsets(harmony, count);
-  const lightnessOffsets = LIGHTNESS_OFFSETS[count];
-  const chromaFactors = CHROMA_FACTORS[count];
+  const lightnessOffsets =
+    LIGHTNESS_OFFSETS[count] ??
+    Array.from({ length: count }, (_, i) => 0.2 - (0.4 * i) / (count - 1));
+  const chromaFactors =
+    CHROMA_FACTORS[count] ??
+    Array.from({ length: count }, (_, i) => 0.65 + 0.35 * Math.sin((Math.PI * i) / (count - 1)));
 
   let usedSeedSlot = false;
   return offsets.map((offset, index) => {
@@ -121,14 +147,45 @@ export const generateHarmonyPalette = ({
     }
     const resolvedLightness = clamp(lightness + (lightnessOffsets[index] ?? 0), 0.28, 0.92);
     const resolvedChroma = clamp(chroma * (chromaFactors[index] ?? 1), 0.025, 0.29);
-    return oklchToHex(resolvedLightness, resolvedChroma, normalizeHue(seedColor.h + offset));
+    return fitOklch(resolvedLightness, resolvedChroma, normalizeHue(seedColor.h + offset)).hex;
   });
 };
 
-export const mixHexColors = (start: string, end: string, amount: number): string => {
+export const mixHexColors = (
+  start: string,
+  end: string,
+  amount: number,
+  space: GradientInterpolation = 'srgb',
+): string => {
+  const ratio = clamp(amount, 0, 100) / 100;
+  if (ratio === 0) return normalizeHex(start);
+  if (ratio === 1) return normalizeHex(end);
+  if (space !== 'srgb') {
+    const a = hexToOklch(start);
+    const b = hexToOklch(end);
+    const lerp = (x: number, y: number) => x + (y - x) * ratio;
+    if (space === 'oklch') {
+      const h1 = a.c < 0.00001 ? b.h : a.h;
+      const h2 = b.c < 0.00001 ? h1 : b.h;
+      const delta = ((h2 - h1 + 540) % 360) - 180;
+      return fitOklch(lerp(a.l, b.l), lerp(a.c, b.c), h1 + delta * ratio).hex;
+    }
+    const axisA = lerp(
+      a.c * Math.cos((a.h * Math.PI) / 180),
+      b.c * Math.cos((b.h * Math.PI) / 180),
+    );
+    const axisB = lerp(
+      a.c * Math.sin((a.h * Math.PI) / 180),
+      b.c * Math.sin((b.h * Math.PI) / 180),
+    );
+    return fitOklch(
+      lerp(a.l, b.l),
+      Math.hypot(axisA, axisB),
+      (Math.atan2(axisB, axisA) * 180) / Math.PI,
+    ).hex;
+  }
   const startRgb = hexToRgb(start);
   const endRgb = hexToRgb(end);
-  const ratio = clamp(amount, 0, 100) / 100;
   return rgbToHex(
     startRgb.r + (endRgb.r - startRgb.r) * ratio,
     startRgb.g + (endRgb.g - startRgb.g) * ratio,

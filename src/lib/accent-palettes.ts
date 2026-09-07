@@ -97,5 +97,5 @@ export const getNextAccentPalette = (id: AccentPaletteId): AccentPaletteDescript
   return ACCENT_PALETTES[nextIndex]!;
 };
 
-export const isAccentPalette = (value: string): value is AccentPaletteId =>
+export const isAccentPalette = (value: unknown): value is AccentPaletteId =>
   ACCENT_PALETTES.some((palette) => palette.id === value);

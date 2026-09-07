@@ -1,6 +1,7 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { IconBraces, IconCopy, IconGradienter, IconPlus, IconTrash } from '@tabler/icons-react';
 import { ColorField } from '@/components/studio/ColorField';
+import { PaletteStrip } from '@/components/studio/PaletteStrip';
 import { NumberField, NumberFieldGroup, NumberFieldInput } from '@/components/ui/number-field';
 import {
   buildGradientCss,
@@ -15,6 +16,7 @@ interface GradientEditorProps {
   onChange: (state: GradientStudioState) => void;
   onCopy: (text: string, label: string) => void;
   onNotify: StudioNotify;
+  paletteColors: string[];
 }
 
 const TYPE_OPTIONS: Array<{ id: GradientType; label: string }> = [
@@ -23,13 +25,21 @@ const TYPE_OPTIONS: Array<{ id: GradientType; label: string }> = [
   { id: 'conic', label: 'Conic' },
 ];
 
-export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEditorProps) {
+export function GradientEditor({
+  state,
+  onChange,
+  onCopy,
+  onNotify,
+  paletteColors,
+}: GradientEditorProps) {
   const stops = sortGradientStops(state.stops);
   const selectedStop = stops.find((stop) => stop.id === state.selectedStopId) ?? stops[0];
   const compatibleCss = buildGradientCss(state);
   const enhancedCss = buildGradientCss(state, true);
   const [previewEnhanced, setPreviewEnhanced] = useState(state.interpolation !== 'srgb');
   const stateRef = useRef(state);
+  const dragCleanup = useRef<(() => void) | null>(null);
+  useEffect(() => () => dragCleanup.current?.(), []);
   stateRef.current = state;
   const previewCss = buildGradientCss(state, previewEnhanced);
   const canAdd = stops.length < 8;
@@ -48,7 +58,9 @@ export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEd
   const dragStop = (event: PointerEvent<HTMLButtonElement>, stopId: string) => {
     const track = event.currentTarget.parentElement;
     if (!track) return;
+    dragCleanup.current?.();
     event.preventDefault();
+    event.currentTarget.focus();
     event.currentTarget.setPointerCapture(event.pointerId);
     const handle = event.currentTarget;
     const updateFromClientX = (clientX: number) => {
@@ -66,14 +78,20 @@ export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEd
       });
     };
     updateFromClientX(event.clientX);
-    const onMove = (moveEvent: PointerEvent) => updateFromClientX(moveEvent.clientX);
+    const onMove = (moveEvent: globalThis.PointerEvent) => updateFromClientX(moveEvent.clientX);
     const onUp = () => {
-      handle.releasePointerCapture(event.pointerId);
       handle.removeEventListener('pointermove', onMove);
       handle.removeEventListener('pointerup', onUp);
+      handle.removeEventListener('pointercancel', onUp);
+      handle.removeEventListener('lostpointercapture', onUp);
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+      dragCleanup.current = null;
     };
+    dragCleanup.current = onUp;
     handle.addEventListener('pointermove', onMove);
     handle.addEventListener('pointerup', onUp);
+    handle.addEventListener('pointercancel', onUp);
+    handle.addEventListener('lostpointercapture', onUp);
   };
 
   const addStop = () => {
@@ -113,9 +131,9 @@ export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEd
       <div className="studio-artifact-panel gradient-artifact-panel">
         <header className="studio-tool-header">
           <div>
-            <p className="studio-eyebrow">Multi-stop field</p>
+            <p className="studio-eyebrow">02 / Somewhere between colors</p>
             <h2 id="gradient-title">Gradient Lab</h2>
-            <p>Compose real CSS geometry with ordered, editable color stops.</p>
+            <p>Find the perfect transition. Shape it, move it, make it flow.</p>
           </div>
           <div className="studio-header-actions">
             <span className="studio-pill">{stops.length} stops</span>
@@ -139,7 +157,6 @@ export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEd
               role="img"
               aria-label={`${state.type} gradient preview with ${stops.length} color stops`}
             />
-            <div className="gradient-preview-grid" aria-hidden="true" />
             <span className="gradient-preview-type">
               <IconGradienter aria-hidden="true" />
               {state.type} · {previewEnhanced ? state.interpolation : 'hex'}
@@ -181,6 +198,31 @@ export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEd
                 aria-label={`Select stop ${index + 1}, ${stop.color} at ${stop.position}%`}
                 aria-pressed={stop.id === selectedStop?.id}
                 onPointerDown={(event) => dragStop(event, stop.id)}
+                onClick={() => onChange({ ...stateRef.current, selectedStopId: stop.id })}
+                onKeyDown={(event) => {
+                  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                  event.preventDefault();
+                  const amount = event.shiftKey ? 10 : 1;
+                  const position =
+                    event.key === 'Home'
+                      ? 0
+                      : event.key === 'End'
+                        ? 100
+                        : Math.max(
+                            0,
+                            Math.min(
+                              100,
+                              stop.position + (event.key === 'ArrowRight' ? amount : -amount),
+                            ),
+                          );
+                  onChange({
+                    ...state,
+                    selectedStopId: stop.id,
+                    stops: state.stops.map((item) =>
+                      item.id === stop.id ? { ...item, position } : item,
+                    ),
+                  });
+                }}
               >
                 <span>{stop.position}</span>
               </button>
@@ -331,6 +373,44 @@ export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEd
         </div>
 
         <div className="studio-inspector-divider" />
+        <div className="studio-field">
+          <span className="studio-label">Use a palette color</span>
+          <PaletteStrip
+            colors={paletteColors}
+            compact
+            label="Use gradient color"
+            onSelect={(color) => updateStop({ color })}
+          />
+        </div>
+        <div className="studio-inline-actions">
+          <button
+            type="button"
+            className="studio-button"
+            onClick={() =>
+              onChange({
+                ...state,
+                stops: state.stops.map((stop) => ({ ...stop, position: 100 - stop.position })),
+              })
+            }
+          >
+            Reverse
+          </button>
+          <button
+            type="button"
+            className="studio-button"
+            onClick={() =>
+              onChange({
+                ...state,
+                stops: stops.map((stop, index) => ({
+                  ...stop,
+                  position: Math.round((index * 100) / (stops.length - 1)),
+                })),
+              })
+            }
+          >
+            Even spacing
+          </button>
+        </div>
 
         {selectedStop && (
           <>
@@ -397,7 +477,10 @@ export function GradientEditor({ state, onChange, onCopy, onNotify }: GradientEd
 
         <div className="studio-boundary-note">
           <strong>Stop limits: 2–8</strong>
-          <p>Equal positions are preserved, so hard transitions remain valid CSS.</p>
+          <p>
+            Drag stops or use arrow keys to move them. Hold Shift for 10% steps. Equal positions
+            create hard transitions.
+          </p>
         </div>
       </aside>
     </section>

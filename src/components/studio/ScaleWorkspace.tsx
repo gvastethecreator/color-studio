@@ -22,6 +22,7 @@ interface ScaleWorkspaceProps {
   onRemovePreset: (presetId: string) => void;
   onNotify: StudioNotify;
   onTestInContrast: (color: string) => void;
+  onUsePalette: (colors: string[], name: string) => void;
 }
 
 export function ScaleWorkspace({
@@ -33,6 +34,7 @@ export function ScaleWorkspace({
   onRemovePreset,
   onNotify,
   onTestInContrast,
+  onUsePalette,
 }: ScaleWorkspaceProps) {
   const [activeView, setActiveView] = useState<'palette' | 'preview'>('palette');
   const [paletteView, setPaletteView] = useState<PaletteViewMode>('rows');
@@ -63,7 +65,11 @@ export function ScaleWorkspace({
 
   const resetScaleSettings = () => {
     const previous = settings;
-    setSettings(createDefaultSettings());
+    setSettings({
+      ...createDefaultSettings(),
+      theme: settings.theme,
+      accentPalette: settings.accentPalette,
+    });
     onNotify('Scale settings reset.', { undo: () => setSettings(previous) });
   };
 
@@ -90,10 +96,22 @@ export function ScaleWorkspace({
       <div className="scale-canvas">
         <header className="scale-toolbar">
           <div>
-            <p className="studio-eyebrow">Token system</p>
+            <p className="studio-eyebrow">03 / A system of possibilities</p>
             <h2 id="scale-title">Scale Lab</h2>
           </div>
           <div className="scale-toolbar-actions">
+            <button
+              type="button"
+              className="studio-button"
+              onClick={() =>
+                onUsePalette(
+                  activeFamily.steps.map((step) => step.hex).slice(0, 12),
+                  activeFamily.name,
+                )
+              }
+            >
+              Edit as palette
+            </button>
             <div className="studio-segmented scale-view-switcher" aria-label="Scale content view">
               <button
                 type="button"

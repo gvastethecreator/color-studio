@@ -3,6 +3,10 @@ import {
   IconContrast2,
   IconGradienter,
   IconRulerMeasure,
+  IconLayout,
+  IconPhoto,
+  IconBooks,
+  IconArrowUpRight,
 } from '@tabler/icons-react';
 import type { StudioToolId } from '@/types/studio';
 
@@ -12,41 +16,32 @@ const TOOLS: Array<{
   description: string;
   icon: typeof IconColorSwatch;
 }> = [
-  {
-    id: 'palette',
-    label: 'Palette',
-    description: '5–6 color harmonies',
-    icon: IconColorSwatch,
-  },
+  { id: 'palette', label: 'Palette', description: 'Compose & explore', icon: IconColorSwatch },
   {
     id: 'gradient',
     label: 'Gradient',
-    description: 'Multi-stop CSS fields',
+    description: 'Blend the possibilities',
     icon: IconGradienter,
   },
-  {
-    id: 'scale',
-    label: 'Scale',
-    description: 'OKLCH token systems',
-    icon: IconRulerMeasure,
-  },
-  {
-    id: 'contrast',
-    label: 'Contrast',
-    description: 'WCAG + color mix',
-    icon: IconContrast2,
-  },
+  { id: 'scale', label: 'Scale', description: 'Build a color system', icon: IconRulerMeasure },
+  { id: 'contrast', label: 'Contrast', description: 'Make it accessible', icon: IconContrast2 },
+  { id: 'playground', label: 'Playground', description: 'See it in the world', icon: IconLayout },
+  { id: 'image', label: 'Image', description: 'Find colors in a picture', icon: IconPhoto },
+  { id: 'library', label: 'Library', description: 'Keep your favorites', icon: IconBooks },
 ];
 
-interface StudioNavigationProps {
+export function StudioNavigation({
+  activeTool,
+  onChange,
+  libraryCount,
+}: {
   activeTool: StudioToolId;
   onChange: (tool: StudioToolId) => void;
-}
-
-export function StudioNavigation({ activeTool, onChange }: StudioNavigationProps) {
+  libraryCount: number;
+}) {
   return (
     <nav className="studio-tool-rail" aria-label="Color tools">
-      <p className="studio-rail-label">Tools</p>
+      <p className="studio-rail-label">YOUR WORKBENCH</p>
       <div className="studio-tool-list">
         {TOOLS.map((tool, index) => {
           const Icon = tool.icon;
@@ -66,19 +61,39 @@ export function StudioNavigation({ activeTool, onChange }: StudioNavigationProps
                 <Icon />
               </span>
               <span className="studio-tool-copy">
-                <strong>{tool.label}</strong>
+                <strong>
+                  {tool.label}
+                  {tool.id === 'library' && libraryCount > 0 && (
+                    <span className="studio-nav-count">{libraryCount}</span>
+                  )}
+                </strong>
                 <small>{tool.description}</small>
               </span>
+              <kbd>{index + 1}</kbd>
             </button>
           );
         })}
       </div>
-
+      <div className="studio-rail-inspiration">
+        <div className="studio-rail-color-art" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <strong>
+          A little curiosity
+          <br />
+          goes a long way.
+        </strong>
+        <button type="button" onClick={() => onChange('library')}>
+          Find a direction
+          <IconArrowUpRight />
+        </button>
+      </div>
       <div className="studio-rail-note">
         <span className="studio-status-dot" aria-hidden="true" />
         <span>
-          Saved locally
-          <small>Private to this browser</small>
+          Local by design<small>Your colors stay with you.</small>
         </span>
       </div>
     </nav>

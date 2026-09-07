@@ -41,44 +41,47 @@ describe('PaletteGrid', () => {
     });
   });
 
-  it('permite navegación por teclado entre swatches y familias', async () => {
-    const palettes = generatePalettes(createDefaultSettings()).slice(0, 2);
-    const onSelectFamily = vi.fn();
-    const onNotify = vi.fn();
-    const onCopySwatch = vi.fn();
+  it.each(['rows', 'columns'] as const)(
+    'moves focus in the visual direction in %s view',
+    async (viewMode) => {
+      const palettes = generatePalettes(createDefaultSettings()).slice(0, 2);
+      const onSelectFamily = vi.fn();
+      const onNotify = vi.fn();
+      const onCopySwatch = vi.fn();
 
-    render(
-      <TooltipProvider delay={60_000}>
-        <PaletteGrid
-          palettes={palettes}
-          colorFormat="oklch"
-          onSelectFamily={onSelectFamily}
-          selectedFamilyId={palettes[0]!.id}
-          onNotify={onNotify}
-          copiedSwatchId={null}
-          onCopySwatch={onCopySwatch}
-          viewMode="rows"
-        />
-      </TooltipProvider>,
-    );
+      render(
+        <TooltipProvider delay={60_000}>
+          <PaletteGrid
+            palettes={palettes}
+            colorFormat="oklch"
+            onSelectFamily={onSelectFamily}
+            selectedFamilyId={palettes[0]!.id}
+            onNotify={onNotify}
+            copiedSwatchId={null}
+            onCopySwatch={onCopySwatch}
+            viewMode={viewMode}
+          />
+        </TooltipProvider>,
+      );
 
-    const firstSwatch = screen.getByRole('button', {
-      name: /copy flamingo step 1/i,
-    });
+      const firstSwatch = screen.getByRole('button', {
+        name: /copy flamingo step 1/i,
+      });
 
-    act(() => firstSwatch.focus());
-    fireEvent.keyDown(firstSwatch, { key: 'ArrowRight' });
+      act(() => firstSwatch.focus());
+      fireEvent.keyDown(firstSwatch, { key: viewMode === 'rows' ? 'ArrowRight' : 'ArrowDown' });
 
-    await waitFor(() => {
-      expect(screen.getByRole('button', { name: /copy flamingo step 2/i })).toHaveFocus();
-    });
+      await waitFor(() => {
+        expect(screen.getByRole('button', { name: /copy flamingo step 2/i })).toHaveFocus();
+      });
 
-    fireEvent.keyDown(screen.getByRole('button', { name: /copy flamingo step 2/i }), {
-      key: 'ArrowDown',
-    });
+      fireEvent.keyDown(screen.getByRole('button', { name: /copy flamingo step 2/i }), {
+        key: viewMode === 'rows' ? 'ArrowDown' : 'ArrowRight',
+      });
 
-    await waitFor(() => {
-      expect(screen.getByRole('button', { name: /copy pink step 2/i })).toHaveFocus();
-    });
-  });
+      await waitFor(() => {
+        expect(screen.getByRole('button', { name: /copy pink step 2/i })).toHaveFocus();
+      });
+    },
+  );
 });

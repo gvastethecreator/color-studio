@@ -1,5 +1,6 @@
 import { generateHarmonyPalette, isValidHex, normalizeHex } from '@/lib/studio-color';
 import { isRecord, readLocalJson, writeLocalJson, type StoredRead } from '@/lib/persist';
+import { createThemeRoles, paletteSize, MAX_SAVED_PALETTES } from '@/lib/palette-workflow';
 import type {
   GradientInterpolation,
   GradientStudioState,
@@ -9,6 +10,9 @@ import type {
   PaletteSize,
   StudioState,
   StudioToolId,
+  SavedPalette,
+  ThemeRole,
+  VisionMode,
 } from '@/types/studio';
 
 export const STUDIO_STORAGE_KEY = 'color-studio.workbench.v1';
@@ -20,8 +24,18 @@ const HARMONIES: HarmonyId[] = [
   'split-complementary',
   'triadic',
   'monochromatic',
+  'tetradic',
+  'square',
 ];
-const TOOLS: StudioToolId[] = ['palette', 'gradient', 'scale', 'contrast'];
+const TOOLS: StudioToolId[] = [
+  'palette',
+  'gradient',
+  'scale',
+  'contrast',
+  'playground',
+  'image',
+  'library',
+];
 const GRADIENT_TYPES: GradientType[] = ['linear', 'radial', 'conic'];
 const INTERPOLATIONS: GradientInterpolation[] = ['srgb', 'oklab', 'oklch'];
 
@@ -34,7 +48,7 @@ const known = <T extends string>(value: unknown, options: T[], fallback: T): T =
   typeof value === 'string' && options.includes(value as T) ? (value as T) : fallback;
 
 export const createDefaultStudioState = (): StudioState => {
-  const palette: Omit<PaletteComposerState, 'colors'> = {
+  const palette: Omit<PaletteComposerState, 'colors' | 'locked'> = {
     seed: '#6D5DFC',
     harmony: 'split-complementary',
     count: 5,
@@ -44,10 +58,12 @@ export const createDefaultStudioState = (): StudioState => {
 
   return {
     version: 1,
+    name: 'Untitled palette',
     activeTool: 'palette',
     palette: {
       ...palette,
       colors: generateHarmonyPalette(palette),
+      locked: Array.from({ length: palette.count }, () => false),
     },
     gradient: {
       type: 'linear',
@@ -65,16 +81,24 @@ export const createDefaultStudioState = (): StudioState => {
       background: '#25212D',
     },
     mixer: {
+      space: 'srgb',
       start: '#FF7A59',
       end: '#6D5DFC',
       amount: 50,
     },
+    playground: {
+      roles: createThemeRoles(['#6D5DFC', '#D1C8FF', '#FFB98E']),
+      template: 'interface',
+      radius: 16,
+      vision: 'normal',
+    },
+    library: [],
   };
 };
 
 const parsePalette = (value: unknown, defaults: PaletteComposerState): PaletteComposerState => {
   if (!isRecord(value)) return defaults;
-  const count: PaletteSize = value.count === 6 ? 6 : 5;
+  const count: PaletteSize = paletteSize(finite(value.count, defaults.count, 2, 12));
   const seed =
     typeof value.seed === 'string' && isValidHex(value.seed)
       ? normalizeHex(value.seed)
@@ -92,7 +116,40 @@ const parsePalette = (value: unknown, defaults: PaletteComposerState): PaletteCo
   return {
     ...base,
     colors: colors.length === count ? colors : generateHarmonyPalette(base),
+    locked: Array.from(
+      { length: count },
+      (_, index) => Array.isArray(value.locked) && value.locked[index] === true,
+    ),
   };
+};
+
+const parseLibrary = (value: unknown): SavedPalette[] => {
+  if (!Array.isArray(value)) return [];
+  const ids = new Set<string>();
+  return value.slice(0, MAX_SAVED_PALETTES).flatMap((entry) => {
+    if (
+      !isRecord(entry) ||
+      typeof entry.id !== 'string' ||
+      !entry.id ||
+      ids.has(entry.id) ||
+      typeof entry.name !== 'string' ||
+      !Array.isArray(entry.colors) ||
+      entry.colors.length < 2 ||
+      entry.colors.length > 12 ||
+      !entry.colors.every((c) => typeof c === 'string' && isValidHex(c))
+    )
+      return [];
+    ids.add(entry.id);
+    return [
+      {
+        id: entry.id.slice(0, 120),
+        name: entry.name.trim().slice(0, 80) || 'Untitled palette',
+        colors: entry.colors.map((c) => normalizeHex(c as string)),
+        favorite: entry.favorite === true,
+        createdAt: typeof entry.createdAt === 'string' ? entry.createdAt.slice(0, 40) : '',
+      },
+    ];
+  });
 };
 
 const parseGradient = (value: unknown, defaults: GradientStudioState): GradientStudioState => {
@@ -138,22 +195,24 @@ const parseGradient = (value: unknown, defaults: GradientStudioState): GradientS
   };
 };
 
-export const readStoredStudioStateWithStatus = (): StoredRead<StudioState> => {
+export const parseStudioState = (value: unknown): StoredRead<StudioState> => {
   const defaults = createDefaultStudioState();
-  const stored = readLocalJson(STUDIO_STORAGE_KEY);
-  if (stored.discarded) return { value: defaults, discarded: true };
-  if (stored.value === null) return { value: defaults, discarded: false };
-
+  if (value === null) return { value: defaults, discarded: false };
   try {
-    const value = stored.value;
     if (!isRecord(value)) return { value: defaults, discarded: true };
 
     const contrast = isRecord(value.contrast) ? value.contrast : {};
     const mixer = isRecord(value.mixer) ? value.mixer : {};
+    const playground = isRecord(value.playground) ? value.playground : {};
+    const roles = isRecord(playground.roles) ? playground.roles : {};
 
     return {
       value: {
         version: 1,
+        name:
+          typeof value.name === 'string'
+            ? value.name.trim().slice(0, 80) || 'Untitled palette'
+            : defaults.name,
         activeTool: known(value.activeTool, TOOLS, defaults.activeTool),
         palette: parsePalette(value.palette, defaults.palette),
         gradient: parseGradient(value.gradient, defaults.gradient),
@@ -168,6 +227,7 @@ export const readStoredStudioStateWithStatus = (): StoredRead<StudioState> => {
               : defaults.contrast.background,
         },
         mixer: {
+          space: known(mixer.space, INTERPOLATIONS, defaults.mixer.space),
           start:
             typeof mixer.start === 'string' && isValidHex(mixer.start)
               ? normalizeHex(mixer.start)
@@ -178,6 +238,28 @@ export const readStoredStudioStateWithStatus = (): StoredRead<StudioState> => {
               : defaults.mixer.end,
           amount: finite(mixer.amount, defaults.mixer.amount, 0, 100),
         },
+        playground: {
+          roles: Object.fromEntries(
+            Object.entries(defaults.playground.roles).map(([role, fallback]) => [
+              role,
+              typeof roles[role] === 'string' && isValidHex(roles[role])
+                ? normalizeHex(roles[role])
+                : fallback,
+            ]),
+          ) as Record<ThemeRole, string>,
+          template: known(
+            playground.template,
+            ['interface', 'editorial', 'poster'],
+            defaults.playground.template,
+          ),
+          radius: finite(playground.radius, 16, 0, 32),
+          vision: known<VisionMode>(
+            playground.vision,
+            ['normal', 'protanopia', 'deuteranopia', 'tritanopia', 'grayscale'],
+            'normal',
+          ),
+        },
+        library: parseLibrary(value.library),
       },
       discarded: false,
     };
@@ -186,8 +268,15 @@ export const readStoredStudioStateWithStatus = (): StoredRead<StudioState> => {
   }
 };
 
+export const readStoredStudioStateWithStatus = (): StoredRead<StudioState> => {
+  const stored = readLocalJson(STUDIO_STORAGE_KEY);
+  return stored.discarded
+    ? { value: createDefaultStudioState(), discarded: true }
+    : parseStudioState(stored.value);
+};
+
 export const readStoredStudioState = (): StudioState => readStoredStudioStateWithStatus().value;
 
-export const writeStoredStudioState = (state: StudioState): void => {
-  writeLocalJson(STUDIO_STORAGE_KEY, state);
+export const writeStoredStudioState = (state: StudioState): boolean => {
+  return writeLocalJson(STUDIO_STORAGE_KEY, state);
 };

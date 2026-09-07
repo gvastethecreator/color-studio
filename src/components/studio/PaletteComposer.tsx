@@ -8,18 +8,35 @@ import {
   IconRefresh,
   IconSparkles,
   IconTargetArrow,
+  IconLock,
+  IconLockOpen,
+  IconArrowLeft,
+  IconArrowRight,
+  IconTrash,
+  IconPlus,
+  IconArrowsShuffle,
+  IconLayout,
+  IconRulerMeasure,
 } from '@tabler/icons-react';
 import { NumberField, NumberFieldGroup, NumberFieldInput } from '@/components/ui/number-field';
-import { getReadableTextColor } from '@/lib/accessibility';
+import { getContrastRatio, getReadableTextColor } from '@/lib/accessibility';
 import {
   formatHexAsOklch,
-  generateHarmonyPalette,
   generatePaletteCss,
   generatePaletteJson,
   HARMONY_OPTIONS,
   normalizeHex,
 } from '@/lib/studio-color';
 import { ColorField } from '@/components/studio/ColorField';
+import { ColorInspector } from '@/components/studio/ColorInspector';
+import {
+  createThemeRoles,
+  movePaletteColor,
+  paletteSize,
+  randomizePalette,
+  regeneratePalette,
+  resizePalette,
+} from '@/lib/palette-workflow';
 import type { PaletteComposerState, StudioNotify } from '@/types/studio';
 
 interface PaletteComposerProps {
@@ -29,6 +46,9 @@ interface PaletteComposerProps {
   onTestInContrast?: (color: string) => void;
   onAddToGradient?: (color: string) => void;
   onNotify?: StudioNotify;
+  onPlayground: () => void;
+  onBuildScale: () => void;
+  onBuildGradient: () => void;
 }
 
 export function PaletteComposer({
@@ -38,9 +58,13 @@ export function PaletteComposer({
   onTestInContrast,
   onAddToGradient,
   onNotify,
+  onPlayground,
+  onBuildScale,
+  onBuildGradient,
 }: PaletteComposerProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selectedColor = state.colors[selectedIndex] ?? state.colors[0] ?? state.seed;
+  const roles = createThemeRoles(state.colors);
   const harmony = useMemo(
     () => HARMONY_OPTIONS.find((option) => option.id === state.harmony) ?? HARMONY_OPTIONS[0]!,
     [state.harmony],
@@ -51,20 +75,35 @@ export function PaletteComposer({
   }, [selectedIndex, state.colors.length]);
 
   const regenerate = (patch: Partial<PaletteComposerState> = {}) => {
-    const next = { ...state, ...patch };
-    onChange({
-      ...next,
-      colors: generateHarmonyPalette(next),
-    });
+    onChange(regeneratePalette(state, patch));
   };
 
   const generate = () => {
     const previous = state;
+    onChange(regeneratePalette(state));
+    onNotify?.('Palette generated.', { undo: () => onChange(previous) });
+  };
+
+  const toggleLock = (index: number) =>
     onChange({
       ...state,
-      colors: generateHarmonyPalette(state),
+      locked: state.locked.map((locked, i) => (i === index ? !locked : locked)),
     });
-    onNotify?.('Palette generated.', { undo: () => onChange(previous) });
+  const moveColor = (direction: number) => {
+    const nextIndex = selectedIndex + direction;
+    if (nextIndex < 0 || nextIndex >= state.count) return;
+    onChange(movePaletteColor(state, selectedIndex, nextIndex));
+    setSelectedIndex(nextIndex);
+  };
+  const removeColor = () => {
+    if (state.count <= 2) return;
+    onChange({
+      ...state,
+      count: paletteSize(state.count - 1),
+      colors: state.colors.filter((_, i) => i !== selectedIndex),
+      locked: state.locked.filter((_, i) => i !== selectedIndex),
+    });
+    setSelectedIndex(Math.max(0, selectedIndex - 1));
   };
 
   const updateSelectedColor = (color: string) => {
@@ -93,8 +132,9 @@ export function PaletteComposer({
     }
     event.preventDefault();
     setSelectedIndex(nextIndex);
-    const buttons =
-      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('.chromatic-swatch');
+    const buttons = event.currentTarget
+      .closest('.chromatic-spine')
+      ?.querySelectorAll<HTMLButtonElement>('.chromatic-swatch');
     buttons?.[nextIndex]?.focus();
   };
 
@@ -103,18 +143,26 @@ export function PaletteComposer({
       <div className="studio-artifact-panel palette-artifact-panel">
         <header className="studio-tool-header">
           <div>
-            <p className="studio-eyebrow">Harmony engine</p>
+            <p className="studio-eyebrow">01 / Make something colorful</p>
             <h2 id="palette-title">Palette Composer</h2>
-            <p>
-              Build a small color system from one seed. Every result stays editable and copyable.
-            </p>
+            <p>Find a direction. Keep what works. Make every color yours.</p>
           </div>
           <div className="studio-header-actions">
-            <span className="studio-pill">{state.count} colors</span>
+            <button
+              className="studio-button"
+              type="button"
+              onClick={() => onChange(randomizePalette(state))}
+              disabled={state.locked.every(Boolean)}
+              title="Shuffle unlocked colors. Shortcut: Space outside controls."
+            >
+              <IconArrowsShuffle aria-hidden="true" />
+              Shuffle
+            </button>
             <button
               className="studio-button studio-button-primary"
               type="button"
               onClick={generate}
+              disabled={state.locked.every(Boolean)}
             >
               <IconRefresh aria-hidden="true" />
               Generate
@@ -123,33 +171,47 @@ export function PaletteComposer({
         </header>
 
         <div className="palette-stage" aria-label="Generated palette">
-          <div className="palette-stage-orbit" aria-hidden="true" />
           <div
             className="chromatic-spine"
-            style={{ '--swatch-count': state.count } as React.CSSProperties}
+            style={
+              {
+                '--swatch-count': state.count > 6 ? Math.ceil(state.count / 2) : state.count,
+              } as React.CSSProperties
+            }
           >
             {state.colors.map((color, index) => {
               const active = index === selectedIndex;
               return (
-                <button
-                  key={`${index}-${color}`}
-                  className="chromatic-swatch"
-                  type="button"
-                  data-active={active || undefined}
-                  style={{
-                    backgroundColor: color,
-                    color: getReadableTextColor(color),
-                  }}
-                  aria-pressed={active}
-                  aria-label={`Select palette color ${index + 1}: ${color}`}
-                  onClick={() => setSelectedIndex(index)}
-                  onKeyDown={(event) => moveSelection(event, index)}
-                >
-                  <span className="chromatic-swatch-index">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="chromatic-swatch-value">{color}</span>
-                </button>
+                <div className="palette-swatch-cell" key={index} data-active={active || undefined}>
+                  <button
+                    className="chromatic-swatch"
+                    type="button"
+                    data-active={active || undefined}
+                    style={{
+                      backgroundColor: color,
+                      color: getReadableTextColor(color),
+                    }}
+                    aria-pressed={active}
+                    aria-label={`Select palette color ${index + 1}: ${color}`}
+                    onClick={() => setSelectedIndex(index)}
+                    onKeyDown={(event) => moveSelection(event, index)}
+                  >
+                    <span className="chromatic-swatch-index">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="chromatic-swatch-value">{color}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="palette-lock-button"
+                    style={{ color: getReadableTextColor(color) }}
+                    aria-label={`${state.locked[index] ? 'Unlock' : 'Lock'} color ${index + 1}`}
+                    aria-pressed={state.locked[index]}
+                    onClick={() => toggleLock(index)}
+                  >
+                    {state.locked[index] ? <IconLock /> : <IconLockOpen />}
+                  </button>
+                </div>
               );
             })}
           </div>
@@ -159,8 +221,27 @@ export function PaletteComposer({
               <IconSparkles aria-hidden="true" />
               {harmony.label}
             </span>
-            <p>{harmony.shortDescription}</p>
+            <p>
+              {state.count} colors · {state.locked.filter(Boolean).length} locked <kbd>Space</kbd>{' '}
+              to explore
+            </p>
           </div>
+        </div>
+
+        <div className="palette-workflow-actions">
+          <button type="button" className="studio-button" onClick={onPlayground}>
+            <IconLayout />
+            Open playground
+            <IconArrowRight />
+          </button>
+          <button type="button" className="studio-button" onClick={onBuildScale}>
+            <IconRulerMeasure />
+            Build scales
+          </button>
+          <button type="button" className="studio-button" onClick={onBuildGradient}>
+            <IconGradienter />
+            Create gradient
+          </button>
         </div>
 
         <div className="palette-detail-grid">
@@ -169,25 +250,28 @@ export function PaletteComposer({
             <div
               className="role-preview-surface"
               style={{
-                backgroundColor: state.colors[0],
-                color: getReadableTextColor(state.colors[0] ?? '#000000'),
+                backgroundColor: roles.background,
+                color: roles.text,
               }}
             >
-              <span>Canvas</span>
-              <strong style={{ color: state.colors[2] }}>Color decisions, visible.</strong>
+              <span>In good company</span>
+              <strong>
+                A little color.
+                <br />A lot of possibility.
+              </strong>
               <span
                 className="role-preview-action"
                 aria-hidden="true"
                 style={{
-                  backgroundColor: state.colors[state.colors.length - 1],
-                  color: getReadableTextColor(state.colors[state.colors.length - 1] ?? '#000000'),
+                  backgroundColor: roles.primary,
+                  color: getReadableTextColor(roles.primary),
                 }}
               >
-                Primary action
+                Create something
               </span>
             </div>
             <p className="studio-caption">
-              Preview maps colors to roles; verify final pairs in Contrast.
+              Try your palette in interface, editorial, and poster layouts.
             </p>
           </article>
 
@@ -196,6 +280,10 @@ export function PaletteComposer({
               <p className="studio-eyebrow">Selected color</p>
               <strong>{selectedColor}</strong>
               <code>{formatHexAsOklch(selectedColor)}</code>
+              <p className="studio-caption">
+                White {getContrastRatio(selectedColor, '#FFFFFF').toFixed(2)}:1 · Black{' '}
+                {getContrastRatio(selectedColor, '#000000').toFixed(2)}:1
+              </p>
             </div>
             <div className="studio-inline-actions">
               <button
@@ -259,7 +347,7 @@ export function PaletteComposer({
         <div className="studio-inspector-heading">
           <div>
             <p className="studio-eyebrow">Recipe</p>
-            <h3>Shape the harmony</h3>
+            <h3>Palette recipe</h3>
           </div>
           <IconTargetArrow aria-hidden="true" />
         </div>
@@ -269,7 +357,7 @@ export function PaletteComposer({
           label="Seed color"
           value={state.seed}
           onChange={(seed) => regenerate({ seed })}
-          hint="The first matching hue slot keeps this HEX. Other colors follow chroma and lightness."
+          hint="The seed anchors the harmony. Locked colors stay in place."
         />
 
         <div className="studio-field">
@@ -302,11 +390,32 @@ export function PaletteComposer({
                 type="button"
                 data-active={state.count === count || undefined}
                 aria-pressed={state.count === count}
-                onClick={() => regenerate({ count: count as 5 | 6 })}
+                onClick={() => onChange(resizePalette(state, count))}
               >
                 {count} colors
               </button>
             ))}
+          </div>
+          <div className="palette-count-controls">
+            <button
+              type="button"
+              className="studio-icon-button"
+              aria-label="Remove last color"
+              disabled={state.count <= 2}
+              onClick={() => onChange(resizePalette(state, state.count - 1))}
+            >
+              −
+            </button>
+            <span>{state.count} / 12 colors</span>
+            <button
+              type="button"
+              className="studio-icon-button"
+              aria-label="Add palette color"
+              disabled={state.count >= 12}
+              onClick={() => onChange(resizePalette(state, state.count + 1))}
+            >
+              <IconPlus />
+            </button>
           </div>
         </fieldset>
 
@@ -381,12 +490,43 @@ export function PaletteComposer({
 
         <div className="studio-inspector-divider" />
 
-        <ColorField
-          id="palette-selected"
-          label={`Color ${selectedIndex + 1}`}
-          value={selectedColor}
+        <div className="studio-selection-title">
+          <span>Selected color</span>
+          <div className="studio-inline-actions">
+            <button
+              type="button"
+              className="studio-icon-button"
+              aria-label="Move color left"
+              disabled={selectedIndex === 0}
+              onClick={() => moveColor(-1)}
+            >
+              <IconArrowLeft />
+            </button>
+            <button
+              type="button"
+              className="studio-icon-button"
+              aria-label="Move color right"
+              disabled={selectedIndex >= state.count - 1}
+              onClick={() => moveColor(1)}
+            >
+              <IconArrowRight />
+            </button>
+            <button
+              type="button"
+              className="studio-icon-button"
+              aria-label="Remove selected color"
+              disabled={state.count <= 2}
+              onClick={removeColor}
+            >
+              <IconTrash />
+            </button>
+          </div>
+        </div>
+        <ColorInspector
+          color={selectedColor}
+          index={selectedIndex}
           onChange={updateSelectedColor}
-          hint="Direct edits do not change the harmony recipe until you use this color as the seed."
+          onCopy={onCopy}
         />
 
         <button
@@ -399,10 +539,10 @@ export function PaletteComposer({
         </button>
 
         <div className="studio-boundary-note">
-          <strong>Harmony ≠ contrast</strong>
+          <strong>Room to experiment</strong>
           <p>
-            These colors share a hue relationship. Check text and UI pairs in Contrast before
-            shipping.
+            Lock colors before generating. Undo and redo work across the studio. Check final text
+            pairs in Contrast.
           </p>
         </div>
       </aside>

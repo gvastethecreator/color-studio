@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import { isValidHex, normalizeHex } from '@/lib/studio-color';
+import { useEffect, useRef, useState } from 'react';
+import { normalizeHex } from '@/lib/studio-color';
+import { parseColorInput } from '@/lib/color-input';
 
 interface ColorFieldProps {
   id: string;
@@ -10,15 +11,22 @@ interface ColorFieldProps {
 }
 
 export function ColorField({ id, label, value, onChange, hint }: ColorFieldProps) {
+  const cancelled = useRef(false);
   const [draft, setDraft] = useState(value);
-  const valid = isValidHex(draft);
+  const parsed = parseColorInput(draft);
+  const valid = parsed !== null;
   const descriptionId = !valid ? `${id}-error` : hint ? `${id}-hint` : undefined;
 
   useEffect(() => setDraft(value), [value]);
 
   const commit = () => {
-    if (valid) {
-      const normalized = normalizeHex(draft);
+    if (cancelled.current) {
+      cancelled.current = false;
+      setDraft(value);
+      return;
+    }
+    if (parsed) {
+      const normalized = parsed.hex;
       setDraft(normalized);
       onChange(normalized);
     } else {
@@ -50,6 +58,7 @@ export function ColorField({ id, label, value, onChange, hint }: ColorFieldProps
               event.currentTarget.blur();
             }
             if (event.key === 'Escape') {
+              cancelled.current = true;
               setDraft(value);
               event.currentTarget.blur();
             }
@@ -62,8 +71,10 @@ export function ColorField({ id, label, value, onChange, hint }: ColorFieldProps
       </div>
       {!valid ? (
         <span id={`${id}-error`} className="studio-field-error" role="alert">
-          Use a 3 or 6 digit HEX value, for example #6D5DFC.
+          Use a 3 or 6 digit HEX value, RGB, HSL, OKLab, or OKLCH. Colors must be opaque.
         </span>
+      ) : parsed?.mapped ? (
+        <span className="studio-field-hint">Chroma will be reduced to fit sRGB.</span>
       ) : hint ? (
         <span id={`${id}-hint`} className="studio-field-hint">
           {hint}

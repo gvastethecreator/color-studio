@@ -51,13 +51,14 @@ export default defineConfig({
     },
   },
   lint: {
+    options: { typeAware: true, typeCheck: true },
     ignorePatterns: ['dist/**', 'logs/**', 'node_modules/**', '.agents/**', '.local/**'],
   },
   fmt: {
     semi: true,
     singleQuote: true,
     experimentalSortPackageJson: true,
-    ignorePatterns: ['.agents/**', '.local/**', '**/*.md'],
+    ignorePatterns: ['.agents/**', '.local/**', 'docs/codemap/**', '**/*.md'],
   },
   run: {
     cache: {

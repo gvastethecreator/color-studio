@@ -120,7 +120,7 @@ const NEON_PUNK: PresetFamilyDefinition[] = [
   { id: 'laser-red', name: 'Laser Red', baseHue: 0 },
 ];
 
-export const PRESETS: Record<string, PresetDefinition> = {
+export const PRESETS: Record<string, PresetDefinition> & { spectrum: PresetDefinition } = {
   spectrum: {
     name: 'Prism Spectrum',
     description: 'Full 360° range of generated hues with stable family anchors.',

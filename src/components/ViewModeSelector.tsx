@@ -39,11 +39,11 @@ const VIEW_MODES: Array<{
 export function ViewModeSelector({ value, onChange }: ViewModeSelectorProps): ReactElement {
   return (
     <ToggleGroup
-      value={value}
+      value={[value]}
       onValueChange={(next) => {
-        const val = Array.isArray(next) ? next[0] : next;
-        if (val) {
-          onChange(val as PaletteViewMode);
+        const val = next[0];
+        if (val === 'rows' || val === 'columns' || val === 'grid') {
+          onChange(val);
         }
       }}
       aria-label="Palette view mode"

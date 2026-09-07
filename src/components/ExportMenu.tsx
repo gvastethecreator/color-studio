@@ -28,7 +28,7 @@ type ExportType = 'css' | 'tailwind' | 'json';
 interface ExportOption {
   label: string;
   description: string;
-  icon: typeof FileType;
+  icon: typeof IconFileCode;
   copyMessage: string;
   downloadMessage: string;
   filenameSuffix: 'tokens.css' | 'theme.css' | 'tokens.json';

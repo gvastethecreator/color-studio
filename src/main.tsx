@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import App from '@/App';
 import { ToastProvider } from '@/components/ui/toast';
 import '@/styles/globals.css';
+import '@/styles/studio.css';
+import '@/styles/workspaces.css';
+import '@/styles/playground.css';
 
 const rootElement = document.getElementById('root');
 

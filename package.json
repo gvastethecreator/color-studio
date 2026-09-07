@@ -1,7 +1,7 @@
 {
   "name": "color-studio",
   "version": "0.2.0",
-  "description": "Local-first color workbench for harmony palettes, CSS gradients, OKLCH scales, contrast testing, mixing, and export.",
+  "description": "A local color studio for palettes, gradients, scales, accessibility, image extraction, and live design previews.",
   "type": "module",
   "scripts": {
     "dev": "vp dev",
