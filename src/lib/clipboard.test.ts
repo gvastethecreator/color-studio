@@ -1,5 +1,5 @@
 import { copyTextToClipboard } from '@/lib/clipboard';
-import { describe, expect, it, vi } from 'vite-plus/test';
+import { describe, expect, it, vi } from 'vitest';
 
 describe('copyTextToClipboard', () => {
   const originalClipboard = navigator.clipboard;

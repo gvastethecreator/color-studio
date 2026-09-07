@@ -7,8 +7,9 @@ Palette data stays in the browser.
 
 - Family: web
 - Package manager: pnpm@12.0.0 only.
-- Vite+ (vp) owns dev, check, lint, fmt, test, and build.
-- React 19, TypeScript 7, Tailwind 4, Vitest 4.
+- Vite+ (vp) owns dev, check, lint, fmt, and build.
+- Tests run Vitest 5.0.0 through `vitest run` (vite-plus still ships a Vitest 4 coverage guard).
+- React 19, TypeScript 7, Tailwind 4, Vitest 5.0.0.
 
 ## Commands
 

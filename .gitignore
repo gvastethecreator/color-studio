@@ -56,3 +56,6 @@ Thumbs.db
 
 # Local vite-plus git hooks staging
 .vite-hooks/
+
+# Vitest 5 artifacts
+.vitest/
