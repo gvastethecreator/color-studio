@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type Ref } from 'react';
 import {
   IconArrowUpRight,
   IconCheck,
@@ -7,57 +7,123 @@ import {
   IconLayoutDashboard,
   IconSearch,
 } from '@tabler/icons-react';
-import { getReadableTextColor } from '@/lib/accessibility';
+import { FONT_FAMILIES, roleCssName } from '@/lib/playground-theme';
+import { ComponentPreview, type RoleBinding } from '@/components/studio/ComponentPreview';
 import { simulateVision } from '@/lib/color-vision';
-import type { PlaygroundState, ThemeRoles } from '@/types/studio';
+import type {
+  PlaygroundDesign,
+  PlaygroundRole,
+  PlaygroundRoles,
+  PlaygroundTemplate,
+  ThemeMode,
+  VisionMode,
+} from '@/types/studio';
 
-export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
+export function PlaygroundPreview({
+  design,
+  mode,
+  template,
+  vision,
+  inspecting = false,
+  selectedRole,
+  onInspect,
+  rootRef,
+}: {
+  design: PlaygroundDesign;
+  mode: ThemeMode;
+  template: Exclude<PlaygroundTemplate, 'custom'>;
+  vision: VisionMode;
+  inspecting?: boolean;
+  selectedRole?: PlaygroundRole;
+  onInspect?: (role: PlaygroundRole) => void;
+  rootRef?: Ref<HTMLDivElement>;
+}) {
   const [tab, setTab] = useState('Overview');
   const [tasks, setTasks] = useState([false, true, false]);
   const [projects, setProjects] = useState(12);
   const [query, setQuery] = useState('');
   const roles = Object.fromEntries(
-    Object.entries(state.roles).map(([role, color]) => [role, simulateVision(color, state.vision)]),
-  ) as ThemeRoles;
+    Object.entries(design.themes[mode]).map(([role, color]) => [
+      role,
+      simulateVision(color, vision),
+    ]),
+  ) as PlaygroundRoles;
   const style = {
     ...Object.fromEntries(
-      Object.entries(roles).map(([role, color]) => [`--preview-${role}`, color]),
+      Object.entries(roles).map(([role, color]) => [`--preview-${roleCssName(role)}`, color]),
     ),
-    '--preview-on-primary': simulateVision(getReadableTextColor(state.roles.primary), state.vision),
-    '--preview-radius': `${state.radius}px`,
+    '--preview-radius': `${design.radius}px`,
+    '--preview-font': FONT_FAMILIES[design.font],
+    '--preview-type-scale': design.fontScale / 100,
+    '--preview-space': design.density === 'compact' ? 0.8 : 1,
   } as CSSProperties;
+  const bindRole: RoleBinding = (role) => ({
+    'data-color-role': role,
+    'data-role-selected': inspecting && selectedRole === role ? true : undefined,
+    tabIndex: inspecting ? 0 : undefined,
+  });
+  const inspectTarget = (target: EventTarget) => {
+    const element =
+      target instanceof Element ? target.closest<HTMLElement>('[data-color-role]') : null;
+    if (element?.dataset.colorRole) onInspect?.(element.dataset.colorRole as PlaygroundRole);
+  };
   return (
     <div
-      className={`playground-preview preview-${state.template}`}
+      className={`playground-preview preview-${template}`}
       style={style}
-      aria-label={`${state.template} color preview`}
+      ref={rootRef}
+      data-mode={mode}
+      data-font={design.font}
+      data-inspecting={inspecting || undefined}
+      {...bindRole(template === 'poster' ? 'primary' : 'background')}
+      onClickCapture={(event) => {
+        if (inspecting) {
+          event.preventDefault();
+          event.stopPropagation();
+          inspectTarget(event.target);
+        }
+      }}
+      onKeyDownCapture={(event) => {
+        if (inspecting && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          event.stopPropagation();
+          inspectTarget(event.target);
+        }
+      }}
+      aria-label={`${template} color preview`}
     >
-      {state.template === 'interface' ? (
+      {template === 'components' ? (
+        <ComponentPreview bindRole={bindRole} />
+      ) : template === 'interface' ? (
         <>
-          <div className="preview-app-nav">
-            <strong>
+          <div className="preview-app-nav" {...bindRole('surface')}>
+            <strong {...bindRole('text')}>
               <IconLayoutDashboard />
               forma<span>Workspace</span>
             </strong>
-            <span className="preview-avatar">JD</span>
+            <span className="preview-avatar" {...bindRole('primary')}>
+              JD
+            </span>
           </div>
-          <div className="preview-app-content">
+          <div className="preview-app-content" {...bindRole('background')}>
             <div className="preview-greeting">
               <div>
-                <span className="preview-kicker">YOUR SPACE TO CREATE</span>
-                <h3>
-                  Good things
-                  <br />
+                <span className="preview-kicker" {...bindRole('muted')}>
+                  YOUR SPACE TO CREATE
+                </span>
+                <h3 {...bindRole('text')}>
+                  Good things <br />
                   take shape.
                 </h3>
-                <p>A fresh perspective for your next big idea.</p>
+                <p {...bindRole('muted')}>A fresh perspective for your next big idea.</p>
               </div>
               <button
                 className="preview-primary-button"
+                {...bindRole('primary')}
                 type="button"
                 onClick={() => setProjects((n) => n + 1)}
               >
-                New project
+                <span {...bindRole('onPrimary')}>New project</span>
                 <IconCirclePlus />
               </button>
             </div>
@@ -66,6 +132,7 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
                 <button
                   type="button"
                   key={name}
+                  {...bindRole('text')}
                   aria-pressed={tab === name}
                   data-active={tab === name || undefined}
                   onClick={() => setTab(name)}
@@ -77,30 +144,30 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
             {tab === 'Overview' ? (
               <>
                 <div className="preview-stats">
-                  <article>
+                  <article {...bindRole('surface')}>
                     <span>Active projects</span>
-                    <strong>
+                    <strong {...bindRole('text')}>
                       {projects}
                       <span>↗ 3 this week</span>
                     </strong>
                   </article>
-                  <article>
+                  <article {...bindRole('surface')}>
                     <span>Team focus</span>
-                    <strong>
+                    <strong {...bindRole('text')}>
                       86<span>points / 100</span>
                     </strong>
                   </article>
-                  <article>
+                  <article {...bindRole('surface')}>
                     <span>Ideas in motion</span>
-                    <strong>
+                    <strong {...bindRole('text')}>
                       24<span>and counting</span>
                     </strong>
                   </article>
                 </div>
                 <div className="preview-content-grid">
-                  <article className="preview-panel">
+                  <article className="preview-panel" {...bindRole('surface')}>
                     <div className="preview-panel-heading">
-                      <strong>Creative momentum</strong>
+                      <strong {...bindRole('text')}>Creative momentum</strong>
                       <span>
                         This week
                         <IconChevronDown />
@@ -114,10 +181,10 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
                       {[38, 64, 46, 83, 58, 94, 73].map((height, i) => (
                         <div key={i}>
                           <span
+                            {...bindRole(i === 5 ? 'primary' : i % 2 ? 'secondary' : 'accent')}
                             style={{
                               height: `${height}%`,
-                              backgroundColor:
-                                i === 5 ? roles.primary : i % 2 ? roles.secondary : roles.accent,
+                              backgroundColor: `var(--preview-${i === 5 ? 'primary' : i % 2 ? 'secondary' : 'accent'})`,
                             }}
                           />
                           <small>{['M', 'T', 'W', 'T', 'F', 'S', 'S'][i]}</small>
@@ -128,17 +195,18 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
                       Little steps. Noticeable progress.
                     </span>
                   </article>
-                  <article className="preview-panel">
-                    <strong>Make space for ideas</strong>
-                    <p>Your next project starts with a little curiosity.</p>
-                    <div className="preview-orbit" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
+                  <article className="preview-panel" {...bindRole('surface')}>
+                    <strong {...bindRole('text')}>Make space for ideas</strong>
+                    <p {...bindRole('muted')}>Your next project starts with a little curiosity.</p>
+                    <div className="preview-orbit" aria-label="Theme color shapes">
+                      <i {...bindRole('secondary')} />
+                      <i {...bindRole('primary')} />
+                      <i {...bindRole('accent')} />
                     </div>
                     <button
                       type="button"
                       className="preview-text-button"
+                      {...bindRole('text')}
                       onClick={() => setTab('Activity')}
                     >
                       Explore activity
@@ -148,7 +216,7 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
                 </div>
               </>
             ) : tab === 'Activity' ? (
-              <div className="preview-panel preview-activity">
+              <div className="preview-panel preview-activity" {...bindRole('surface')}>
                 <strong>Small steps, real progress</strong>
                 {['Gather inspiration', 'Build the color system', 'Share the first direction'].map(
                   (name, index) => (
@@ -167,10 +235,10 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
                     </label>
                   ),
                 )}
-                <p>{tasks.filter(Boolean).length} of 3 tasks complete</p>
+                <p {...bindRole('muted')}>{tasks.filter(Boolean).length} of 3 tasks complete</p>
               </div>
             ) : (
-              <div className="preview-panel preview-members">
+              <div className="preview-panel preview-members" {...bindRole('surface')}>
                 <label>
                   <IconSearch />
                   <input
@@ -184,7 +252,7 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
                   .filter((name) => name.toLowerCase().includes(query.toLowerCase()))
                   .map((name) => (
                     <div key={name}>
-                      <span className="preview-avatar">
+                      <span className="preview-avatar" {...bindRole('primary')}>
                         {name
                           .split(' ')
                           .map((s) => s[0])
@@ -196,37 +264,43 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
                   ))}
                 {!['Jamie Davis', 'Alex Morgan', 'Sam Rivera'].some((name) =>
                   name.toLowerCase().includes(query.toLowerCase()),
-                ) && <p>No teammates match that name.</p>}
+                ) && <p {...bindRole('muted')}>No teammates match that name.</p>}
               </div>
             )}
           </div>
-          <div className="preview-app-footer">
+          <div className="preview-app-footer" {...bindRole('muted')}>
             <span>Made of good ideas.</span>
             <span>Sample workspace · Try the controls</span>
           </div>
         </>
-      ) : state.template === 'editorial' ? (
+      ) : template === 'editorial' ? (
         <>
-          <div className="preview-editorial-nav">
+          <div className="preview-editorial-nav" {...bindRole('text')}>
             <strong>somewhere.</strong>
             <span>DESIGN & EVERYDAY THINGS</span>
             <span>Issue 024 ↗</span>
           </div>
           <div className="preview-editorial-hero">
-            <span className="preview-kicker">ON FINDING YOUR OWN WAY</span>
-            <h3>
+            <span className="preview-kicker" {...bindRole('muted')}>
+              ON FINDING YOUR OWN WAY
+            </span>
+            <h3 {...bindRole('text')}>
               A different
               <br />
               <em>point of view.</em>
             </h3>
-            <p>
+            <p {...bindRole('muted')}>
               Good design begins with paying attention. To the places we go, the things we notice,
               and the colors we carry with us.
             </p>
-            <div className="preview-editorial-art" aria-hidden="true">
-              <i />
-              <i />
-              <i />
+            <div
+              className="preview-editorial-art"
+              {...bindRole('secondary')}
+              aria-label="Theme color composition"
+            >
+              <i {...bindRole('primary')} />
+              <i {...bindRole('accent')} />
+              <i {...bindRole('surface')} />
             </div>
             <div className="preview-editorial-caption">
               <span>OBSERVATIONS / 07</span>
@@ -241,12 +315,12 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
         </>
       ) : (
         <>
-          <div className="preview-poster-top">
+          <div className="preview-poster-top" {...bindRole('onPrimary')}>
             <span>STUDIO EXPERIMENTS</span>
             <span>VOL. 001</span>
           </div>
           <div className="preview-poster-body">
-            <h3>
+            <h3 {...bindRole('onPrimary')}>
               MAKE
               <br />
               ROOM
@@ -255,14 +329,18 @@ export function PlaygroundPreview({ state }: { state: PlaygroundState }) {
               <br />
               <em>COLOR.</em>
             </h3>
-            <div className="preview-poster-art" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
+            <div
+              className="preview-poster-art"
+              {...bindRole('primary')}
+              aria-label="Theme color shapes"
+            >
+              <i {...bindRole('accent')} />
+              <i {...bindRole('secondary')} />
+              <i {...bindRole('secondary')} />
+              <i {...bindRole('surface')} />
             </div>
           </div>
-          <div className="preview-poster-bottom">
+          <div className="preview-poster-bottom" {...bindRole('onPrimary')}>
             <span>
               New perspectives.
               <br />

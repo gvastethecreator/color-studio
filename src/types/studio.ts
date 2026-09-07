@@ -32,11 +32,51 @@ export type VisionMode = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia'
 export type ThemeRole = 'background' | 'surface' | 'text' | 'primary' | 'secondary' | 'accent';
 export type ThemeRoles = Record<ThemeRole, string>;
 
-export interface PlaygroundState {
-  roles: ThemeRoles;
-  template: 'interface' | 'editorial' | 'poster';
+export type ThemeMode = 'light' | 'dark';
+export type PlaygroundRole =
+  | ThemeRole
+  | 'muted'
+  | 'border'
+  | 'onPrimary'
+  | 'onSecondary'
+  | 'onAccent'
+  | 'success'
+  | 'warning'
+  | 'danger';
+export type PlaygroundRoles = Record<PlaygroundRole, string>;
+export type PlaygroundTemplate = 'interface' | 'components' | 'editorial' | 'poster' | 'custom';
+export type PlaygroundFont = 'sans' | 'serif' | 'mono';
+export type PlaygroundViewport = 'fit' | 'desktop' | 'tablet' | 'mobile';
+
+export interface PlaygroundDesign {
+  themes: Record<ThemeMode, PlaygroundRoles>;
   radius: number;
+  font: PlaygroundFont;
+  fontScale: number;
+  density: 'comfortable' | 'compact';
+}
+
+export interface ThemeSnapshot {
+  id: string;
+  name: string;
+  createdAt: string;
+  design: PlaygroundDesign;
+}
+
+export interface PlaygroundSource {
+  html: string;
+  css: string;
+}
+
+export interface PlaygroundState extends PlaygroundDesign {
+  mode: ThemeMode;
+  template: PlaygroundTemplate;
   vision: VisionMode;
+  viewport: PlaygroundViewport;
+  compare: 'none' | 'modes' | 'snapshot';
+  referenceId: string | null;
+  snapshots: ThemeSnapshot[];
+  source: PlaygroundSource;
 }
 
 export interface SavedPalette {

@@ -1,3 +1,4 @@
+import { playgroundEditGroup } from '@/lib/playground-theme';
 import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
 import { OFFICIAL_PRESETS } from '@/data/official-presets';
 import { PRESETS } from '@/data/presets';
@@ -18,7 +19,6 @@ import { readStoredStudioStateWithStatus, writeStoredStudioState } from '@/lib/s
 import { createStopId, createStopInLargestGap, sortGradientStops } from '@/lib/gradient';
 import {
   createColorScale,
-  createThemeRoles,
   makeSavedPalette,
   MAX_SAVED_PALETTES,
   paletteFromColors,
@@ -28,7 +28,7 @@ import {
 } from '@/lib/palette-workflow';
 import type { GeneratorSettings, PresetRegistry, ThemeMode } from '@/types/palette';
 import type { StudioDocument } from '@/lib/project-file';
-import type { SavedPalette, StudioState, StudioToolId } from '@/types/studio';
+import type { PlaygroundState, SavedPalette, StudioState, StudioToolId } from '@/types/studio';
 
 export type SaveStatus = 'saving' | 'saved' | 'error';
 const resolve = <T>(value: SetStateAction<T>, previous: T): T =>
@@ -160,7 +160,7 @@ export function useStudioSession() {
   useAccentTheme(settings.accentPalette);
 
   const setStudio = useCallback(
-    (action: SetStateAction<StudioState>) => {
+    (action: SetStateAction<StudioState>, options?: { group?: string | false }) => {
       const previous = documentRef.current.studio;
       const next = resolve(action, previous);
       const numericEdit =
@@ -184,10 +184,57 @@ export function useStudioSession() {
                             (stop, i) => stop.position !== previous.gradient.stops[i]?.position,
                           ) && next.gradient.stops.length === previous.gradient.stops.length
                         ? 'gradient-position'
-                        : undefined;
-      update((doc) => ({ ...doc, studio: resolve(action, doc.studio) }), { group: numericEdit });
+                        : playgroundEditGroup(previous.playground, next.playground);
+      update((doc) => ({ ...doc, studio: resolve(action, doc.studio) }), {
+        group: options?.group === false ? undefined : (options?.group ?? numericEdit),
+      });
     },
     [update],
+  );
+  const setPlayground = useCallback(
+    (playground: PlaygroundState, discrete = false) => {
+      const previous = documentRef.current.studio.playground;
+      const contentKeys = [
+        'themes',
+        'radius',
+        'font',
+        'fontScale',
+        'density',
+        'snapshots',
+        'source',
+      ] as const;
+      if (contentKeys.every((key) => previous[key] === playground[key])) {
+        // View choices follow the user across undo without replacing historical designs.
+        update(
+          (doc) => {
+            const current = doc.studio.playground;
+            const referenceId = current.snapshots.some((item) => item.id === playground.referenceId)
+              ? playground.referenceId
+              : null;
+            return {
+              ...doc,
+              studio: {
+                ...doc.studio,
+                playground: {
+                  ...current,
+                  mode: playground.mode,
+                  template: playground.template,
+                  vision: playground.vision,
+                  viewport: playground.viewport,
+                  referenceId,
+                  compare:
+                    playground.compare === 'snapshot' && !referenceId ? 'none' : playground.compare,
+                },
+              },
+            };
+          },
+          { record: false },
+        );
+        return;
+      }
+      setStudio((studio) => ({ ...studio, playground }), { group: discrete ? false : undefined });
+    },
+    [setStudio, update],
   );
   const setSettings = useCallback(
     (action: SetStateAction<GeneratorSettings>) => {
@@ -261,15 +308,7 @@ export function useStudioSession() {
     },
     [setStudio],
   );
-  const handlePlayground = useCallback(
-    () =>
-      setStudio((previous) => ({
-        ...previous,
-        activeTool: 'playground',
-        playground: { ...previous.playground, roles: createThemeRoles(previous.palette.colors) },
-      })),
-    [setStudio],
-  );
+  const handlePlayground = useCallback(() => setActiveTool('playground'), [setActiveTool]);
   const handlePaletteGradient = useCallback(() => {
     setStudio((previous) => {
       const colors = previous.palette.colors.slice(0, 8);
@@ -490,6 +529,7 @@ export function useStudioSession() {
     handleRestoreProject,
     studio,
     setStudio,
+    setPlayground,
     settings,
     setSettings,
     customPresets,

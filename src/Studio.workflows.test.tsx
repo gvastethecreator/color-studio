@@ -5,14 +5,24 @@ import * as clipboard from '@/lib/clipboard';
 import { createDefaultStudioState, STUDIO_STORAGE_KEY } from '@/lib/studio-storage';
 import { parseProject, serializeProject } from '@/lib/project-file';
 import { createDefaultSettings } from '@/types/palette';
+import { getContrastRatio } from '@/lib/accessibility';
 import { paletteShareHash } from '@/lib/palette-workflow';
 
 beforeEach(() => {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   window.localStorage.clear();
   window.history.replaceState(null, '', '/');
 });
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   window.history.replaceState(null, '', '/');
 });
 
@@ -67,20 +77,22 @@ it('connects semantic role editing to interactive previews and contrast checks',
   const user = userEvent.setup();
   render(<App />);
   await user.click(screen.getByRole('button', { name: 'Open playground' }));
-  await user.click(await screen.findByRole('button', { name: 'Activity' }));
+  await user.click(await screen.findByRole('button', { name: 'Activity' }, { timeout: 5_000 }));
   await user.click(screen.getByRole('checkbox', { name: 'Gather inspiration' }));
   expect(screen.getByText('2 of 3 tasks complete')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'Members' }));
   fireEvent.change(screen.getByLabelText('Search preview members'), { target: { value: 'zzzz' } });
   expect(screen.getByText('No teammates match that name.')).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Editorial' }));
+  await user.selectOptions(screen.getByLabelText('Preview template'), 'editorial');
   expect(screen.getByLabelText('editorial color preview')).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Poster' }));
-  await user.selectOptions(screen.getByLabelText('Color vision'), 'deuteranopia');
+  await user.selectOptions(screen.getByLabelText('Preview template'), 'poster');
+  await user.selectOptions(screen.getByLabelText('Preview color vision'), 'deuteranopia');
   const primary = screen.getByLabelText('Primary', { exact: true });
   fireEvent.change(primary, { target: { value: '#112233' } });
   fireEvent.blur(primary);
-  await user.click(screen.getByRole('button', { name: /Primary on canvas/ }));
+  await user.click(screen.getByRole('button', { name: /^Checks/ }));
+  await user.click(screen.getByRole('button', { name: /^Primary text:/ }));
+  await user.click(screen.getByRole('button', { name: 'Inspect in Contrast' }));
   expect(await screen.findByLabelText('Foreground', { exact: true })).toHaveValue('#112233');
 });
 
@@ -161,4 +173,136 @@ it('explains invalid palette imports and image files without changing the librar
     new File(['text'], 'bad.txt', { type: 'text/plain' }),
   );
   expect(await screen.findByRole('alert')).toHaveTextContent(/PNG/);
+});
+
+it('keeps light and dark edits through navigation, undo and reload', async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<App />);
+  await user.click(screen.getByRole('button', { name: 'Open playground' }));
+  const light = await screen.findByLabelText('Primary', { exact: true }, { timeout: 5_000 });
+  fireEvent.change(light, { target: { value: '#112233' } });
+  fireEvent.blur(light);
+  await user.click(screen.getByRole('button', { name: 'Edit dark theme' }));
+  const dark = screen.getByLabelText('Primary', { exact: true });
+  const originalDark = (dark as HTMLInputElement).value;
+  fireEvent.change(dark, { target: { value: '#ABCDEF' } });
+  fireEvent.blur(dark);
+  await user.click(screen.getByRole('button', { name: 'Edit light theme' }));
+  await user.click(screen.getByRole('button', { name: /^PaletteCompose/ }));
+  await user.click(screen.getByRole('button', { name: 'Open playground' }));
+  expect(await screen.findByLabelText('Primary', { exact: true })).toHaveValue('#112233');
+  await user.click(screen.getByRole('button', { name: 'Undo edit' }));
+  expect(screen.getByRole('button', { name: 'Edit light theme' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue('#112233');
+  await user.click(screen.getByRole('button', { name: 'Edit dark theme' }));
+  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue(originalDark);
+  await user.click(screen.getByRole('button', { name: 'Redo edit' }));
+  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue('#ABCDEF');
+  unmount();
+  render(<App />);
+  expect(await screen.findByLabelText('Primary', { exact: true })).toHaveValue('#ABCDEF');
+  await user.click(screen.getByRole('button', { name: 'Edit light theme' }));
+  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue('#112233');
+});
+
+it(
+  'inspects a canvas token, compares a saved version, and reverses a restore',
+  { timeout: 10_000 },
+  async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Open playground' }));
+    await user.click(
+      await screen.findByRole('button', { name: 'Inspect colors' }, { timeout: 5000 }),
+    );
+    await user.click(screen.getByRole('heading', { name: /Good things take shape/ }));
+    expect(screen.getByRole('button', { name: 'Edit Text color' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await user.click(screen.getByRole('button', { name: /^Assign swatch: #6D5DFC/ }));
+    expect(screen.getByLabelText('Text', { exact: true })).toHaveValue('#6D5DFC');
+    await user.click(screen.getByRole('button', { name: /^Versions/ }));
+    fireEvent.change(screen.getByLabelText('Version name'), {
+      target: { value: 'First direction' },
+    });
+    await user.click(screen.getByRole('button', { name: 'Save version' }));
+    await user.click(screen.getByRole('button', { name: 'Theme' }));
+    const color = screen.getByLabelText('Text', { exact: true });
+    fireEvent.change(color, { target: { value: '#223344' } });
+    fireEvent.blur(color);
+    await user.selectOptions(screen.getByLabelText('Typeface'), 'serif');
+    await user.click(screen.getByRole('button', { name: /^Versions/ }));
+    await user.click(screen.getByRole('button', { name: 'Compare First direction' }));
+    expect(screen.getByText(/1 color token differs/)).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'First direction · Reference' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Restore First direction' }));
+    await user.click(screen.getByRole('button', { name: 'Theme' }));
+    expect(screen.getByLabelText('Text', { exact: true })).toHaveValue('#6D5DFC');
+    expect(screen.getByLabelText('Typeface')).toHaveValue('sans');
+    await user.click(screen.getByRole('button', { name: 'Undo edit' }));
+    expect(screen.getByLabelText('Text', { exact: true })).toHaveValue('#223344');
+    expect(screen.getByLabelText('Typeface')).toHaveValue('serif');
+    await user.click(screen.getByRole('button', { name: /^Versions/ }));
+    const rename = screen.getByLabelText('Rename version First direction');
+    fireEvent.change(rename, { target: { value: 'Reference A' } });
+    fireEvent.blur(rename);
+    expect(screen.getByRole('region', { name: 'Reference A · Reference' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Remove version Reference A' }));
+    expect(
+      screen.queryByRole('region', { name: 'Reference A · Reference' }),
+    ).not.toBeInTheDocument();
+  },
+);
+
+it('repairs a failing theme pair in place without altering the other theme', async () => {
+  const user = userEvent.setup();
+  const state = createDefaultStudioState();
+  state.activeTool = 'playground';
+  state.playground.themes.light.text = '#DDDDDD';
+  state.playground.themes.light.background = '#FFFFFF';
+  window.localStorage.setItem(STUDIO_STORAGE_KEY, JSON.stringify(state));
+  render(<App />);
+  await user.click(await screen.findByRole('button', { name: /^Checks/ }, { timeout: 5000 }));
+  await user.click(screen.getByRole('button', { name: /^Fix Text/ }));
+  await user.click(screen.getByRole('button', { name: 'Theme' }));
+  const repaired = (screen.getByLabelText('Text', { exact: true }) as HTMLInputElement).value;
+  expect(getContrastRatio(repaired, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
+  await user.click(screen.getByRole('button', { name: 'Edit dark theme' }));
+  expect(screen.getByLabelText('Text', { exact: true })).toHaveValue(
+    state.playground.themes.dark.text,
+  );
+});
+
+it('runs paused custom source and exports the actual rendered draft', async () => {
+  const user = userEvent.setup();
+  const copy = vi.spyOn(clipboard, 'copyTextToClipboard').mockResolvedValue(true);
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: 'Open playground' }));
+  await user.click(await screen.findByRole('button', { name: 'Custom code' }, { timeout: 5000 }));
+  await user.click(screen.getByRole('button', { name: 'Pause live preview' }));
+  const frame = screen.getByTitle('Light · Working theme custom HTML');
+  const original = frame.getAttribute('srcdoc');
+  fireEvent.change(screen.getByLabelText('Custom HTML'), {
+    target: { value: '<h1>My own direction</h1>' },
+  });
+  expect(frame).toHaveAttribute('srcdoc', original);
+  await user.click(screen.getByRole('button', { name: 'Run' }));
+  expect(frame.getAttribute('srcdoc')).toContain('<h1>My own direction</h1>');
+  expect(frame).toHaveAttribute('sandbox', '');
+  await user.click(screen.getByRole('button', { name: 'CSS' }));
+  fireEvent.change(screen.getByLabelText('Custom CSS'), {
+    target: { value: 'h1 { color: var(--color-primary); }' },
+  });
+  await user.click(screen.getByRole('button', { name: 'Run' }));
+  await user.click(screen.getByRole('button', { name: 'Export theme' }));
+  await user.click(screen.getByRole('button', { name: 'HTML preview' }));
+  const exported = (screen.getByLabelText('Theme export code') as HTMLTextAreaElement).value;
+  expect(exported).toContain('<h1>My own direction</h1>');
+  expect(exported).toContain('h1 { color: var(--color-primary); }');
+  await user.click(screen.getByRole('button', { name: 'Copy code' }));
+  expect(copy).toHaveBeenCalledWith(exported);
 });

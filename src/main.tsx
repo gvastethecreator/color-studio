@@ -6,6 +6,7 @@ import '@/styles/globals.css';
 import '@/styles/studio.css';
 import '@/styles/workspaces.css';
 import '@/styles/playground.css';
+import '@/styles/playground-workbench.css';
 
 const rootElement = document.getElementById('root');
 

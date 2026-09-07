@@ -1,6 +1,8 @@
+import { createDefaultPlayground } from '@/lib/playground-theme';
+import { parsePlayground } from '@/lib/playground-storage';
 import { generateHarmonyPalette, isValidHex, normalizeHex } from '@/lib/studio-color';
 import { isRecord, readLocalJson, writeLocalJson, type StoredRead } from '@/lib/persist';
-import { createThemeRoles, paletteSize, MAX_SAVED_PALETTES } from '@/lib/palette-workflow';
+import { paletteSize, MAX_SAVED_PALETTES } from '@/lib/palette-workflow';
 import type {
   GradientInterpolation,
   GradientStudioState,
@@ -11,8 +13,6 @@ import type {
   StudioState,
   StudioToolId,
   SavedPalette,
-  ThemeRole,
-  VisionMode,
 } from '@/types/studio';
 
 export const STUDIO_STORAGE_KEY = 'color-studio.workbench.v1';
@@ -86,12 +86,7 @@ export const createDefaultStudioState = (): StudioState => {
       end: '#6D5DFC',
       amount: 50,
     },
-    playground: {
-      roles: createThemeRoles(['#6D5DFC', '#D1C8FF', '#FFB98E']),
-      template: 'interface',
-      radius: 16,
-      vision: 'normal',
-    },
+    playground: createDefaultPlayground(),
     library: [],
   };
 };
@@ -203,8 +198,6 @@ export const parseStudioState = (value: unknown): StoredRead<StudioState> => {
 
     const contrast = isRecord(value.contrast) ? value.contrast : {};
     const mixer = isRecord(value.mixer) ? value.mixer : {};
-    const playground = isRecord(value.playground) ? value.playground : {};
-    const roles = isRecord(playground.roles) ? playground.roles : {};
 
     return {
       value: {
@@ -238,27 +231,7 @@ export const parseStudioState = (value: unknown): StoredRead<StudioState> => {
               : defaults.mixer.end,
           amount: finite(mixer.amount, defaults.mixer.amount, 0, 100),
         },
-        playground: {
-          roles: Object.fromEntries(
-            Object.entries(defaults.playground.roles).map(([role, fallback]) => [
-              role,
-              typeof roles[role] === 'string' && isValidHex(roles[role])
-                ? normalizeHex(roles[role])
-                : fallback,
-            ]),
-          ) as Record<ThemeRole, string>,
-          template: known(
-            playground.template,
-            ['interface', 'editorial', 'poster'],
-            defaults.playground.template,
-          ),
-          radius: finite(playground.radius, 16, 0, 32),
-          vision: known<VisionMode>(
-            playground.vision,
-            ['normal', 'protanopia', 'deuteranopia', 'tritanopia', 'grayscale'],
-            'normal',
-          ),
-        },
+        playground: parsePlayground(value.playground),
         library: parseLibrary(value.library),
       },
       discarded: false,

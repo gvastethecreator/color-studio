@@ -1,3 +1,5 @@
+import { migrateLegacyPlayground } from '@/lib/playground-storage';
+import { isValidHex, normalizeHex } from '@/lib/studio-color';
 import { OFFICIAL_PRESETS } from '@/data/official-presets';
 import { PRESETS } from '@/data/presets';
 import { parseCustomPresetData } from '@/lib/custom-presets';
@@ -31,7 +33,7 @@ export function serializeProject(document: StudioDocument): string {
   return JSON.stringify(
     {
       kind: 'color-studio-workspace',
-      version: 1,
+      version: 2,
       document: { ...document, studio: parseStudioState(document.studio).value },
     },
     null,
@@ -51,11 +53,36 @@ export function parseProject(text: string): StudioDocument {
   if (
     !isRecord(data) ||
     data.kind !== 'color-studio-workspace' ||
-    data.version !== 1 ||
+    (data.version !== 1 && data.version !== 2) ||
     !isRecord(data.document)
   )
-    throw new Error('Choose a Color Studio workspace backup (version 1).');
-  const candidate = data.document;
+    throw new Error('Choose a Color Studio workspace backup (version 1 or 2).');
+  let candidate = data.document;
+  if (data.version === 1) {
+    const oldStudio = isRecord(candidate.studio) ? candidate.studio : {};
+    const old = isRecord(oldStudio.playground) ? oldStudio.playground : {};
+    const oldRoles = isRecord(old.roles) ? old.roles : {};
+    const roleIds = ['background', 'surface', 'text', 'primary', 'secondary', 'accent'];
+    if (
+      Object.keys(old).length !== 4 ||
+      !['roles', 'template', 'radius', 'vision'].every((key) => key in old) ||
+      Object.keys(oldRoles).length !== roleIds.length ||
+      !roleIds.every(
+        (key) =>
+          typeof oldRoles[key] === 'string' &&
+          isValidHex(oldRoles[key]) &&
+          normalizeHex(oldRoles[key]) === oldRoles[key],
+      ) ||
+      !['interface', 'editorial', 'poster'].includes(String(old.template))
+    )
+      throw new Error(
+        'This backup has missing or invalid values. Your current workspace has not changed.',
+      );
+    candidate = {
+      ...candidate,
+      studio: { ...oldStudio, playground: migrateLegacyPlayground(old) },
+    };
+  }
   const studio = parseStudioState(candidate.studio);
   const settings = parseSettings(candidate.settings);
   if (

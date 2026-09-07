@@ -74,7 +74,7 @@ export default function App() {
 
   return (
     <TooltipProvider delay={120}>
-      <div className="studio-shell">
+      <div className="studio-shell" data-workspace={studio.activeTool}>
         <a className="studio-skip-link" href="#studio-workspace">
           Skip to workspace
         </a>
@@ -253,9 +253,10 @@ export default function App() {
                 <Playground
                   state={studio.playground}
                   colors={studio.palette.colors}
-                  onChange={(playground) => setStudio((previous) => ({ ...previous, playground }))}
+                  onChange={session.setPlayground}
                   onCopy={copy}
                   onTestPair={testPair}
+                  onNotify={notify}
                 />
               )}
               {studio.activeTool === 'image' && (
