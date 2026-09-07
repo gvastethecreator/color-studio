@@ -13,4 +13,4 @@ How to use and set up Color Studio.
 
 - [Module map](codemap/codemap.md)
 
-Product-tour screenshots live in `assets/screenshots/`.
+Historical product screenshots live in `assets/screenshots/`. The current workspace guide is in the project README.

@@ -1,120 +1,121 @@
-# Code map · color-studio
+# Code map: color-studio
 
-generated: 2026-08-26T21:15:00Z
-commit: 226bd39e17ab
-scope: .
+Generated: 2026-09-07T23:52:55Z | Commit: `a1bfb61d78a0` | Schema: 2
+Generation: `bf922dc7e69f0b64767a979534e76a4c7104352675a16fee0ae78597aeee8db7`
+Scope: . | Inventory: working-tree
+Nodes: 138 | Edges: 669 | Flows: 0
 
-counts: 10 nodes · 22 edges · 5 flows · 0 overflow · 0 unknown
+## Coverage
+
+- Analysis: **partial**; 114 analyzed of 120 included files.
+- Configuration files: 1; omitted untracked files: 0.
+- Unresolved references and analysis limits: 437.
+- Static references and call paths do not prove runtime execution or test coverage.
 
 ## Modules
 
-- `external-dependencies` · `src/App.tsx` · external · External
-  callers: src (imports), src-components (imports), src-hooks (imports), src-lib (imports), vite-config (imports)
-  callees: (none)
-  tests: (none)
-  entry: src/App.tsx:react
-
-- `repository` · `package.json` · module · Repository
-  callers: (none)
-  callees: scripts (calls)
-  tests: (none)
-  entry: package.json:name
-
-- `scripts` · `scripts` · service · Scripts
-  callers: repository (calls)
-  callees: (none)
-  tests: (none)
-  entry: scripts/clean-generated.mjs:rootDir
-
-- `src` · `src` · module · Src
-  callers: (none)
-  callees: external-dependencies (imports), src-components (imports), src-data (imports), src-hooks (imports), src-lib (imports), src-types (imports)
-  tests: src/App.test.tsx
-  entry: src/App.tsx:GradientEditor
-
-- `src-components` · `src/components` · interface · Src
-  callers: src (imports), src-lib (imports)
-  callees: external-dependencies (imports), src-data (imports), src-hooks (imports), src-lib (imports), src-types (imports)
-  tests: src/App.test.tsx, src/components/ControlPanel.test.tsx, src/components/ExportMenu.test.tsx, src/components/PaletteGrid.test.tsx, src/components/PreviewPanel.test.tsx
-  entry: src/components/BrandLogo.tsx:BrandLogo
-
-- `src-data` · `src/data` · module · Src
-  callers: src (imports), src-components (imports), src-hooks (imports), src-lib (imports)
-  callees: src-types (imports)
-  tests: src/App.test.tsx, src/lib/color.test.ts
-  entry: src/data/official-presets.ts:swatch
-
-- `src-hooks` · `src/hooks` · module · Src
-  callers: src (imports), src-components (imports)
-  callees: external-dependencies (imports), src-data (imports), src-lib (imports), src-types (imports)
-  tests: (none)
-  entry: src/hooks/use-accent-theme.ts:useAccentTheme
-
-- `src-lib` · `src/lib` · module · Src
-  callers: src (imports), src-components (imports), src-hooks (imports)
-  callees: external-dependencies (imports), src-components (imports), src-data (imports), src-types (imports)
-  tests: src/App.test.tsx, src/components/ExportMenu.test.tsx, src/components/PaletteGrid.test.tsx, src/components/PreviewPanel.test.tsx, src/lib/accessibility.test.ts
-  entry: src/lib/accent-palettes.ts:AccentPaletteId
-
-- `src-types` · `src/types` · module · Src
-  callers: src (imports), src-components (imports), src-data (imports), src-hooks (imports), src-lib (imports)
-  callees: (none)
-  tests: src/App.test.tsx, src/components/ControlPanel.test.tsx, src/components/ExportMenu.test.tsx, src/components/PaletteGrid.test.tsx, src/components/PreviewPanel.test.tsx
-  entry: src/types/palette.ts:ColorStep
-
-- `vite-config` · `vite.config.ts` · module · Vite.Config
-  callers: (none)
-  callees: external-dependencies (imports)
-  tests: (none)
-  entry: vite.config.ts:rootDir
-
-## Overflow
-
-- none
+- `external:javascript:@base-ui/react` | external | External | callers: src/components/studio/StudioDialog.tsx, src/components/ui/badge.tsx, src/components/ui/badge.tsx, src/components/ui/button.tsx | callees: none | tests: 0 | entry: none
+- `external:javascript:@tabler/icons-react` | external | External | callers: src/App.tsx, src/components/BrandLogo.tsx, src/components/ControlPanel.tsx, src/components/ExportMenu.tsx | callees: none | tests: 0 | entry: none
+- `external:javascript:@tailwindcss/vite` | external | External | callers: vite.config.ts, vite.config.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:@testing-library/jest-dom` | external | External | callers: src/test/setup.ts | callees: none | tests: 1 | entry: none
+- `external:javascript:@testing-library/react` | external | External | callers: src/App.test.tsx, src/App.test.tsx, src/Studio.workflows.test.tsx, src/Studio.workflows.test.tsx | callees: none | tests: 7 | entry: none
+- `external:javascript:@testing-library/user-event` | external | External | callers: src/App.test.tsx, src/Studio.workflows.test.tsx, src/components/ControlPanel.test.tsx | callees: none | tests: 3 | entry: none
+- `external:javascript:@vitejs/plugin-react` | external | External | callers: vite.config.ts, vite.config.ts, vitest.config.ts, vitest.config.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:class-variance-authority` | external | External | callers: src/components/ui/badge-variants.ts, src/components/ui/badge-variants.ts, src/components/ui/badge.tsx, src/components/ui/button-variants.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:clsx` | external | External | callers: src/lib/utils.ts, src/lib/utils.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:node:child_process` | external | External | callers: scripts/run-with-log.mjs, scripts/run-with-log.mjs | callees: none | tests: 0 | entry: none
+- `external:javascript:node:fs` | external | External | callers: scripts/clean-generated.mjs, scripts/clean-generated.mjs, scripts/run-with-log.mjs, scripts/run-with-log.mjs | callees: none | tests: 0 | entry: none
+- `external:javascript:node:path` | external | External | callers: scripts/clean-generated.mjs, scripts/run-with-log.mjs, scripts/run-with-log.mjs, vite.config.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:node:url` | external | External | callers: vite.config.ts, vite.config.ts, vitest.config.ts, vitest.config.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:react` | external | External | callers: src/App.tsx, src/App.tsx, src/components/BrandLogo.tsx, src/components/BrandLogo.tsx | callees: none | tests: 1 | entry: none
+- `external:javascript:react-dom` | external | External | callers: src/main.tsx, src/main.tsx | callees: none | tests: 0 | entry: none
+- `external:javascript:tailwind-merge` | external | External | callers: src/lib/utils.ts, src/lib/utils.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:vite-plus` | external | External | callers: vite.config.ts, vite.config.ts | callees: none | tests: 0 | entry: none
+- `external:javascript:vitest` | external | External | callers: src/lib/clipboard.test.ts, src/lib/clipboard.test.ts, src/lib/color-formats.test.ts, src/lib/color-formats.test.ts | callees: none | tests: 4 | entry: none
+- `package.json` | module | Repository | callers: none | callees: none | tests: 0 | entry: none
+- `scripts/clean-generated.mjs` | module | Repository | callers: none | callees: external:javascript:node:fs, external:javascript:node:fs, external:javascript:node:path | tests: 0 | entry: none
+- Showing 20 of 138 nodes. Query `impact --module <path>` or open the HTML hierarchy for the rest.
 
 ## Edges
 
-- repository -> scripts · calls
-- src -> external-dependencies · imports
-- src -> src-components · imports
-- src -> src-data · imports
-- src -> src-hooks · imports
-- src -> src-lib · imports
-- src -> src-types · imports
-- src-components -> external-dependencies · imports
-- src-components -> src-data · imports
-- src-components -> src-hooks · imports
-- src-components -> src-lib · imports
-- src-components -> src-types · imports
-- src-data -> src-types · imports
-- src-hooks -> external-dependencies · imports
-- src-hooks -> src-data · imports
-- src-hooks -> src-lib · imports
-- src-hooks -> src-types · imports
-- src-lib -> external-dependencies · imports
-- src-lib -> src-components · imports
-- src-lib -> src-data · imports
-- src-lib -> src-types · imports
-- vite-config -> external-dependencies · imports
+- `scripts/clean-generated.mjs` -> `external:javascript:node:fs` | calls
+- `scripts/clean-generated.mjs` -> `external:javascript:node:fs` | imports
+- `scripts/clean-generated.mjs` -> `external:javascript:node:path` | imports
+- `scripts/run-with-log.mjs` -> `external:javascript:node:child_process` | calls
+- `scripts/run-with-log.mjs` -> `external:javascript:node:child_process` | imports
+- `scripts/run-with-log.mjs` -> `external:javascript:node:fs` | calls
+- `scripts/run-with-log.mjs` -> `external:javascript:node:fs` | imports
+- `scripts/run-with-log.mjs` -> `external:javascript:node:path` | calls
+- `scripts/run-with-log.mjs` -> `external:javascript:node:path` | imports
+- `src/App.test.tsx` -> `external:javascript:@testing-library/react` | calls
+- `src/App.test.tsx` -> `external:javascript:@testing-library/react` | imports
+- `src/App.test.tsx` -> `external:javascript:@testing-library/user-event` | imports
+- `src/App.test.tsx` -> `src/App.tsx` | imports
+- `src/App.test.tsx` -> `src/components/ui/toast.tsx` | imports
+- `src/App.test.tsx` -> `src/data/presets.ts` | imports
+- `src/App.test.tsx` -> `src/lib/clipboard.ts` | imports
+- `src/App.test.tsx` -> `src/lib/color.ts` | calls
+- `src/App.test.tsx` -> `src/lib/color.ts` | imports
+- `src/App.test.tsx` -> `src/lib/storage.ts` | imports
+- `src/App.test.tsx` -> `src/lib/studio-storage.ts` | imports
+- `src/App.test.tsx` -> `src/types/palette.ts` | calls
+- `src/App.test.tsx` -> `src/types/palette.ts` | imports
+- `src/App.tsx` -> `external:javascript:@tabler/icons-react` | imports
+- `src/App.tsx` -> `external:javascript:react` | calls
+- `src/App.tsx` -> `external:javascript:react` | imports
+- `src/App.tsx` -> `src/components/BrandLogo.tsx` | imports
+- `src/App.tsx` -> `src/components/ThemeToggle.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/ContrastTool.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/GradientEditor.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/ImageExtractor.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/PaletteComposer.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/PaletteExport.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/PaletteLibrary.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/Playground.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/ScaleWorkspace.tsx` | imports
+- `src/App.tsx` -> `src/components/studio/StudioNavigation.tsx` | imports
+- `src/App.tsx` -> `src/components/ui/tooltip.tsx` | imports
+- `src/App.tsx` -> `src/hooks/use-studio-session.ts` | calls
+- `src/App.tsx` -> `src/hooks/use-studio-session.ts` | imports
+- `src/App.tsx` -> `src/types/studio.ts` | imports (type only)
+- `src/Studio.workflows.test.tsx` -> `external:javascript:@testing-library/react` | calls
+- `src/Studio.workflows.test.tsx` -> `external:javascript:@testing-library/react` | imports
+- `src/Studio.workflows.test.tsx` -> `external:javascript:@testing-library/user-event` | imports
+- `src/Studio.workflows.test.tsx` -> `src/App.tsx` | imports
+- `src/Studio.workflows.test.tsx` -> `src/lib/accessibility.ts` | calls
+- `src/Studio.workflows.test.tsx` -> `src/lib/accessibility.ts` | imports
+- `src/Studio.workflows.test.tsx` -> `src/lib/clipboard.ts` | imports
+- `src/Studio.workflows.test.tsx` -> `src/lib/palette-workflow.ts` | calls
+- `src/Studio.workflows.test.tsx` -> `src/lib/palette-workflow.ts` | imports
+- `src/Studio.workflows.test.tsx` -> `src/lib/project-file.ts` | calls
+- Showing 50 of 669 edges; JSON contains every edge and its evidence.
 
 ## Unknown
 
-- none
+- `scripts/clean-generated.mjs:8`: object-member-call-not-resolved (path)
+- `src/App.test.tsx:20`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:21`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:22`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:29`: object-member-call-not-resolved (userEvent)
+- `src/App.test.tsx:32`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:34`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:36`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:38`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:39`: object-member-call-not-resolved (screen)
+- `src/App.test.tsx:43`: object-member-call-not-resolved (userEvent)
+- `src/App.test.tsx:46`: object-member-call-not-resolved (screen)
 
 ## Flows
 
-- src/App.tsx:GradientEditor
-  src -> external-dependencies
-  reached external-dependencies
-- src/components/BrandLogo.tsx:BrandLogo
-  src-components -> external-dependencies
-  reached external-dependencies
-- package.json:name
-  repository -> scripts
-  reached scripts
-- src/data/official-presets.ts:swatch
-  src-data -> src-types
-  reached src-types
-- src/hooks/use-accent-theme.ts:useAccentTheme
-  src-hooks -> external-dependencies
-  reached external-dependencies
+- no source-backed call path from a recognized trigger
+
+## Architecture changes
+
+- Nodes: +0 / -0; edges: +0 / -0.
+- Boundary changes: 0; new cycles: 0.
+
+## Read next
+
+- Use `status` before relying on this generation.
+- Use `impact --changed` for possible impact and related test evidence.
+- Use `diff --before <model> --after <model>` for architecture changes.
