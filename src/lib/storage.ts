@@ -31,21 +31,10 @@ export const ensureAvailablePreset = (
   };
 };
 
-export const readStoredSettingsWithStatus = (): StoredRead<GeneratorSettings> => {
+export const parseSettings = (parsed: unknown): StoredRead<GeneratorSettings> => {
   const defaults = createDefaultSettings();
-  const stored = readLocalJson(STORAGE_KEYS.settings);
-
-  if (stored.discarded) {
-    return { value: defaults, discarded: true };
-  }
-
-  if (stored.value === null) {
-    return { value: defaults, discarded: false };
-  }
-
+  if (parsed === null) return { value: defaults, discarded: false };
   try {
-    const parsed = stored.value;
-
     if (!isRecord(parsed)) {
       return { value: defaults, discarded: true };
     }
@@ -65,10 +54,10 @@ export const readStoredSettingsWithStatus = (): StoredRead<GeneratorSettings> =>
         )
       : {};
 
+    const storedFormat = parsed.colorFormat;
     const colorFormat =
-      typeof parsed.colorFormat === 'string' &&
-      COLOR_FORMATS.some((format) => format.id === parsed.colorFormat)
-        ? (parsed.colorFormat as GeneratorSettings['colorFormat'])
+      typeof storedFormat === 'string' && COLOR_FORMATS.some((format) => format.id === storedFormat)
+        ? (storedFormat as GeneratorSettings['colorFormat'])
         : defaults.colorFormat;
 
     const theme: GeneratorSettings['theme'] = parsed.theme === 'light' ? 'light' : 'dark';
@@ -95,10 +84,17 @@ export const readStoredSettingsWithStatus = (): StoredRead<GeneratorSettings> =>
   }
 };
 
+export const readStoredSettingsWithStatus = (): StoredRead<GeneratorSettings> => {
+  const stored = readLocalJson(STORAGE_KEYS.settings);
+  return stored.discarded
+    ? { value: createDefaultSettings(), discarded: true }
+    : parseSettings(stored.value);
+};
+
 export const readStoredSettings = (): GeneratorSettings => readStoredSettingsWithStatus().value;
 
-export const writeStoredSettings = (settings: GeneratorSettings): void => {
-  writeLocalJson(STORAGE_KEYS.settings, settings);
+export const writeStoredSettings = (settings: GeneratorSettings): boolean => {
+  return writeLocalJson(STORAGE_KEYS.settings, settings);
 };
 
 export const readStoredCustomPresetsWithStatus = (): StoredRead<PresetRegistry> => {
@@ -109,6 +105,9 @@ export const readStoredCustomPresetsWithStatus = (): StoredRead<PresetRegistry> 
   }
 
   if (stored.value === null) {
+    return { value: {}, discarded: false };
+  }
+  if (isRecord(stored.value) && Object.keys(stored.value).length === 0) {
     return { value: {}, discarded: false };
   }
 
@@ -125,6 +124,6 @@ export const readStoredCustomPresetsWithStatus = (): StoredRead<PresetRegistry> 
 export const readStoredCustomPresets = (): PresetRegistry =>
   readStoredCustomPresetsWithStatus().value;
 
-export const writeStoredCustomPresets = (presetRegistry: PresetRegistry): void => {
-  writeLocalJson(STORAGE_KEYS.customPresets, presetRegistry);
+export const writeStoredCustomPresets = (presetRegistry: PresetRegistry): boolean => {
+  return writeLocalJson(STORAGE_KEYS.customPresets, presetRegistry);
 };

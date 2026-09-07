@@ -11,3 +11,24 @@ describe('persist adapter', () => {
     expect(readLocalJson('color-studio.test')).toEqual({ value: null, discarded: true });
   });
 });
+
+it('handles blocked storage access and quota errors without throwing', () => {
+  const descriptor = Object.getOwnPropertyDescriptor(window, 'localStorage')!;
+  try {
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get: () => {
+        throw new DOMException('Blocked', 'SecurityError');
+      },
+    });
+    expect(readLocalJson('test')).toEqual({ value: null, discarded: false });
+    expect(writeLocalJson('test', { ok: true })).toBe(false);
+  } finally {
+    Object.defineProperty(window, 'localStorage', descriptor);
+  }
+  const write = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+    throw new DOMException('Full', 'QuotaExceededError');
+  });
+  expect(writeLocalJson('test', {})).toBe(false);
+  write.mockRestore();
+});

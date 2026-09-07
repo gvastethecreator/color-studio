@@ -25,3 +25,20 @@ describe('color utilities', () => {
     expect(getSafeActiveFamily(palettes, 'does-not-exist')?.id).toBe(palettes[0]?.id);
   });
 });
+
+it('keeps each hue in an imported fixed-stop scale after adjustment', () => {
+  const colors = ['#FF0000', '#00FF00', '#0000FF'];
+  const preset = {
+    rainbow: {
+      name: 'Rainbow',
+      description: 'Three hues',
+      families: [
+        { id: 'colors', name: 'Colors', steps: colors.map((hex, i) => ({ step: i * 100, hex })) },
+      ],
+    },
+  };
+  const settings = { ...createDefaultSettings(), preset: 'rainbow' };
+  expect(generatePalettes(settings, preset)[0]!.steps.map((step) => step.hex)).toEqual(colors);
+  const adjusted = generatePalettes({ ...settings, hueShift: 30 }, preset)[0]!.steps;
+  expect(new Set(adjusted.map((step) => Math.round(step.h))).size).toBe(3);
+});

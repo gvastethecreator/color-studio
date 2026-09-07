@@ -176,7 +176,11 @@ const formatChannel = (value: number, decimals: number): string => {
 const formatPercent = (value: number, decimals: number): string =>
   `${formatChannel(value, decimals)}%`;
 
-const oklchToLinearRgb = (l: number, c: number, h: number): { r: number; g: number; b: number } => {
+export const oklchToLinearRgb = (
+  l: number,
+  c: number,
+  h: number,
+): { r: number; g: number; b: number } => {
   const hRad = (h * Math.PI) / 180;
   const a = c * Math.cos(hRad);
   const b = c * Math.sin(hRad);
@@ -265,16 +269,21 @@ const rgbToXyz = ({ r, g, b }: RgbTuple): { x: number; y: number; z: number } =>
 };
 
 const xyzToLab = ({ x, y, z }: { x: number; y: number; z: number }) => {
-  const xn = 0.95047;
+  // CSS Lab uses D50. Adapt the sRGB D65 tristimulus values with Bradford.
+  // https://www.w3.org/TR/css-color-4/#color-conversion-code
+  const adaptedX = 1.0479297925449969 * x + 0.022946870601609652 * y - 0.05019226628920524 * z;
+  const adaptedY = 0.02962780877005599 * x + 0.9904344267538799 * y - 0.017073799063418826 * z;
+  const adaptedZ = -0.009243040646204504 * x + 0.015055191490298152 * y + 0.7518742814281371 * z;
+  const xn = 0.3457 / 0.3585;
   const yn = 1.0;
-  const zn = 1.08883;
+  const zn = (1 - 0.3457 - 0.3585) / 0.3585;
   const transform = (value: number, ref: number): number => {
     const ratio = value / ref;
-    return ratio > 0.008856 ? Math.cbrt(ratio) : 7.787 * ratio + 16 / 116;
+    return ratio > 216 / 24389 ? Math.cbrt(ratio) : ((24389 / 27) * ratio + 16) / 116;
   };
-  const fx = transform(x, xn);
-  const fy = transform(y, yn);
-  const fz = transform(z, zn);
+  const fx = transform(adaptedX, xn);
+  const fy = transform(adaptedY, yn);
+  const fz = transform(adaptedZ, zn);
   return {
     l: 116 * fy - 16,
     a: 500 * (fx - fy),

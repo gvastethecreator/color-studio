@@ -78,3 +78,8 @@ describe('storage helpers', () => {
     expect(next.overrides).toEqual({});
   });
 });
+
+it('treats an empty custom preset registry as a valid saved workspace', () => {
+  writeStoredCustomPresets({});
+  expect(readStoredCustomPresetsWithStatus()).toEqual({ value: {}, discarded: false });
+});

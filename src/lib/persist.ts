@@ -4,13 +4,18 @@ export interface StoredRead<T> {
   discarded: boolean;
 }
 
-export const hasStorage = (): boolean =>
-  typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+export const hasStorage = (): boolean => {
+  try {
+    return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+  } catch {
+    return false;
+  }
+};
 
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-export const readLocalJson = (key: string): StoredRead<unknown | null> => {
+export const readLocalJson = (key: string): StoredRead<unknown> => {
   if (!hasStorage()) {
     return { value: null, discarded: false };
   }
@@ -26,9 +31,12 @@ export const readLocalJson = (key: string): StoredRead<unknown | null> => {
   }
 };
 
-export const writeLocalJson = (key: string, value: unknown): void => {
-  if (!hasStorage()) {
-    return;
+export const writeLocalJson = (key: string, value: unknown): boolean => {
+  try {
+    if (!hasStorage()) return false;
+    window.localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
   }
-  window.localStorage.setItem(key, JSON.stringify(value));
 };

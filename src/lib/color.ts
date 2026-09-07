@@ -78,12 +78,9 @@ const computeStepsFromHex = (
   familyOverride: GeneratorSettings['overrides'][string],
   intrinsicChroma: number,
 ): ColorStep[] => {
-  const anchorStep = sourceSteps[0];
-  const anchorOklch = anchorStep ? hexToOklch(anchorStep.hex) : { l: 0.5, c: 0, h: 0 };
-  const effectiveHue = normalizeHue(anchorOklch.h + settings.hueShift + familyOverride.hueShift);
-
   return sourceSteps.map((entry) => {
     const oklch = hexToOklch(entry.hex);
+    const effectiveHue = normalizeHue(oklch.h + settings.hueShift + familyOverride.hueShift);
     const l = clamp(oklch.l * settings.lightnessScale * familyOverride.lightnessScale, 0, 1);
     const c = clamp(
       oklch.c * settings.chromaScale * familyOverride.chromaScale * intrinsicChroma,
@@ -149,7 +146,8 @@ export const getSafeActiveFamily = (
   palettes: ColorFamily[],
   selectedId: string | null,
 ): ColorFamily | null => {
-  if (palettes.length === 0) return null;
-  if (!selectedId) return palettes[0];
-  return palettes.find((palette) => palette.id === selectedId) ?? palettes[0];
+  const first = palettes[0];
+  if (!first) return null;
+  if (!selectedId) return first;
+  return palettes.find((palette) => palette.id === selectedId) ?? first;
 };

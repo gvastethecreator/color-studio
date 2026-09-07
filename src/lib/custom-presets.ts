@@ -1,5 +1,6 @@
 import { PRESETS } from '@/data/presets';
 import type { PresetDefinition, PresetFamilyDefinition, PresetRegistry } from '@/types/palette';
+import { isValidHex, normalizeHex } from '@/lib/color-formats';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -22,14 +23,39 @@ const normalizeFamily = (family: unknown, index: number): PresetFamilyDefinition
   const intrinsicChroma =
     typeof family.intrinsicChroma === 'number' ? family.intrinsicChroma : undefined;
 
-  if (!id || !name || Number.isNaN(baseHue)) {
+  const steps = Array.isArray(family.steps)
+    ? family.steps.map((entry) => {
+        if (
+          !isRecord(entry) ||
+          typeof entry.step !== 'number' ||
+          !Number.isFinite(entry.step) ||
+          typeof entry.hex !== 'string' ||
+          !isValidHex(entry.hex)
+        )
+          throw new Error(`Family ${index + 1} has an invalid color stop.`);
+        return { step: entry.step, hex: normalizeHex(entry.hex) };
+      })
+    : undefined;
+  if (
+    steps &&
+    (steps.length < 2 ||
+      steps.length > 24 ||
+      new Set(steps.map((s) => s.step)).size !== steps.length)
+  )
+    throw new Error(`Family ${index + 1} needs 2–24 unique steps.`);
+  if (
+    !id ||
+    !name ||
+    (!steps && !Number.isFinite(baseHue)) ||
+    (intrinsicChroma !== undefined && (!Number.isFinite(intrinsicChroma) || intrinsicChroma < 0))
+  ) {
     throw new Error(`Family ${index + 1} is missing required fields.`);
   }
 
   return {
     id,
     name,
-    baseHue,
+    ...(steps ? { steps } : { baseHue }),
     ...(intrinsicChroma !== undefined ? { intrinsicChroma } : {}),
   };
 };
@@ -48,7 +74,7 @@ const normalizePreset = (value: unknown, fallbackId?: string): [string, PresetDe
       : 'Imported custom preset.';
   const rawFamilies = Array.isArray(value.families) ? value.families : null;
 
-  if (!id || !name || !rawFamilies || rawFamilies.length === 0) {
+  if (!id || !name || !rawFamilies || rawFamilies.length === 0 || rawFamilies.length > 100) {
     throw new Error('Each preset needs id or name, description, and at least one family.');
   }
 
