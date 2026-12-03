@@ -73,7 +73,7 @@ Contrast badges use unrounded WCAG text thresholds; displayed ratios are rounded
 
 ## Quick start
 
-Install Node.js 22.12+, 24+, or 26+ and pnpm 12.0.0.
+Install Node.js 22.18+, 24.11+, or 26+ and pnpm 12.0.0.
 
 ```sh
 pnpm install --frozen-lockfile

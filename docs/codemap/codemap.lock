@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "source_commit": "a1bfb61d78a0e872089c3849a34a9f444961d6e4",
+  "source_commit": "e4fdd2a28b6fcae659a70092882e82796f3a6c43",
   "working_tree_dirty": true,
-  "generated_at": "2026-09-07T23:52:55Z",
-  "generation_id": "bf922dc7e69f0b64767a979534e76a4c7104352675a16fee0ae78597aeee8db7",
+  "generated_at": "2026-12-03T21:51:10Z",
+  "generation_id": "0853b5a5c8dd8bdf358c833209cacaa4d90508b5ffcba76abf819027032b38c6",
   "analysis": {
     "version": "syntax-1",
-    "digest": "f0425aaa701d9cbf50227a799d98d8e4b00b9fabff9ce823c4d70414555dc774"
+    "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
   },
   "inventory": {
     "policy": {
@@ -46,8 +46,8 @@
         "path": "package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "e993c1041410319d2ef73808140adbed6b263eea515ece1dbcebdb4529d94cc3",
-        "size": 1749
+        "digest": "e80f467e2cc4e7af377a7f987daf6252080becd126e941a01dd0cee193014cbb",
+        "size": 1753
       },
       {
         "path": "scripts/clean-generated.mjs",
@@ -550,8 +550,8 @@
         "path": "src/lib/clipboard.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
-        "size": 1986
+        "digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
+        "size": 1994
       },
       {
         "path": "src/lib/clipboard.ts",
@@ -564,8 +564,8 @@
         "path": "src/lib/color-formats.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
-        "size": 3017
+        "digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
+        "size": 3025
       },
       {
         "path": "src/lib/color-formats.ts",
@@ -655,8 +655,8 @@
         "path": "src/lib/file.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
-        "size": 513
+        "digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
+        "size": 521
       },
       {
         "path": "src/lib/file.ts",
@@ -844,8 +844,8 @@
         "path": "src/test/setup.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
-        "size": 1498
+        "digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
+        "size": 1506
       },
       {
         "path": "src/types/palette.ts",
@@ -865,8 +865,8 @@
         "path": "tsconfig.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "233ef783f3ed121e40659e8731144d68e6dec2a0479bc994ece3341a301ea946",
-        "size": 713
+        "digest": "677c5f69bd035c9fe9ae16ae47211b6edbe152dae7cadfd867a91f8e4b33161f",
+        "size": 684
       },
       {
         "path": "vite.config.ts",
@@ -879,16 +879,16 @@
         "path": "vitest.config.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
-        "size": 873
+        "digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
+        "size": 869
       }
     ],
-    "digest": "bb5d24952dfec125be0b5209ac6fa08ce7a97647fa8655af0b5642a98388aae6"
+    "digest": "9a03cf0787a1de7abe4a6f0545255526f1289bece64e18ec997af9eae63cc897"
   },
-  "source_digest": "19abdaac63b89710a07efe67b00f31fea3ececbb59ca8fd71cd64d750e473b89",
+  "source_digest": "dc1e8a0bbb1df4154430c4025e30f00d6aef6103841e5be357bb66795062bafd",
   "artifact_hashes": {
-    "codemap.json": "9d7e68032a6db0ccdada6e4e768d8c037849c236f86c1a33e93247a4bf98e3b7",
-    "codemap.md": "bcf0f13052b001f69ea125a879089f0b2f09c393f0ccc4b6cd7e6d87b1f078be",
-    "codemap.html": "c46d2d658d773b4eb2b0323829830c8a1f0116fe5a37d41a7c48e8b8851a7132"
+    "codemap.json": "f19ca9a09fa8323e98f3fa07a6278c2c7c7a75d3e198acd5c675943a175b5a61",
+    "codemap.md": "068d0cb24084cadc819e9a62ec442adf596f0537bf541fb169db2235ba32f6bf",
+    "codemap.html": "28f03d83e85c04342b67f836489499db86d6253dccbb45b49822bba09ee48d87"
   }
 }

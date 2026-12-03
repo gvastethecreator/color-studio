@@ -149,3 +149,17 @@
     transform: scale(2.4);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo,
+  .brand-logo:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .brand-logo[data-pulse='true'],
+  .brand-logo[data-burst='true'] .brand-logo__particle,
+  .brand-logo[data-ripple='true'] .brand-logo__ripple {
+    animation: none;
+  }
+}

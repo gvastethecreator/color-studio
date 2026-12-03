@@ -1,15 +1,15 @@
 # Code map: color-studio
 
-Generated: 2026-09-07T23:52:55Z | Commit: `a1bfb61d78a0` | Schema: 2
-Generation: `bf922dc7e69f0b64767a979534e76a4c7104352675a16fee0ae78597aeee8db7`
+Generated: 2026-12-03T21:51:10Z | Commit: `e4fdd2a28b6f` | Schema: 2
+Generation: `0853b5a5c8dd8bdf358c833209cacaa4d90508b5ffcba76abf819027032b38c6`
 Scope: . | Inventory: working-tree
-Nodes: 138 | Edges: 669 | Flows: 0
+Nodes: 137 | Edges: 677 | Flows: 0
 
 ## Coverage
 
 - Analysis: **partial**; 114 analyzed of 120 included files.
 - Configuration files: 1; omitted untracked files: 0.
-- Unresolved references and analysis limits: 437.
+- Unresolved references and analysis limits: 402.
 - Static references and call paths do not prove runtime execution or test coverage.
 
 ## Modules
@@ -30,11 +30,11 @@ Nodes: 138 | Edges: 669 | Flows: 0
 - `external:javascript:react` | external | External | callers: src/App.tsx, src/App.tsx, src/components/BrandLogo.tsx, src/components/BrandLogo.tsx | callees: none | tests: 1 | entry: none
 - `external:javascript:react-dom` | external | External | callers: src/main.tsx, src/main.tsx | callees: none | tests: 0 | entry: none
 - `external:javascript:tailwind-merge` | external | External | callers: src/lib/utils.ts, src/lib/utils.ts | callees: none | tests: 0 | entry: none
-- `external:javascript:vite-plus` | external | External | callers: vite.config.ts, vite.config.ts | callees: none | tests: 0 | entry: none
-- `external:javascript:vitest` | external | External | callers: src/lib/clipboard.test.ts, src/lib/clipboard.test.ts, src/lib/color-formats.test.ts, src/lib/color-formats.test.ts | callees: none | tests: 4 | entry: none
+- `external:javascript:vite-plus` | external | External | callers: src/lib/clipboard.test.ts, src/lib/clipboard.test.ts, src/lib/color-formats.test.ts, src/lib/color-formats.test.ts | callees: none | tests: 4 | entry: none
 - `package.json` | module | Repository | callers: none | callees: none | tests: 0 | entry: none
 - `scripts/clean-generated.mjs` | module | Repository | callers: none | callees: external:javascript:node:fs, external:javascript:node:fs, external:javascript:node:path | tests: 0 | entry: none
-- Showing 20 of 138 nodes. Query `impact --module <path>` or open the HTML hierarchy for the rest.
+- `scripts/run-with-log.mjs` | module | Repository | callers: none | callees: external:javascript:node:child_process, external:javascript:node:child_process, external:javascript:node:fs, external:javascript:node:fs | tests: 0 | entry: none
+- Showing 20 of 137 nodes. Query `impact --module <path>` or open the HTML hierarchy for the rest.
 
 ## Edges
 
@@ -88,7 +88,7 @@ Nodes: 138 | Edges: 669 | Flows: 0
 - `src/Studio.workflows.test.tsx` -> `src/lib/palette-workflow.ts` | calls
 - `src/Studio.workflows.test.tsx` -> `src/lib/palette-workflow.ts` | imports
 - `src/Studio.workflows.test.tsx` -> `src/lib/project-file.ts` | calls
-- Showing 50 of 669 edges; JSON contains every edge and its evidence.
+- Showing 50 of 677 edges; JSON contains every edge and its evidence.
 
 ## Unknown
 
@@ -111,7 +111,7 @@ Nodes: 138 | Edges: 669 | Flows: 0
 
 ## Architecture changes
 
-- Nodes: +0 / -0; edges: +0 / -0.
+- Nodes: +0 / -1; edges: +17 / -9.
 - Boundary changes: 0; new cycles: 0.
 
 ## Read next

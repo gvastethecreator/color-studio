@@ -539,3 +539,27 @@ textarea {
     background-color 200ms ease-out,
     color 200ms ease-out;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  aside,
+  [data-slot='tooltip-popup'],
+  [data-slot='menu-popup'],
+  [data-slot='popover-popup'],
+  [data-slot='select-popup'],
+  [data-slot='toast-popup'],
+  [data-slot='tabs-content'],
+  [data-slot='field'],
+  [data-slot='badge'],
+  [data-animate='enter'],
+  [data-animate='view-enter'],
+  [data-animate='swatch-stagger'],
+  .row-animate-enter,
+  .col-animate-enter,
+  .swatch-hover-transition,
+  .swatch-hover-transition:hover {
+    animation: none;
+    transition: none;
+  }
+}

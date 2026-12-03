@@ -284,7 +284,11 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  outline: none;
+}
+
+.studio-workspace:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .studio-tool-loading {
@@ -772,7 +776,8 @@
   justify-content: space-between;
 }
 
-.studio-range-field output {
+.studio-range-field output,
+.studio-selection-title strong {
   color: var(--studio-muted);
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -794,12 +799,6 @@
 .studio-selection-title {
   justify-content: space-between;
   margin-bottom: 0.8rem;
-}
-
-.studio-selection-title strong {
-  color: var(--studio-muted);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
 }
 
 .studio-boundary-note {

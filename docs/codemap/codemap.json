@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-09-07T23:52:55Z",
-  "generated_from_commit": "a1bfb61d78a0e872089c3849a34a9f444961d6e4",
+  "generated_at": "2026-12-03T21:51:10Z",
+  "generated_from_commit": "e4fdd2a28b6fcae659a70092882e82796f3a6c43",
   "scope": [
     "."
   ],
   "analysis": {
     "version": "syntax-1",
-    "digest": "f0425aaa701d9cbf50227a799d98d8e4b00b9fabff9ce823c4d70414555dc774"
+    "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
   },
   "inventory": {
     "policy": {
@@ -47,8 +47,8 @@
         "path": "package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "e993c1041410319d2ef73808140adbed6b263eea515ece1dbcebdb4529d94cc3",
-        "size": 1749
+        "digest": "e80f467e2cc4e7af377a7f987daf6252080becd126e941a01dd0cee193014cbb",
+        "size": 1753
       },
       {
         "path": "scripts/clean-generated.mjs",
@@ -551,8 +551,8 @@
         "path": "src/lib/clipboard.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
-        "size": 1986
+        "digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
+        "size": 1994
       },
       {
         "path": "src/lib/clipboard.ts",
@@ -565,8 +565,8 @@
         "path": "src/lib/color-formats.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
-        "size": 3017
+        "digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
+        "size": 3025
       },
       {
         "path": "src/lib/color-formats.ts",
@@ -656,8 +656,8 @@
         "path": "src/lib/file.test.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
-        "size": 513
+        "digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
+        "size": 521
       },
       {
         "path": "src/lib/file.ts",
@@ -845,8 +845,8 @@
         "path": "src/test/setup.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
-        "size": 1498
+        "digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
+        "size": 1506
       },
       {
         "path": "src/types/palette.ts",
@@ -866,8 +866,8 @@
         "path": "tsconfig.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "233ef783f3ed121e40659e8731144d68e6dec2a0479bc994ece3341a301ea946",
-        "size": 713
+        "digest": "677c5f69bd035c9fe9ae16ae47211b6edbe152dae7cadfd867a91f8e4b33161f",
+        "size": 684
       },
       {
         "path": "vite.config.ts",
@@ -880,14 +880,14 @@
         "path": "vitest.config.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
-        "size": 873
+        "digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
+        "size": 869
       }
     ],
-    "digest": "bb5d24952dfec125be0b5209ac6fa08ce7a97647fa8655af0b5642a98388aae6"
+    "digest": "9a03cf0787a1de7abe4a6f0545255526f1289bece64e18ec997af9eae63cc897"
   },
   "coverage": {
-    "discovered_files": 151,
+    "discovered_files": 154,
     "included_files": 120,
     "analyzed_files": 114,
     "configuration_files": 1,
@@ -1420,6 +1420,18 @@
       },
       {
         "path": "docs/README.md",
+        "reason": "not-source"
+      },
+      {
+        "path": "docs/agents/domain.md",
+        "reason": "not-source"
+      },
+      {
+        "path": "docs/agents/issue-tracker.md",
+        "reason": "not-source"
+      },
+      {
+        "path": "docs/agents/triage-labels.md",
         "reason": "not-source"
       },
       {
@@ -3524,18 +3536,6 @@
         "reason": "object-member-call-not-resolved"
       },
       {
-        "path": "src/components/studio/ColorField.tsx",
-        "line": 46,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/components/studio/ColorField.tsx",
-        "line": 47,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
         "path": "src/components/studio/ColorInspector.tsx",
         "line": 82,
         "reference": "& tints",
@@ -3558,12 +3558,6 @@
         "line": 69,
         "reference": "HARMONY_OPTIONS",
         "reason": "object-member-call-not-resolved"
-      },
-      {
-        "path": "src/components/studio/PaletteComposer.tsx",
-        "line": 111,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
       },
       {
         "path": "src/components/studio/PaletteComposer.tsx",
@@ -3752,18 +3746,6 @@
         "reason": "object-member-call-not-resolved"
       },
       {
-        "path": "src/lib/color.test.ts",
-        "line": 7,
-        "reference": "normalizeHue",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/color.test.ts",
-        "line": 8,
-        "reference": "normalizeHue",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
         "path": "src/lib/color.ts",
         "line": 56,
         "reference": "BASELINE_CURVE",
@@ -3774,36 +3756,6 @@
         "line": 6,
         "reference": "vi",
         "reason": "object-member-call-not-resolved"
-      },
-      {
-        "path": "src/lib/gradient.ts",
-        "line": 17,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/palette-workflow.ts",
-        "line": 72,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/palette-workflow.ts",
-        "line": 122,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/palette-workflow.ts",
-        "line": 122,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/palette-workflow.ts",
-        "line": 196,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
       },
       {
         "path": "src/lib/playground-export.ts",
@@ -3824,166 +3776,16 @@
         "reason": "object-member-call-not-resolved"
       },
       {
-        "path": "src/lib/playground-storage.ts",
-        "line": 34,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/playground-storage.ts",
-        "line": 34,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/playground-storage.ts",
-        "line": 65,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/playground-storage.ts",
-        "line": 69,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/project-file.ts",
-        "line": 73,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/project-file.ts",
-        "line": 74,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
         "path": "src/lib/storage.ts",
         "line": 59,
         "reference": "COLOR_FORMATS",
         "reason": "object-member-call-not-resolved"
       },
       {
-        "path": "src/lib/studio-color.test.ts",
-        "line": 11,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-color.test.ts",
-        "line": 12,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-color.test.ts",
-        "line": 13,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
         "path": "src/lib/studio-notify.ts",
         "line": 8,
         "reference": "toastManager",
         "reason": "object-member-call-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 98,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 99,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 106,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 107,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 134,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 142,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 156,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 170,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 214,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 215,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 218,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 219,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 225,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 226,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 229,
-        "reference": "isValidHex",
-        "reason": "call-target-symbol-not-resolved"
-      },
-      {
-        "path": "src/lib/studio-storage.ts",
-        "line": 230,
-        "reference": "normalizeHex",
-        "reason": "call-target-symbol-not-resolved"
       },
       {
         "path": "src/main.tsx",
@@ -4542,7 +4344,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "import",
             "resolved_target": "external:javascript:@testing-library/jest-dom"
           }
@@ -4560,7 +4362,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "import",
             "resolved_target": "external:javascript:@testing-library/jest-dom"
           }
@@ -4686,7 +4488,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "import",
             "resolved_target": "external:javascript:@testing-library/react"
           }
@@ -5990,7 +5792,7 @@
             "start_line": 29,
             "end_line": 29,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "call",
             "resolved_target": "external:javascript:@testing-library/react",
             "target_symbol": "cleanup"
@@ -6255,7 +6057,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "import",
             "resolved_target": "external:javascript:@vitejs/plugin-react"
           },
@@ -6706,7 +6508,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           },
@@ -7340,69 +7142,6 @@
       "type": "external",
       "boundary": "External",
       "entrypoints": [],
-      "tests": [],
-      "test_evidence": [],
-      "analysis": "reference-only",
-      "is_test": false,
-      "symbols": [],
-      "evidence": {
-        "status": "verified",
-        "locations": [
-          {
-            "path": "vite.config.ts",
-            "symbol": "import { defineConfig } from 'vite-plus';",
-            "start_line": 5,
-            "end_line": 5,
-            "extractor": "tree-sitter-typescript",
-            "source_digest": "451d964e961719aa982a2f17b6cdb650c49299f64950eb41a73356d1ec54a26b",
-            "kind": "import",
-            "resolved_target": "external:javascript:vite-plus"
-          },
-          {
-            "path": "vite.config.ts",
-            "symbol": "import 'vite-plus';",
-            "start_line": 6,
-            "end_line": 6,
-            "extractor": "tree-sitter-typescript",
-            "source_digest": "451d964e961719aa982a2f17b6cdb650c49299f64950eb41a73356d1ec54a26b",
-            "kind": "import",
-            "resolved_target": "external:javascript:vite-plus"
-          },
-          {
-            "path": "vite.config.ts",
-            "symbol": "defineConfig({\n  base: isPagesBuild ? pagesBase : '/',\n  plugins: [react(), tailwindcss()],\n  resolve: {\n    alias: {\n      '@': path.resolve(rootDir, './src'),\n    },\n  },\n  server: {\n    host: '0.0.0.0',\n    port: 3000,\n  },\n  preview: {\n    host: '0.0.0.0',\n    port: 4173,\n  },\n  build: {\n    outDir: 'dist',\n    sourcemap: true,\n    reportCompressedSize: true,\n  },\n  test: {\n    environment: 'jsdom',\n    globals: true,\n    setupFiles: ['./src/test/setup.ts'],\n    include: ['src/**/*.test.{ts,tsx}'],\n    coverage: {\n      provider: 'istanbul',\n      reporter: ['text', 'json-summary', 'html', 'lcov'],\n      reportsDirectory: './logs/coverage',\n      exclude: ['src/test/**', '**/*.d.ts', 'src/components/ui/**', 'src/hooks/**', 'src/main.tsx'],\n      thresholds: {\n        lines: 73,\n        statements: 72,\n        functions: 69,\n        branches: 55,\n      },\n    },\n  },\n  lint: {\n    options: { typeAware: true, typeCheck: true },\n    ignorePatterns: ['dist/**', 'logs/**', 'node_modules/**', '.agents/**', '.local/**'],\n  },\n  fmt: {\n    semi: true,\n    singleQuote: true,\n    experimentalSortPackageJson: true,\n    ignorePatterns: ['.agents/**', '.local/**', 'docs/codemap/**', '**/*.md'],\n  },\n  run: {\n    cache: {\n      scripts: true,\n      tasks: true,\n    },\n  },\n  staged: {\n    '*.{css,js,json,jsx,md,ts,tsx}': 'vp check --fix',\n  },\n})",
-            "start_line": 14,
-            "end_line": 72,
-            "extractor": "tree-sitter-typescript",
-            "source_digest": "451d964e961719aa982a2f17b6cdb650c49299f64950eb41a73356d1ec54a26b",
-            "kind": "call",
-            "resolved_target": "external:javascript:vite-plus",
-            "target_symbol": "defineConfig"
-          }
-        ]
-      },
-      "callers": [
-        {
-          "id": "vite.config.ts",
-          "type": "calls",
-          "type_only": false
-        },
-        {
-          "id": "vite.config.ts",
-          "type": "imports",
-          "type_only": false
-        }
-      ],
-      "callees": [],
-      "parent": "External"
-    },
-    {
-      "id": "external:javascript:vitest",
-      "path": "external:javascript:vitest",
-      "label": "vitest",
-      "type": "external",
-      "boundary": "External",
-      "entrypoints": [],
       "tests": [
         "src/lib/clipboard.test.ts",
         "src/lib/color-formats.test.ts",
@@ -7415,13 +7154,13 @@
           "type": "imports",
           "location": {
             "path": "src/lib/clipboard.test.ts",
-            "symbol": "import { describe, expect, it, vi } from 'vitest';",
+            "symbol": "import { describe, expect, it, vi } from 'vite-plus/test';",
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         },
         {
@@ -7429,13 +7168,13 @@
           "type": "imports",
           "location": {
             "path": "src/lib/color-formats.test.ts",
-            "symbol": "import { describe, expect, it } from 'vitest';",
+            "symbol": "import { describe, expect, it } from 'vite-plus/test';",
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         },
         {
@@ -7443,13 +7182,13 @@
           "type": "imports",
           "location": {
             "path": "src/lib/file.test.ts",
-            "symbol": "import { vi } from 'vitest';",
+            "symbol": "import { vi } from 'vite-plus/test';",
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         },
         {
@@ -7457,13 +7196,13 @@
           "type": "imports",
           "location": {
             "path": "src/test/setup.ts",
-            "symbol": "import { afterEach, vi } from 'vitest';",
+            "symbol": "import { afterEach, vi } from 'vite-plus/test';",
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         },
         {
@@ -7475,9 +7214,9 @@
             "start_line": 4,
             "end_line": 64,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "describe"
           }
         },
@@ -7490,9 +7229,9 @@
             "start_line": 20,
             "end_line": 30,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7505,9 +7244,9 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7520,9 +7259,9 @@
             "start_line": 29,
             "end_line": 29,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7535,9 +7274,9 @@
             "start_line": 32,
             "end_line": 48,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7550,9 +7289,9 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7565,9 +7304,9 @@
             "start_line": 46,
             "end_line": 46,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7580,9 +7319,9 @@
             "start_line": 47,
             "end_line": 47,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7595,9 +7334,9 @@
             "start_line": 50,
             "end_line": 63,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7610,9 +7349,9 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7625,9 +7364,9 @@
             "start_line": 29,
             "end_line": 93,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "describe"
           }
         },
@@ -7640,9 +7379,9 @@
             "start_line": 30,
             "end_line": 33,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7655,9 +7394,9 @@
             "start_line": 31,
             "end_line": 31,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7670,9 +7409,9 @@
             "start_line": 32,
             "end_line": 32,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7685,9 +7424,9 @@
             "start_line": 35,
             "end_line": 39,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7700,9 +7439,9 @@
             "start_line": 36,
             "end_line": 36,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7715,9 +7454,9 @@
             "start_line": 37,
             "end_line": 37,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7730,9 +7469,9 @@
             "start_line": 38,
             "end_line": 38,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7745,9 +7484,9 @@
             "start_line": 41,
             "end_line": 48,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7760,9 +7499,9 @@
             "start_line": 42,
             "end_line": 42,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7775,9 +7514,9 @@
             "start_line": 43,
             "end_line": 43,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7790,9 +7529,9 @@
             "start_line": 44,
             "end_line": 44,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7805,9 +7544,9 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7820,9 +7559,9 @@
             "start_line": 46,
             "end_line": 46,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7835,9 +7574,9 @@
             "start_line": 47,
             "end_line": 47,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7850,9 +7589,9 @@
             "start_line": 50,
             "end_line": 53,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7865,9 +7604,9 @@
             "start_line": 51,
             "end_line": 51,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7880,9 +7619,9 @@
             "start_line": 52,
             "end_line": 52,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7895,9 +7634,9 @@
             "start_line": 55,
             "end_line": 58,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7910,9 +7649,9 @@
             "start_line": 57,
             "end_line": 57,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7925,9 +7664,9 @@
             "start_line": 60,
             "end_line": 63,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7940,9 +7679,9 @@
             "start_line": 61,
             "end_line": 61,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7955,9 +7694,9 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -7970,9 +7709,9 @@
             "start_line": 65,
             "end_line": 69,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -7985,9 +7724,9 @@
             "start_line": 67,
             "end_line": 67,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8000,9 +7739,9 @@
             "start_line": 68,
             "end_line": 68,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8015,9 +7754,9 @@
             "start_line": 71,
             "end_line": 74,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -8030,9 +7769,9 @@
             "start_line": 72,
             "end_line": 72,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8045,9 +7784,9 @@
             "start_line": 73,
             "end_line": 73,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8060,9 +7799,9 @@
             "start_line": 76,
             "end_line": 80,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -8075,9 +7814,9 @@
             "start_line": 77,
             "end_line": 77,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8090,9 +7829,9 @@
             "start_line": 78,
             "end_line": 78,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8105,9 +7844,9 @@
             "start_line": 79,
             "end_line": 79,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8120,9 +7859,9 @@
             "start_line": 82,
             "end_line": 92,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           }
         },
@@ -8135,9 +7874,9 @@
             "start_line": 83,
             "end_line": 83,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8150,9 +7889,9 @@
             "start_line": 86,
             "end_line": 86,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8165,9 +7904,9 @@
             "start_line": 89,
             "end_line": 89,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         },
@@ -8180,9 +7919,9 @@
             "start_line": 28,
             "end_line": 31,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "afterEach"
           }
         }
@@ -8195,33 +7934,33 @@
         "locations": [
           {
             "path": "src/lib/clipboard.test.ts",
-            "symbol": "import { describe, expect, it, vi } from 'vitest';",
+            "symbol": "import { describe, expect, it, vi } from 'vite-plus/test';",
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           },
           {
             "path": "src/lib/color-formats.test.ts",
-            "symbol": "import { describe, expect, it } from 'vitest';",
+            "symbol": "import { describe, expect, it } from 'vite-plus/test';",
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           },
           {
             "path": "src/lib/file.test.ts",
-            "symbol": "import { vi } from 'vitest';",
+            "symbol": "import { vi } from 'vite-plus/test';",
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         ]
       },
@@ -8262,6 +8001,16 @@
           "type_only": false
         },
         {
+          "id": "vite.config.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
+          "id": "vite.config.ts",
+          "type": "imports",
+          "type_only": false
+        },
+        {
           "id": "vitest.config.ts",
           "type": "calls",
           "type_only": false
@@ -8296,7 +8045,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "json-manifest",
-            "source_digest": "e993c1041410319d2ef73808140adbed6b263eea515ece1dbcebdb4529d94cc3",
+            "source_digest": "e80f467e2cc4e7af377a7f987daf6252080becd126e941a01dd0cee193014cbb",
             "kind": "file"
           }
         ]
@@ -10268,6 +10017,11 @@
           "type_only": false
         },
         {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
           "id": "src/lib/color-input.ts",
           "type": "calls",
           "type_only": false
@@ -10846,6 +10600,11 @@
         {
           "id": "src/lib/accessibility.ts",
           "type": "imports",
+          "type_only": false
+        },
+        {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
           "type_only": false
         },
         {
@@ -14886,7 +14645,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "file"
           }
         ]
@@ -14894,12 +14653,12 @@
       "callers": [],
       "callees": [
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "calls",
           "type_only": false
         },
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "imports",
           "type_only": false
         },
@@ -14996,7 +14755,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "import",
             "resolved_target": "src/lib/clipboard.ts"
           }
@@ -15010,7 +14769,7 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
             "resolved_target": "src/lib/clipboard.ts",
             "target_symbol": "copyTextToClipboard"
@@ -15025,7 +14784,7 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
             "resolved_target": "src/lib/clipboard.ts",
             "target_symbol": "copyTextToClipboard"
@@ -15040,7 +14799,7 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
             "resolved_target": "src/lib/clipboard.ts",
             "target_symbol": "copyTextToClipboard"
@@ -15154,7 +14913,7 @@
             "start_line": 27,
             "end_line": 27,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "definition"
           }
         ]
@@ -15162,12 +14921,12 @@
       "callers": [],
       "callees": [
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "calls",
           "type_only": false
         },
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "imports",
           "type_only": false
         },
@@ -15194,7 +14953,9 @@
       "tests": [
         "src/lib/color-formats.test.ts",
         "src/lib/color-input.test.ts",
-        "src/lib/palette-workflow.test.ts"
+        "src/lib/color.test.ts",
+        "src/lib/palette-workflow.test.ts",
+        "src/lib/studio-color.test.ts"
       ],
       "test_evidence": [
         {
@@ -15206,7 +14967,7 @@
             "start_line": 2,
             "end_line": 25,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "import",
             "resolved_target": "src/lib/color-formats.ts"
           }
@@ -15248,7 +15009,7 @@
             "start_line": 36,
             "end_line": 36,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "isColorFormat"
@@ -15263,7 +15024,7 @@
             "start_line": 37,
             "end_line": 37,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "isColorFormat"
@@ -15278,7 +15039,7 @@
             "start_line": 38,
             "end_line": 38,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "isColorFormat"
@@ -15293,7 +15054,7 @@
             "start_line": 42,
             "end_line": 42,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "normalizeHex"
@@ -15308,7 +15069,7 @@
             "start_line": 43,
             "end_line": 43,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "isValidHex"
@@ -15323,7 +15084,7 @@
             "start_line": 44,
             "end_line": 44,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "normalizeHue"
@@ -15338,7 +15099,7 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "hexToRgb"
@@ -15353,7 +15114,7 @@
             "start_line": 46,
             "end_line": 46,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "rgbToHex"
@@ -15368,7 +15129,7 @@
             "start_line": 47,
             "end_line": 47,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "hexToOklch"
@@ -15383,7 +15144,7 @@
             "start_line": 51,
             "end_line": 51,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatOklch"
@@ -15398,7 +15159,7 @@
             "start_line": 52,
             "end_line": 52,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatOklch"
@@ -15413,7 +15174,7 @@
             "start_line": 56,
             "end_line": 56,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatOklab"
@@ -15428,7 +15189,7 @@
             "start_line": 61,
             "end_line": 61,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatHex"
@@ -15443,7 +15204,7 @@
             "start_line": 61,
             "end_line": 61,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "oklchToHex"
@@ -15458,7 +15219,7 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatHex"
@@ -15473,7 +15234,7 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "oklchToHex"
@@ -15488,7 +15249,7 @@
             "start_line": 66,
             "end_line": 66,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "oklchToRgb"
@@ -15503,7 +15264,7 @@
             "start_line": 67,
             "end_line": 67,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatRgb"
@@ -15518,7 +15279,7 @@
             "start_line": 68,
             "end_line": 68,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatRgba"
@@ -15533,7 +15294,7 @@
             "start_line": 72,
             "end_line": 72,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatHsl"
@@ -15548,7 +15309,7 @@
             "start_line": 73,
             "end_line": 73,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatHsla"
@@ -15563,7 +15324,7 @@
             "start_line": 77,
             "end_line": 77,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatHwb"
@@ -15578,7 +15339,7 @@
             "start_line": 78,
             "end_line": 78,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatLab"
@@ -15593,7 +15354,7 @@
             "start_line": 79,
             "end_line": 79,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatLch"
@@ -15608,7 +15369,7 @@
             "start_line": 83,
             "end_line": 83,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatColor"
@@ -15623,7 +15384,7 @@
             "start_line": 84,
             "end_line": 84,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatOklch"
@@ -15638,7 +15399,7 @@
             "start_line": 86,
             "end_line": 86,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatColor"
@@ -15653,7 +15414,7 @@
             "start_line": 87,
             "end_line": 87,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatRgb"
@@ -15668,7 +15429,7 @@
             "start_line": 89,
             "end_line": 89,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatColor"
@@ -15683,7 +15444,7 @@
             "start_line": 90,
             "end_line": 90,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "formatHex"
@@ -15735,6 +15496,36 @@
           }
         },
         {
+          "test": "src/lib/color.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "src/lib/color.test.ts",
+            "symbol": "normalizeHue(-30)",
+            "start_line": 7,
+            "end_line": 7,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "08a38721daf1c6e291c89c9c593c5abc47e07245b5073ce8cdd2fe471b20a4c0",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHue"
+          }
+        },
+        {
+          "test": "src/lib/color.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "src/lib/color.test.ts",
+            "symbol": "normalizeHue(380)",
+            "start_line": 8,
+            "end_line": 8,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "08a38721daf1c6e291c89c9c593c5abc47e07245b5073ce8cdd2fe471b20a4c0",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHue"
+          }
+        },
+        {
           "test": "src/lib/palette-workflow.test.ts",
           "type": "calls",
           "location": {
@@ -15747,6 +15538,51 @@
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "hexToOklch"
+          }
+        },
+        {
+          "test": "src/lib/studio-color.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "src/lib/studio-color.test.ts",
+            "symbol": "normalizeHex('#7af')",
+            "start_line": 11,
+            "end_line": 11,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "135e9e6242a98b814b40c24b2257bd10b58782ad1f718956bb6a4219ba647ebe",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          }
+        },
+        {
+          "test": "src/lib/studio-color.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "src/lib/studio-color.test.ts",
+            "symbol": "normalizeHex('ff7a59')",
+            "start_line": 12,
+            "end_line": 12,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "135e9e6242a98b814b40c24b2257bd10b58782ad1f718956bb6a4219ba647ebe",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          }
+        },
+        {
+          "test": "src/lib/studio-color.test.ts",
+          "type": "calls",
+          "location": {
+            "path": "src/lib/studio-color.test.ts",
+            "symbol": "normalizeHex('invalid', '#123456')",
+            "start_line": 13,
+            "end_line": 13,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "135e9e6242a98b814b40c24b2257bd10b58782ad1f718956bb6a4219ba647ebe",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
           }
         }
       ],
@@ -15862,6 +15698,11 @@
           "type_only": true
         },
         {
+          "id": "src/components/studio/ColorField.tsx",
+          "type": "calls",
+          "type_only": false
+        },
+        {
           "id": "src/components/studio/ImageExtractor.tsx",
           "type": "calls",
           "type_only": false
@@ -15869,6 +15710,11 @@
         {
           "id": "src/components/studio/ImageExtractor.tsx",
           "type": "imports",
+          "type_only": false
+        },
+        {
+          "id": "src/components/studio/PaletteComposer.tsx",
+          "type": "calls",
           "type_only": false
         },
         {
@@ -15937,6 +15783,11 @@
           "type_only": false
         },
         {
+          "id": "src/lib/color.test.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
           "id": "src/lib/color.ts",
           "type": "calls",
           "type_only": false
@@ -15964,6 +15815,11 @@
         {
           "id": "src/lib/custom-presets.ts",
           "type": "imports",
+          "type_only": false
+        },
+        {
+          "id": "src/lib/gradient.ts",
+          "type": "calls",
           "type_only": false
         },
         {
@@ -16012,8 +15868,23 @@
           "type_only": false
         },
         {
+          "id": "src/lib/playground-storage.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
+          "id": "src/lib/project-file.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
           "id": "src/lib/storage.ts",
           "type": "imports",
+          "type_only": false
+        },
+        {
+          "id": "src/lib/studio-color.test.ts",
+          "type": "calls",
           "type_only": false
         },
         {
@@ -16024,6 +15895,11 @@
         {
           "id": "src/lib/studio-color.ts",
           "type": "imports",
+          "type_only": false
+        },
+        {
+          "id": "src/lib/studio-storage.ts",
+          "type": "calls",
           "type_only": false
         }
       ],
@@ -16614,6 +16490,11 @@
         {
           "id": "src/data/presets.ts",
           "type": "imports",
+          "type_only": false
+        },
+        {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
           "type_only": false
         },
         {
@@ -17786,7 +17667,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "file"
           }
         ]
@@ -17794,7 +17675,7 @@
       "callers": [],
       "callees": [
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "imports",
           "type_only": false
         },
@@ -17846,7 +17727,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "import",
             "resolved_target": "src/lib/file.ts"
           }
@@ -17860,7 +17741,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "call",
             "resolved_target": "src/lib/file.ts",
             "target_symbol": "downloadTextFile"
@@ -18201,6 +18082,11 @@
         }
       ],
       "callees": [
+        {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
+          "type_only": false
+        },
         {
           "id": "src/lib/studio-color.ts",
           "type": "calls",
@@ -20013,6 +19899,11 @@
           "type_only": false
         },
         {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
           "id": "src/lib/persist.ts",
           "type": "calls",
           "type_only": false
@@ -20778,6 +20669,11 @@
           "type_only": false
         },
         {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
           "id": "src/lib/custom-presets.ts",
           "type": "calls",
           "type_only": false
@@ -21272,6 +21168,11 @@
       },
       "callers": [],
       "callees": [
+        {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
+          "type_only": false
+        },
         {
           "id": "src/lib/studio-color.ts",
           "type": "calls",
@@ -22320,6 +22221,11 @@
       ],
       "callees": [
         {
+          "id": "src/lib/color-formats.ts",
+          "type": "calls",
+          "type_only": false
+        },
+        {
           "id": "src/lib/palette-workflow.ts",
           "type": "calls",
           "type_only": false
@@ -22672,7 +22578,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "definition"
           }
         ]
@@ -22695,12 +22601,12 @@
           "type_only": false
         },
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "calls",
           "type_only": false
         },
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "imports",
           "type_only": false
         }
@@ -23836,7 +23742,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "configuration",
-            "source_digest": "233ef783f3ed121e40659e8731144d68e6dec2a0479bc994ece3341a301ea946",
+            "source_digest": "677c5f69bd035c9fe9ae16ae47211b6edbe152dae7cadfd867a91f8e4b33161f",
             "kind": "file"
           }
         ]
@@ -23967,7 +23873,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "definition"
           }
         ]
@@ -24000,12 +23906,12 @@
           "type_only": false
         },
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "calls",
           "type_only": false
         },
         {
-          "id": "external:javascript:vitest",
+          "id": "external:javascript:vite-plus",
           "type": "imports",
           "type_only": false
         }
@@ -28268,6 +28174,41 @@
       }
     },
     {
+      "id": "edge:35aa75e80278b25e5677",
+      "from": "src/components/studio/ColorField.tsx",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 2,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/components/studio/ColorField.tsx",
+            "symbol": "normalizeHex(value)",
+            "start_line": 46,
+            "end_line": 46,
+            "extractor": "tree-sitter-tsx",
+            "source_digest": "e5ee2e4285251fab77c5d1df8bd5f9d6598210a5547cc19f2512c508b01b5118",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          },
+          {
+            "path": "src/components/studio/ColorField.tsx",
+            "symbol": "normalizeHex(event.target.value)",
+            "start_line": 47,
+            "end_line": 47,
+            "extractor": "tree-sitter-tsx",
+            "source_digest": "e5ee2e4285251fab77c5d1df8bd5f9d6598210a5547cc19f2512c508b01b5118",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          }
+        ]
+      }
+    },
+    {
       "id": "edge:a9ea05b680b2a0283193",
       "from": "src/components/studio/ColorField.tsx",
       "to": "src/lib/color-input.ts",
@@ -29675,6 +29616,30 @@
             "source_digest": "f11dc3590f158e71d893b0981c683458dd39a4ba27d47e44ae83ed8570e81ab1",
             "kind": "import",
             "resolved_target": "src/lib/accessibility.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge:1cb709fa180cea810d77",
+      "from": "src/components/studio/PaletteComposer.tsx",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 1,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/components/studio/PaletteComposer.tsx",
+            "symbol": "normalizeHex(color)",
+            "start_line": 111,
+            "end_line": 111,
+            "extractor": "tree-sitter-tsx",
+            "source_digest": "f11dc3590f158e71d893b0981c683458dd39a4ba27d47e44ae83ed8570e81ab1",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
           }
         ]
       }
@@ -36083,9 +36048,9 @@
       }
     },
     {
-      "id": "edge:505f9021a54800a4aea4",
+      "id": "edge:a6cc11aa297790630c7c",
       "from": "src/lib/clipboard.test.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "calls",
       "type_only": false,
       "evidence_count": 10,
@@ -36098,9 +36063,9 @@
             "start_line": 4,
             "end_line": 64,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "describe"
           },
           {
@@ -36109,9 +36074,9 @@
             "start_line": 20,
             "end_line": 30,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           },
           {
@@ -36120,18 +36085,18 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         ]
       }
     },
     {
-      "id": "edge:f220cd54656c46e3a730",
+      "id": "edge:038167064d14dd842088",
       "from": "src/lib/clipboard.test.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "imports",
       "type_only": false,
       "evidence_count": 1,
@@ -36140,13 +36105,13 @@
         "locations": [
           {
             "path": "src/lib/clipboard.test.ts",
-            "symbol": "import { describe, expect, it, vi } from 'vitest';",
+            "symbol": "import { describe, expect, it, vi } from 'vite-plus/test';",
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         ]
       }
@@ -36167,7 +36132,7 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
             "resolved_target": "src/lib/clipboard.ts",
             "target_symbol": "copyTextToClipboard"
@@ -36178,7 +36143,7 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
             "resolved_target": "src/lib/clipboard.ts",
             "target_symbol": "copyTextToClipboard"
@@ -36189,7 +36154,7 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "call",
             "resolved_target": "src/lib/clipboard.ts",
             "target_symbol": "copyTextToClipboard"
@@ -36213,7 +36178,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+            "source_digest": "891ce428f5b64980cc29dfe1e48445c54335d91b63768bdced38a0326d2ec06b",
             "kind": "import",
             "resolved_target": "src/lib/clipboard.ts"
           }
@@ -36221,9 +36186,9 @@
       }
     },
     {
-      "id": "edge:48a6b8f9f1271bfa27a0",
+      "id": "edge:9a55e3a029ef2e8475c4",
       "from": "src/lib/color-formats.test.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "calls",
       "type_only": false,
       "evidence_count": 37,
@@ -36236,9 +36201,9 @@
             "start_line": 29,
             "end_line": 93,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "describe"
           },
           {
@@ -36247,9 +36212,9 @@
             "start_line": 30,
             "end_line": 33,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "it"
           },
           {
@@ -36258,18 +36223,18 @@
             "start_line": 31,
             "end_line": 31,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "expect"
           }
         ]
       }
     },
     {
-      "id": "edge:ebdad0ea83696991b1e0",
+      "id": "edge:81b8607d7ab9dd382681",
       "from": "src/lib/color-formats.test.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "imports",
       "type_only": false,
       "evidence_count": 1,
@@ -36278,13 +36243,13 @@
         "locations": [
           {
             "path": "src/lib/color-formats.test.ts",
-            "symbol": "import { describe, expect, it } from 'vitest';",
+            "symbol": "import { describe, expect, it } from 'vite-plus/test';",
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         ]
       }
@@ -36305,7 +36270,7 @@
             "start_line": 36,
             "end_line": 36,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "isColorFormat"
@@ -36316,7 +36281,7 @@
             "start_line": 37,
             "end_line": 37,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "isColorFormat"
@@ -36327,7 +36292,7 @@
             "start_line": 38,
             "end_line": 38,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "call",
             "resolved_target": "src/lib/color-formats.ts",
             "target_symbol": "isColorFormat"
@@ -36351,7 +36316,7 @@
             "start_line": 2,
             "end_line": 25,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+            "source_digest": "52dc681e6567d470f2bad667a886e21fafd727298cf2473c50b693332ec6ac36",
             "kind": "import",
             "resolved_target": "src/lib/color-formats.ts"
           }
@@ -36850,6 +36815,41 @@
             "source_digest": "08a38721daf1c6e291c89c9c593c5abc47e07245b5073ce8cdd2fe471b20a4c0",
             "kind": "import",
             "resolved_target": "src/data/presets.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge:d5610a8a24b4c6924f46",
+      "from": "src/lib/color.test.ts",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 2,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/color.test.ts",
+            "symbol": "normalizeHue(-30)",
+            "start_line": 7,
+            "end_line": 7,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "08a38721daf1c6e291c89c9c593c5abc47e07245b5073ce8cdd2fe471b20a4c0",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHue"
+          },
+          {
+            "path": "src/lib/color.test.ts",
+            "symbol": "normalizeHue(380)",
+            "start_line": 8,
+            "end_line": 8,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "08a38721daf1c6e291c89c9c593c5abc47e07245b5073ce8cdd2fe471b20a4c0",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHue"
           }
         ]
       }
@@ -37653,9 +37653,9 @@
       }
     },
     {
-      "id": "edge:301ca44ac9bf23894c3d",
+      "id": "edge:e63760cbdcf6c79dad66",
       "from": "src/lib/file.test.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "imports",
       "type_only": false,
       "evidence_count": 1,
@@ -37664,13 +37664,13 @@
         "locations": [
           {
             "path": "src/lib/file.test.ts",
-            "symbol": "import { vi } from 'vitest';",
+            "symbol": "import { vi } from 'vite-plus/test';",
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         ]
       }
@@ -37691,7 +37691,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "call",
             "resolved_target": "src/lib/file.ts",
             "target_symbol": "downloadTextFile"
@@ -37715,7 +37715,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+            "source_digest": "5dbbea923b052fb4f0c4ba396f0080d0059db5d8fe8aa16438f14ec0c82f9ac3",
             "kind": "import",
             "resolved_target": "src/lib/file.ts"
           }
@@ -37810,6 +37810,30 @@
             "source_digest": "443ec30b02de6204c1e903cc7a5fd7c8f857755c0d7edf19ad6e27f3f2778b1e",
             "kind": "import",
             "resolved_target": "src/types/studio.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge:35a123d06af0d427f518",
+      "from": "src/lib/gradient.ts",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 1,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/gradient.ts",
+            "symbol": "normalizeHex(stop.color)",
+            "start_line": 17,
+            "end_line": 17,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "eba3372a2e5d4372f7f81003e6bf95c8deb42c5d6f293944449a33ab10f37d46",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
           }
         ]
       }
@@ -38307,10 +38331,21 @@
       "to": "src/lib/color-formats.ts",
       "type": "calls",
       "type_only": false,
-      "evidence_count": 4,
+      "evidence_count": 7,
       "evidence": {
         "status": "verified",
         "locations": [
+          {
+            "path": "src/lib/palette-workflow.ts",
+            "symbol": "normalizeHex(color)",
+            "start_line": 72,
+            "end_line": 72,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "6d0dcd696dd37f5e04db66fb0a2d4c7af0f2d5de4e2f66a054d79acdba6045e9",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          },
           {
             "path": "src/lib/palette-workflow.ts",
             "symbol": "hexToOklch(primary)",
@@ -38327,17 +38362,6 @@
             "symbol": "hexToOklch(hex)",
             "start_line": 97,
             "end_line": 97,
-            "extractor": "tree-sitter-typescript",
-            "source_digest": "6d0dcd696dd37f5e04db66fb0a2d4c7af0f2d5de4e2f66a054d79acdba6045e9",
-            "kind": "call",
-            "resolved_target": "src/lib/color-formats.ts",
-            "target_symbol": "hexToOklch"
-          },
-          {
-            "path": "src/lib/palette-workflow.ts",
-            "symbol": "hexToOklch(hex)",
-            "start_line": 112,
-            "end_line": 112,
             "extractor": "tree-sitter-typescript",
             "source_digest": "6d0dcd696dd37f5e04db66fb0a2d4c7af0f2d5de4e2f66a054d79acdba6045e9",
             "kind": "call",
@@ -39082,6 +39106,52 @@
             "source_digest": "563df1b68d28fba35019659b709f635280ecba27ee06ef792004c71f7d8d71f3",
             "kind": "import",
             "resolved_target": "src/lib/accessibility.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge:7f08f3497ffcc3d71bb7",
+      "from": "src/lib/playground-storage.ts",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 4,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/playground-storage.ts",
+            "symbol": "isValidHex(data[id])",
+            "start_line": 34,
+            "end_line": 34,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "563df1b68d28fba35019659b709f635280ecba27ee06ef792004c71f7d8d71f3",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "isValidHex"
+          },
+          {
+            "path": "src/lib/playground-storage.ts",
+            "symbol": "normalizeHex(data[id])",
+            "start_line": 34,
+            "end_line": 34,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "563df1b68d28fba35019659b709f635280ecba27ee06ef792004c71f7d8d71f3",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          },
+          {
+            "path": "src/lib/playground-storage.ts",
+            "symbol": "isValidHex(color)",
+            "start_line": 65,
+            "end_line": 65,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "563df1b68d28fba35019659b709f635280ecba27ee06ef792004c71f7d8d71f3",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "isValidHex"
           }
         ]
       }
@@ -39855,6 +39925,41 @@
             "source_digest": "4828a24b00630ceefe3d9c7de62d8c6e77bc86fb295571579906eb75eb83e0c8",
             "kind": "import",
             "resolved_target": "src/data/presets.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge:aa19230e0052452eddc4",
+      "from": "src/lib/project-file.ts",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 2,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/project-file.ts",
+            "symbol": "isValidHex(oldRoles[key])",
+            "start_line": 73,
+            "end_line": 73,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "4828a24b00630ceefe3d9c7de62d8c6e77bc86fb295571579906eb75eb83e0c8",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "isValidHex"
+          },
+          {
+            "path": "src/lib/project-file.ts",
+            "symbol": "normalizeHex(oldRoles[key])",
+            "start_line": 74,
+            "end_line": 74,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "4828a24b00630ceefe3d9c7de62d8c6e77bc86fb295571579906eb75eb83e0c8",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
           }
         ]
       }
@@ -40647,6 +40752,52 @@
       }
     },
     {
+      "id": "edge:add59166ceaa934aa582",
+      "from": "src/lib/studio-color.test.ts",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 3,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/studio-color.test.ts",
+            "symbol": "normalizeHex('#7af')",
+            "start_line": 11,
+            "end_line": 11,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "135e9e6242a98b814b40c24b2257bd10b58782ad1f718956bb6a4219ba647ebe",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          },
+          {
+            "path": "src/lib/studio-color.test.ts",
+            "symbol": "normalizeHex('ff7a59')",
+            "start_line": 12,
+            "end_line": 12,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "135e9e6242a98b814b40c24b2257bd10b58782ad1f718956bb6a4219ba647ebe",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          },
+          {
+            "path": "src/lib/studio-color.test.ts",
+            "symbol": "normalizeHex('invalid', '#123456')",
+            "start_line": 13,
+            "end_line": 13,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "135e9e6242a98b814b40c24b2257bd10b58782ad1f718956bb6a4219ba647ebe",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          }
+        ]
+      }
+    },
+    {
       "id": "edge:58e283e3367161acedab",
       "from": "src/lib/studio-color.test.ts",
       "to": "src/lib/studio-color.ts",
@@ -40997,6 +41148,52 @@
             "source_digest": "38b4a7724c360d4a1fe4dc6956d3c3e6043288c828fc2285ea2d1ab12b2f013d",
             "kind": "import",
             "resolved_target": "src/lib/studio-storage.ts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge:152c95ff540e1cb71366",
+      "from": "src/lib/studio-storage.ts",
+      "to": "src/lib/color-formats.ts",
+      "type": "calls",
+      "type_only": false,
+      "evidence_count": 16,
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "src/lib/studio-storage.ts",
+            "symbol": "isValidHex(value.seed)",
+            "start_line": 98,
+            "end_line": 98,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "ca6d10cbfcf6061192c32f8ed77da01c5a9c28100b86a6c9c15633cd8b5f1c1a",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "isValidHex"
+          },
+          {
+            "path": "src/lib/studio-storage.ts",
+            "symbol": "normalizeHex(value.seed)",
+            "start_line": 99,
+            "end_line": 99,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "ca6d10cbfcf6061192c32f8ed77da01c5a9c28100b86a6c9c15633cd8b5f1c1a",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "normalizeHex"
+          },
+          {
+            "path": "src/lib/studio-storage.ts",
+            "symbol": "isValidHex(color)",
+            "start_line": 106,
+            "end_line": 106,
+            "extractor": "tree-sitter-typescript",
+            "source_digest": "ca6d10cbfcf6061192c32f8ed77da01c5a9c28100b86a6c9c15633cd8b5f1c1a",
+            "kind": "call",
+            "resolved_target": "src/lib/color-formats.ts",
+            "target_symbol": "isValidHex"
           }
         ]
       }
@@ -41518,7 +41715,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "import",
             "resolved_target": "external:javascript:@testing-library/jest-dom"
           }
@@ -41541,7 +41738,7 @@
             "start_line": 29,
             "end_line": 29,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "call",
             "resolved_target": "external:javascript:@testing-library/react",
             "target_symbol": "cleanup"
@@ -41565,7 +41762,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "import",
             "resolved_target": "external:javascript:@testing-library/react"
           }
@@ -41573,9 +41770,9 @@
       }
     },
     {
-      "id": "edge:9957af4083a0f209a112",
+      "id": "edge:9bf380576ae2461a6ab7",
       "from": "src/test/setup.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "calls",
       "type_only": false,
       "evidence_count": 1,
@@ -41588,18 +41785,18 @@
             "start_line": 28,
             "end_line": 31,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "afterEach"
           }
         ]
       }
     },
     {
-      "id": "edge:4a1ec16513e20fbf5a60",
+      "id": "edge:d6e6ebbde17015ecdd1f",
       "from": "src/test/setup.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "imports",
       "type_only": false,
       "evidence_count": 1,
@@ -41608,13 +41805,13 @@
         "locations": [
           {
             "path": "src/test/setup.ts",
-            "symbol": "import { afterEach, vi } from 'vitest';",
+            "symbol": "import { afterEach, vi } from 'vite-plus/test';",
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+            "source_digest": "7b06676bb21423277e4cac992c2b08ed59f60756f1967179c42a8312de047e95",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         ]
       }
@@ -41856,7 +42053,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "call",
             "resolved_target": "external:javascript:@vitejs/plugin-react",
             "target_symbol": "default"
@@ -41880,7 +42077,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "import",
             "resolved_target": "external:javascript:@vitejs/plugin-react"
           }
@@ -41903,7 +42100,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -41926,7 +42123,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "call",
             "resolved_target": "external:javascript:node:url",
             "target_symbol": "fileURLToPath"
@@ -41950,7 +42147,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           }
@@ -41958,9 +42155,9 @@
       }
     },
     {
-      "id": "edge:65960e8022caef55a262",
+      "id": "edge:18e8008c3f5cec070b60",
       "from": "vitest.config.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "calls",
       "type_only": false,
       "evidence_count": 1,
@@ -41973,18 +42170,18 @@
             "start_line": 8,
             "end_line": 33,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "call",
-            "resolved_target": "external:javascript:vitest",
+            "resolved_target": "external:javascript:vite-plus",
             "target_symbol": "defineConfig"
           }
         ]
       }
     },
     {
-      "id": "edge:58172d5b85746b731c73",
+      "id": "edge:133caefc219a0fbbba5a",
       "from": "vitest.config.ts",
-      "to": "external:javascript:vitest",
+      "to": "external:javascript:vite-plus",
       "type": "imports",
       "type_only": false,
       "evidence_count": 1,
@@ -41993,13 +42190,13 @@
         "locations": [
           {
             "path": "vitest.config.ts",
-            "symbol": "import { defineConfig } from 'vitest/config';",
+            "symbol": "import { defineConfig } from 'vite-plus';",
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+            "source_digest": "85d76a673c8f5305ba90041acf92ee9107fa30c4f3f385085136cfa8b692e1d0",
             "kind": "import",
-            "resolved_target": "external:javascript:vitest"
+            "resolved_target": "external:javascript:vite-plus"
           }
         ]
       }
@@ -42112,10 +42309,6 @@
         {
           "kind": "node",
           "id": "external:javascript:vite-plus"
-        },
-        {
-          "kind": "node",
-          "id": "external:javascript:vitest"
         }
       ]
     },
@@ -42677,16 +42870,425 @@
     }
   ],
   "triggers": [],
-  "source_digest": "19abdaac63b89710a07efe67b00f31fea3ececbb59ca8fd71cd64d750e473b89",
+  "source_digest": "dc1e8a0bbb1df4154430c4025e30f00d6aef6103841e5be357bb66795062bafd",
   "changes": {
     "added_nodes": [],
-    "removed_nodes": [],
-    "added_edges": [],
-    "removed_edges": [],
+    "removed_nodes": [
+      {
+        "id": "external:javascript:vitest",
+        "path": "external:javascript:vitest",
+        "type": "external",
+        "boundary": "External",
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/lib/clipboard.test.ts",
+              "symbol": "import { describe, expect, it, vi } from 'vitest';",
+              "start_line": 2,
+              "end_line": 2,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            },
+            {
+              "path": "src/lib/color-formats.test.ts",
+              "symbol": "import { describe, expect, it } from 'vitest';",
+              "start_line": 1,
+              "end_line": 1,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            },
+            {
+              "path": "src/lib/file.test.ts",
+              "symbol": "import { vi } from 'vitest';",
+              "start_line": 2,
+              "end_line": 2,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            }
+          ]
+        }
+      }
+    ],
+    "added_edges": [
+      {
+        "from": "src/components/studio/ColorField.tsx",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/components/studio/PaletteComposer.tsx",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/clipboard.test.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/clipboard.test.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "imports",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/color-formats.test.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/color-formats.test.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "imports",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/color.test.ts",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/file.test.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "imports",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/gradient.ts",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/playground-storage.ts",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/project-file.ts",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/studio-color.test.ts",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/lib/studio-storage.ts",
+        "to": "src/lib/color-formats.ts",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/test/setup.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "src/test/setup.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "imports",
+        "type_only": false
+      },
+      {
+        "from": "vitest.config.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "calls",
+        "type_only": false
+      },
+      {
+        "from": "vitest.config.ts",
+        "to": "external:javascript:vite-plus",
+        "type": "imports",
+        "type_only": false
+      }
+    ],
+    "removed_edges": [
+      {
+        "from": "src/lib/clipboard.test.ts",
+        "to": "external:javascript:vitest",
+        "type": "calls",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/lib/clipboard.test.ts",
+              "symbol": "describe('copyTextToClipboard', () => {\n  const originalClipboard = navigator.clipboard;\n  const originalExecCommand = document.execCommand;\n\n  afterEach(() => {\n    vi.restoreAllMocks();\n    Object.defineProperty(navigator, 'clipboard', {\n      configurable: true,\n      value: originalClipboard,\n    });\n    Object.defineProperty(document, 'execCommand', {\n      configurable: true,\n      value: originalExecCommand,\n    });\n  });\n\n  it('uses the native clipboard API when available', async () => {\n    const writeText = vi.fn().mockResolvedValue(undefined);\n\n    Object.defineProperty(navigator, 'clipboard', {\n      configurable: true,\n      value: { writeText },\n    });\n\n    await expect(copyTextToClipboard('oklch')).resolves.toBe(true);\n    expect(writeText).toHaveBeenCalledWith('oklch');\n  });\n\n  it('falls back to execCommand when the native API rejects', async () => {\n    const writeText = vi.fn().mockRejectedValue(new Error('denied'));\n    const execCommand = vi.fn().mockReturnValue(true);\n\n    Object.defineProperty(navigator, 'clipboard', {\n      configurable: true,\n      value: { writeText },\n    });\n    Object.defineProperty(document, 'execCommand', {\n      configurable: true,\n      value: execCommand,\n    });\n\n    await expect(copyTextToClipboard('fallback')).resolves.toBe(true);\n    expect(execCommand).toHaveBeenCalledWith('copy');\n    expect(document.querySelector('textarea')).not.toBeInTheDocument();\n  });\n\n  it('returns false when fallback copy also fails', async () => {\n    Object.defineProperty(navigator, 'clipboard', {\n      configurable: true,\n      value: undefined,\n    });\n    Object.defineProperty(document, 'execCommand', {\n      configurable: true,\n      value: vi.fn().mockImplementation(() => {\n        throw new Error('copy failed');\n      }),\n    });\n\n    await expect(copyTextToClipboard('nope')).resolves.toBe(false);\n  });\n})",
+              "start_line": 4,
+              "end_line": 64,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "describe"
+            },
+            {
+              "path": "src/lib/clipboard.test.ts",
+              "symbol": "it('uses the native clipboard API when available', async () => {\n    const writeText = vi.fn().mockResolvedValue(undefined);\n\n    Object.defineProperty(navigator, 'clipboard', {\n      configurable: true,\n      value: { writeText },\n    });\n\n    await expect(copyTextToClipboard('oklch')).resolves.toBe(true);\n    expect(writeText).toHaveBeenCalledWith('oklch');\n  })",
+              "start_line": 20,
+              "end_line": 30,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "it"
+            },
+            {
+              "path": "src/lib/clipboard.test.ts",
+              "symbol": "expect(copyTextToClipboard('oklch'))",
+              "start_line": 28,
+              "end_line": 28,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "expect"
+            }
+          ]
+        },
+        "evidence_count": 10
+      },
+      {
+        "from": "src/lib/clipboard.test.ts",
+        "to": "external:javascript:vitest",
+        "type": "imports",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/lib/clipboard.test.ts",
+              "symbol": "import { describe, expect, it, vi } from 'vitest';",
+              "start_line": 2,
+              "end_line": 2,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "ad68af291a898c80810e4a7b897e627ca455a8ef0bf57a98607320520f9d6328",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            }
+          ]
+        },
+        "evidence_count": 1
+      },
+      {
+        "from": "src/lib/color-formats.test.ts",
+        "to": "external:javascript:vitest",
+        "type": "calls",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/lib/color-formats.test.ts",
+              "symbol": "describe('color-format helpers', () => {\n  it('exposes a stable default format', () => {\n    expect(DEFAULT_COLOR_FORMAT).toBe('oklch');\n    expect(COLOR_FORMATS.length).toBeGreaterThan(5);\n  });\n\n  it('guards unknown format values', () => {\n    expect(isColorFormat('oklch')).toBe(true);\n    expect(isColorFormat('rgb')).toBe(true);\n    expect(isColorFormat('nope')).toBe(false);\n  });\n\n  it('normalizes HEX, hue, and RGB at one seam', () => {\n    expect(normalizeHex('#7af')).toBe('#77AAFF');\n    expect(isValidHex('#6D5DFC')).toBe(true);\n    expect(normalizeHue(-30)).toBe(330);\n    expect(hexToRgb('#FF0000')).toEqual({ r: 255, g: 0, b: 0 });\n    expect(rgbToHex(255, 0, 0)).toBe('#FF0000');\n    expect(hexToOklch('#000000').c).toBe(0);\n  });\n\n  it('formats OKLCH with three-decimal channels', () => {\n    expect(formatOklch(0.97, 0.02, 0)).toBe('oklch(0.970 0.020 0)');\n    expect(formatOklch(0.5, 0.1, 180)).toBe('oklch(0.500 0.100 180)');\n  });\n\n  it('formats OKLab without hue angle', () => {\n    const value = formatOklab(0.5, 0.1, 90);\n    expect(value).toMatch(/^oklab\\(0\\.500 -?[\\d.]+ -?[\\d.]+\\)$/);\n  });\n\n  it('formats HEX with uppercase by default and lowercase on demand', () => {\n    expect(formatHex(0.5, 0.1, 200, false)).toBe(oklchToHex(0.5, 0.1, 200));\n    expect(formatHex(0.5, 0.1, 200, true)).toBe(oklchToHex(0.5, 0.1, 200).toLowerCase());\n  });\n\n  it('formats RGB and RGBA from OKLCH', () => {\n    const { r, g, b } = oklchToRgb(SAMPLE.l, SAMPLE.c, SAMPLE.h);\n    expect(formatRgb(SAMPLE.l, SAMPLE.c, SAMPLE.h)).toBe(`rgb(${r}, ${g}, ${b})`);\n    expect(formatRgba(SAMPLE.l, SAMPLE.c, SAMPLE.h)).toMatch(/^rgba\\(\\d+, \\d+, \\d+, /);\n  });\n\n  it('formats HSL variants', () => {\n    expect(formatHsl(SAMPLE.l, SAMPLE.c, SAMPLE.h)).toMatch(/^hsl\\(/);\n    expect(formatHsla(SAMPLE.l, SAMPLE.c, SAMPLE.h)).toMatch(/^hsla\\(/);\n  });\n\n  it('formats HWB, Lab, and Lch', () => {\n    expect(formatHwb(SAMPLE.l, SAMPLE.c, SAMPLE.h)).toMatch(/^hwb\\(/);\n    expect(formatLab(SAMPLE.l, SAMPLE.c, SAMPLE.h)).toMatch(/^lab\\(/);\n    expect(formatLch(SAMPLE.l, SAMPLE.c, SAMPLE.h)).toMatch(/^lch\\(/);\n  });\n\n  it('dispatches formatColor to the correct encoder', () => {\n    expect(formatColor('oklch', SAMPLE.l, SAMPLE.c, SAMPLE.h)).toBe(\n      formatOklch(SAMPLE.l, SAMPLE.c, SAMPLE.h),\n    );\n    expect(formatColor('rgb', SAMPLE.l, SAMPLE.c, SAMPLE.h)).toBe(\n      formatRgb(SAMPLE.l, SAMPLE.c, SAMPLE.h),\n    );\n    expect(formatColor('hex-lower', SAMPLE.l, SAMPLE.c, SAMPLE.h)).toBe(\n      formatHex(SAMPLE.l, SAMPLE.c, SAMPLE.h, true),\n    );\n  });\n})",
+              "start_line": 29,
+              "end_line": 93,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "describe"
+            },
+            {
+              "path": "src/lib/color-formats.test.ts",
+              "symbol": "it('exposes a stable default format', () => {\n    expect(DEFAULT_COLOR_FORMAT).toBe('oklch');\n    expect(COLOR_FORMATS.length).toBeGreaterThan(5);\n  })",
+              "start_line": 30,
+              "end_line": 33,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "it"
+            },
+            {
+              "path": "src/lib/color-formats.test.ts",
+              "symbol": "expect(DEFAULT_COLOR_FORMAT)",
+              "start_line": 31,
+              "end_line": 31,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "expect"
+            }
+          ]
+        },
+        "evidence_count": 37
+      },
+      {
+        "from": "src/lib/color-formats.test.ts",
+        "to": "external:javascript:vitest",
+        "type": "imports",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/lib/color-formats.test.ts",
+              "symbol": "import { describe, expect, it } from 'vitest';",
+              "start_line": 1,
+              "end_line": 1,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "d6be047e3bd42514d6b7ffe5983b18d7c6b99f747de26268400a5fadc8e39c3c",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            }
+          ]
+        },
+        "evidence_count": 1
+      },
+      {
+        "from": "src/lib/file.test.ts",
+        "to": "external:javascript:vitest",
+        "type": "imports",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/lib/file.test.ts",
+              "symbol": "import { vi } from 'vitest';",
+              "start_line": 2,
+              "end_line": 2,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "90e586043499fc4179b07286c18cab9c9f1f2db4324618a9ca973774b658a526",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            }
+          ]
+        },
+        "evidence_count": 1
+      },
+      {
+        "from": "src/test/setup.ts",
+        "to": "external:javascript:vitest",
+        "type": "calls",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/test/setup.ts",
+              "symbol": "afterEach(() => {\n  cleanup();\n  window.localStorage.clear();\n})",
+              "start_line": 28,
+              "end_line": 31,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "afterEach"
+            }
+          ]
+        },
+        "evidence_count": 1
+      },
+      {
+        "from": "src/test/setup.ts",
+        "to": "external:javascript:vitest",
+        "type": "imports",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "src/test/setup.ts",
+              "symbol": "import { afterEach, vi } from 'vitest';",
+              "start_line": 3,
+              "end_line": 3,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "fe14721f7a9b8f735212768f868f2e8899bce042ebd31e63c28cb4073c6e4a47",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            }
+          ]
+        },
+        "evidence_count": 1
+      },
+      {
+        "from": "vitest.config.ts",
+        "to": "external:javascript:vitest",
+        "type": "calls",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "vitest.config.ts",
+              "symbol": "defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(rootDir, './src'),\n    },\n  },\n  test: {\n    environment: 'jsdom',\n    globals: true,\n    setupFiles: ['./src/test/setup.ts'],\n    include: ['src/**/*.test.{ts,tsx}'],\n    coverage: {\n      provider: 'istanbul',\n      reporter: ['text', 'json-summary', 'html', 'lcov'],\n      reportsDirectory: './logs/coverage',\n      exclude: ['src/test/**', '**/*.d.ts', 'src/components/ui/**', 'src/hooks/**', 'src/main.tsx'],\n      thresholds: {\n        lines: 73,\n        statements: 72,\n        functions: 69,\n        branches: 55,\n      },\n    },\n  },\n})",
+              "start_line": 8,
+              "end_line": 33,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+              "kind": "call",
+              "resolved_target": "external:javascript:vitest",
+              "target_symbol": "defineConfig"
+            }
+          ]
+        },
+        "evidence_count": 1
+      },
+      {
+        "from": "vitest.config.ts",
+        "to": "external:javascript:vitest",
+        "type": "imports",
+        "type_only": false,
+        "evidence": {
+          "status": "verified",
+          "locations": [
+            {
+              "path": "vitest.config.ts",
+              "symbol": "import { defineConfig } from 'vitest/config';",
+              "start_line": 4,
+              "end_line": 4,
+              "extractor": "tree-sitter-typescript",
+              "source_digest": "9e5fa8ddea60e04a5804804cd708bf18a6fbfb7a0dc14fd664f2497d78d97f93",
+              "kind": "import",
+              "resolved_target": "external:javascript:vitest"
+            }
+          ]
+        },
+        "evidence_count": 1
+      }
+    ],
     "boundary_changes": [],
     "new_cycles": [],
-    "changed": false,
-    "changed_node_ids": []
+    "changed": true,
+    "changed_node_ids": [
+      "external:javascript:vite-plus",
+      "external:javascript:vitest",
+      "src/components/studio/ColorField.tsx",
+      "src/components/studio/PaletteComposer.tsx",
+      "src/lib/clipboard.test.ts",
+      "src/lib/color-formats.test.ts",
+      "src/lib/color-formats.ts",
+      "src/lib/color.test.ts",
+      "src/lib/file.test.ts",
+      "src/lib/gradient.ts",
+      "src/lib/playground-storage.ts",
+      "src/lib/project-file.ts",
+      "src/lib/studio-color.test.ts",
+      "src/lib/studio-storage.ts",
+      "src/test/setup.ts",
+      "vitest.config.ts"
+    ]
   },
-  "generation_id": "bf922dc7e69f0b64767a979534e76a4c7104352675a16fee0ae78597aeee8db7"
+  "generation_id": "0853b5a5c8dd8bdf358c833209cacaa4d90508b5ffcba76abf819027032b38c6"
 }

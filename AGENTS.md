@@ -7,9 +7,9 @@ Palette data stays in the browser.
 
 - Family: web
 - Package manager: pnpm@12.0.0 only.
-- Vite+ (vp) owns dev, check, lint, fmt, and build.
-- Tests run Vitest 5.0.0 through `vitest run` (vite-plus still ships a Vitest 4 coverage guard).
-- React 19, TypeScript 7, Tailwind 4, Vitest 5.0.0.
+- Vite+ 1.9 (vp) owns dev, check, lint, fmt, and build.
+- Tests run Vitest 5.1.2 through `pnpm run test`.
+- React 19, TypeScript 7, Tailwind 4.
 
 ## Commands
 
@@ -42,3 +42,17 @@ Wrapped scripts write logs under logs/.
 - Dependency policy: docs/dependencies.md
 - Setup: docs/README.md
 - Vulnerability reports: SECURITY.md
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues and the linked GitHub Project hold live state. `.scratch/` holds synchronized local mirrors. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+`bug` and `enhancement` are categories. `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix` are triage states. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout. See `docs/agents/domain.md`.
