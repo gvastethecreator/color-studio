@@ -80,7 +80,7 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Open `http://127.0.0.1:3000`.
+Open `http://127.0.0.1:20021`.
 
 ## Commands
 

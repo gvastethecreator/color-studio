@@ -16,7 +16,7 @@ Palette data stays in the browser.
 | Command | Purpose |
 | --- | --- |
 | pnpm install --frozen-lockfile | Install from the lockfile |
-| pnpm run dev | Dev server at http://127.0.0.1:3000 |
+| pnpm run dev | Dev server at http://127.0.0.1:20021 |
 | pnpm run check | Format, lint, and types |
 | pnpm run test | Tests with coverage |
 | pnpm run build | Production build |
