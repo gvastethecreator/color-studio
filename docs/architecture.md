@@ -86,7 +86,7 @@ Palettes contain 2–12 colors, gradients 2–8 stops, and the library up to 200
 
 ## Toolchain and evidence
 
-pnpm 12 is the only package manager. Vite+ owns development, formatting, type-aware linting, type checks and builds; the installed Vitest 5 runner handles tests and coverage. It is invoked directly through Node so the log wrapper does not resolve another global package manager on Windows. Generated code maps are excluded from formatting because the map publisher owns their output.
+pnpm 12 is the only package manager. Vite+ owns development, formatting, type-aware linting, type checks and builds; the installed Vitest 5 runner handles tests and coverage. It is invoked directly through Node so the log wrapper does not resolve another global package manager on Windows.
 
 Domain tests cover color math, parsing, persistence, history and file formats. React tests exercise editing, imports, exports, restore, accessibility transfers and storage failure. Browser checks cover rendering, responsive layout, actual image decoding, downloads and pointer controls. Passing unit tests alone does not prove those browser behaviors.
 

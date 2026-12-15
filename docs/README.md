@@ -9,8 +9,4 @@ How to use and set up Color Studio.
 - [Dependencies](dependencies.md)
 - [Security reports](../SECURITY.md)
 
-## Generated
-
-- [Module map](codemap/codemap.md)
-
 Historical product screenshots live in `assets/screenshots/`. The current workspace guide is in the project README.

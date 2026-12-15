@@ -60,7 +60,7 @@ export default defineConfig({
     semi: true,
     singleQuote: true,
     experimentalSortPackageJson: true,
-    ignorePatterns: ['.agents/**', '.local/**', 'docs/codemap/**', '**/*.md'],
+    ignorePatterns: ['.agents/**', '.local/**', '**/*.md'],
   },
   run: {
     cache: {

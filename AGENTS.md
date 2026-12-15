@@ -38,7 +38,6 @@ Wrapped scripts write logs under logs/.
 
 - Product overview: README.md
 - Module layout: docs/architecture.md
-- Code map: docs/codemap/codemap.md
 - Dependency policy: docs/dependencies.md
 - Setup: docs/README.md
 - Vulnerability reports: SECURITY.md
