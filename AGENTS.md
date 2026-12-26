@@ -30,7 +30,6 @@ Wrapped scripts write logs under logs/.
 - No backend, accounts, sync, or telemetry.
 - Keep existing localStorage keys compatible.
 - Ask before deleting public API or product paths.
-- Tickets live in .scratch/color-studio/issues/, never under tracked docs/.
 - Never print or commit secrets.
 - Preserve unrelated dirty work.
 
