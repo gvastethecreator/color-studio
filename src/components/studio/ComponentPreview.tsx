@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { IconArrowRight, IconCheck, IconAlertTriangle, IconCircleX } from '@tabler/icons-react';
+import { IconArrowRight, IconCheck, IconAlertTriangle, IconCircleX } from '@/components/Icons';
 import type { PlaygroundRole } from '@/types/studio';
 
 export type RoleBinding = (role: PlaygroundRole) => {

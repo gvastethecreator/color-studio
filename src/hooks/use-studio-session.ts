@@ -1,10 +1,10 @@
-import { playgroundEditGroup } from '@/lib/playground-theme';
+import { sync, migrate, original, replacePalette } from '@/lib/wall';
+import { readLocalJson } from '@/lib/persist';
+import { STUDIO_STORAGE_KEY } from '@/lib/studio-storage';
 import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from 'react';
 import { OFFICIAL_PRESETS } from '@/data/official-presets';
 import { PRESETS } from '@/data/presets';
-import { useAccentTheme } from '@/hooks/use-accent-theme';
 import { useDocumentHistory } from '@/hooks/use-document-history';
-import { getNextAccentPalette } from '@/lib/accent-palettes';
 import { copyTextToClipboard } from '@/lib/clipboard';
 import { parseCustomPresetText } from '@/lib/custom-presets';
 import { notify, notifyAfterToastReady } from '@/lib/studio-notify';
@@ -16,19 +16,16 @@ import {
   writeStoredSettings,
 } from '@/lib/storage';
 import { readStoredStudioStateWithStatus, writeStoredStudioState } from '@/lib/studio-storage';
-import { createStopId, createStopInLargestGap, sortGradientStops } from '@/lib/gradient';
 import {
   createColorScale,
   makeSavedPalette,
   MAX_SAVED_PALETTES,
-  paletteFromColors,
   paletteShareHash,
   parsePaletteHash,
-  randomizePalette,
 } from '@/lib/palette-workflow';
 import type { GeneratorSettings, PresetRegistry, ThemeMode } from '@/types/palette';
 import type { StudioDocument } from '@/lib/project-file';
-import type { PlaygroundState, SavedPalette, StudioState, StudioToolId } from '@/types/studio';
+import type { SavedPalette, StudioState } from '@/types/studio';
 
 export type SaveStatus = 'saving' | 'saved' | 'error';
 const resolve = <T>(value: SetStateAction<T>, previous: T): T =>
@@ -50,10 +47,10 @@ const applyTheme = (theme: ThemeMode) => {
   root.classList.add('theme-changing');
   root.classList.toggle('dark', theme === 'dark');
   root.style.colorScheme = theme;
-  root.dataset.theme = theme;
+  root.dataset.sur = theme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'dark' ? '#141517' : '#F4F5F3');
+    ?.setAttribute('content', theme === 'dark' ? '#111111' : '#e6e6e6');
   const frame = requestAnimationFrame(() => root.classList.remove('theme-changing'));
   return () => {
     cancelAnimationFrame(frame);
@@ -61,21 +58,13 @@ const applyTheme = (theme: ThemeMode) => {
   };
 };
 
-const isEditing = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable ||
-    ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) ||
-    !!target.closest('[role="dialog"], [role="listbox"], [role="menu"]'));
-const SHORTCUT_TOOLS: Record<string, StudioToolId> = {
-  1: 'palette',
-  2: 'gradient',
-  3: 'scale',
-  4: 'contrast',
-  5: 'playground',
-  6: 'image',
-  7: 'library',
-};
-
+function initialStudio(s: StudioState) {
+  if (s.wall || readLocalJson(STUDIO_STORAGE_KEY).value !== null) return sync(migrate(s));
+  const next = replacePalette(s, original, 'Untitled');
+  next.playground.radius = 6;
+  next.gradient = { ...next.gradient, angle: 120, stops: [], selectedStopId: '' };
+  return sync(next);
+}
 export function useStudioSession() {
   const initialStorage = useMemo(
     () => ({
@@ -87,7 +76,7 @@ export function useStudioSession() {
   );
   const initialDocument = useMemo(
     () => ({
-      studio: initialStorage.studio.value,
+      studio: initialStudio(initialStorage.studio.value),
       settings: ensureAvailablePreset(
         initialStorage.settings.value,
         mergePresetRegistries(initialStorage.customPresets.value),
@@ -157,84 +146,14 @@ export function useStudioSession() {
     };
   }, [flush]);
   useEffect(() => applyTheme(settings.theme), [settings.theme]);
-  useAccentTheme(settings.accentPalette);
 
   const setStudio = useCallback(
     (action: SetStateAction<StudioState>, options?: { group?: string | false }) => {
-      const previous = documentRef.current.studio;
-      const next = resolve(action, previous);
-      const numericEdit =
-        previous.name !== next.name
-          ? 'palette-name'
-          : previous.palette.colors.length === next.palette.colors.length &&
-              previous.palette.colors.filter((color, i) => color !== next.palette.colors[i])
-                .length === 1
-            ? `palette-color-${previous.palette.colors.findIndex((color, i) => color !== next.palette.colors[i])}`
-            : previous.palette.chroma !== next.palette.chroma
-              ? 'palette-chroma'
-              : previous.palette.lightness !== next.palette.lightness
-                ? 'palette-lightness'
-                : previous.gradient.angle !== next.gradient.angle
-                  ? 'gradient-angle'
-                  : previous.mixer.amount !== next.mixer.amount
-                    ? 'mix-amount'
-                    : previous.playground.radius !== next.playground.radius
-                      ? 'playground-radius'
-                      : next.gradient.stops.some(
-                            (stop, i) => stop.position !== previous.gradient.stops[i]?.position,
-                          ) && next.gradient.stops.length === previous.gradient.stops.length
-                        ? 'gradient-position'
-                        : playgroundEditGroup(previous.playground, next.playground);
-      update((doc) => ({ ...doc, studio: resolve(action, doc.studio) }), {
-        group: options?.group === false ? undefined : (options?.group ?? numericEdit),
+      update((doc) => ({ ...doc, studio: sync(migrate(resolve(action, doc.studio))) }), {
+        group: options?.group || undefined,
       });
     },
     [update],
-  );
-  const setPlayground = useCallback(
-    (playground: PlaygroundState, discrete = false) => {
-      const previous = documentRef.current.studio.playground;
-      const contentKeys = [
-        'themes',
-        'radius',
-        'font',
-        'fontScale',
-        'density',
-        'snapshots',
-        'source',
-      ] as const;
-      if (contentKeys.every((key) => previous[key] === playground[key])) {
-        // View choices follow the user across undo without replacing historical designs.
-        update(
-          (doc) => {
-            const current = doc.studio.playground;
-            const referenceId = current.snapshots.some((item) => item.id === playground.referenceId)
-              ? playground.referenceId
-              : null;
-            return {
-              ...doc,
-              studio: {
-                ...doc.studio,
-                playground: {
-                  ...current,
-                  mode: playground.mode,
-                  template: playground.template,
-                  vision: playground.vision,
-                  viewport: playground.viewport,
-                  referenceId,
-                  compare:
-                    playground.compare === 'snapshot' && !referenceId ? 'none' : playground.compare,
-                },
-              },
-            };
-          },
-          { record: false },
-        );
-        return;
-      }
-      setStudio((studio) => ({ ...studio, playground }), { group: discrete ? false : undefined });
-    },
-    [setStudio, update],
   );
   const setSettings = useCallback(
     (action: SetStateAction<GeneratorSettings>) => {
@@ -244,17 +163,11 @@ export function useStudioSession() {
     },
     [update],
   );
-  const setActiveTool = useCallback(
-    (activeTool: StudioToolId) =>
-      update((doc) => ({ ...doc, studio: { ...doc.studio, activeTool } }), { record: false }),
-    [update],
-  );
-
   const handleCopy = useCallback(async (text: string, label: string) => {
     const copied = await copyTextToClipboard(text);
     notify(
       copied
-        ? `${label} copied.`
+        ? `${label} copied`
         : 'Clipboard is unavailable. Select the visible value and copy it manually.',
       { type: copied ? 'success' : 'error' },
     );
@@ -263,69 +176,12 @@ export function useStudioSession() {
     const theme = documentRef.current.settings.theme === 'dark' ? 'light' : 'dark';
     update((doc) => ({ ...doc, settings: { ...doc.settings, theme } }), { record: false });
   }, [update]);
-  const handleCycleAccent = useCallback(() => {
-    const accentPalette = getNextAccentPalette(documentRef.current.settings.accentPalette).id;
-    update((doc) => ({ ...doc, settings: { ...doc.settings, accentPalette } }), { record: false });
-  }, [update]);
-  const handleTestInContrast = useCallback(
-    (color: string) =>
-      setStudio((previous) => ({
-        ...previous,
-        activeTool: 'contrast',
-        contrast: { ...previous.contrast, foreground: color },
-      })),
-    [setStudio],
-  );
-  const handleAddToGradient = useCallback(
-    (color: string) => {
-      setStudio((previous) => {
-        const stops = sortGradientStops(previous.gradient.stops);
-        const id = stops.length < 8 ? createStopId() : previous.gradient.selectedStopId;
-        return {
-          ...previous,
-          activeTool: 'gradient',
-          gradient: {
-            ...previous.gradient,
-            selectedStopId: id,
-            stops:
-              stops.length < 8
-                ? [...stops, { ...createStopInLargestGap(stops, id), color }]
-                : stops.map((stop) => (stop.id === id ? { ...stop, color } : stop)),
-          },
-        };
-      });
-    },
-    [setStudio],
-  );
   const handleUsePalette = useCallback(
     (colors: string[], name: string) => {
-      setStudio((previous) => ({
-        ...previous,
-        name,
-        activeTool: 'palette',
-        palette: paletteFromColors(previous.palette, colors),
-      }));
+      setStudio((previous) => replacePalette(previous, colors, name));
     },
     [setStudio],
   );
-  const handlePlayground = useCallback(() => setActiveTool('playground'), [setActiveTool]);
-  const handlePaletteGradient = useCallback(() => {
-    setStudio((previous) => {
-      const colors = previous.palette.colors.slice(0, 8);
-      const stops = colors.map((color, index) => ({
-        id: `palette-stop-${index}`,
-        color,
-        position: Math.round((index * 100) / (colors.length - 1)),
-      }));
-      return {
-        ...previous,
-        activeTool: 'gradient',
-        gradient: { ...previous.gradient, stops, selectedStopId: stops[0]!.id },
-      };
-    });
-    if (documentRef.current.studio.palette.count > 8)
-      notify('The first eight palette colors are now gradient stops.');
-  }, [setStudio]);
   const handlePaletteScale = useCallback(() => {
     update((doc) => {
       const id = 'working-palette';
@@ -366,7 +222,7 @@ export function useStudioSession() {
     }
     const saved = makeSavedPalette(currentStudio.name, currentStudio.palette.colors);
     setStudio((previous) => ({ ...previous, library: [saved, ...previous.library] }));
-    notify(`Saved “${saved.name}” to your library.`);
+    notify(`${saved.name} saved on this device`);
   }, [setStudio]);
   const handleUpdateSaved = useCallback(
     (id: string, patch: Partial<Pick<SavedPalette, 'name' | 'favorite'>>) => {
@@ -416,7 +272,7 @@ export function useStudioSession() {
     const { palette, name } = documentRef.current.studio;
     void handleCopy(
       `${window.location.origin}${window.location.pathname}${paletteShareHash(palette.colors, name)}`,
-      'Palette link',
+      'Link',
     );
   }, [handleCopy]);
 
@@ -425,7 +281,16 @@ export function useStudioSession() {
       const hash = window.location.hash;
       if (hash === loadedHash.current) return;
       loadedHash.current = hash;
-      const shared = parsePaletteHash(hash);
+      // The wall can contain a single brand color. Legacy palettes start at two.
+      const params = new URLSearchParams(hash.slice(1));
+      const single = params.get('palette');
+      const shared =
+        single && hash.length <= 2000 && /^[a-f\d]{6}$/i.test(single)
+          ? {
+              colors: ['#' + single.toUpperCase()],
+              name: params.get('name')?.trim().slice(0, 80) || 'Shared palette',
+            }
+          : parsePaletteHash(hash);
       if (shared) {
         handleUsePalette(shared.colors, shared.name);
         window.history.replaceState(
@@ -444,42 +309,6 @@ export function useStudioSession() {
     window.addEventListener('hashchange', load);
     return () => window.removeEventListener('hashchange', load);
   }, [handleUsePalette]);
-
-  useEffect(() => {
-    const shortcut = (event: KeyboardEvent) => {
-      if (isEditing(event.target)) return;
-      if ((event.ctrlKey || event.metaKey) && !event.altKey) {
-        if (event.key.toLowerCase() === 'z') {
-          event.preventDefault();
-          if (event.shiftKey) redo();
-          else undo();
-        } else if (event.key.toLowerCase() === 'y') {
-          event.preventDefault();
-          redo();
-        } else if (event.key.toLowerCase() === 's') {
-          event.preventDefault();
-          handleSavePalette();
-        }
-        return;
-      }
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      const tool = SHORTCUT_TOOLS[event.key];
-      if (tool) {
-        event.preventDefault();
-        setActiveTool(tool);
-      }
-      if (
-        event.code === 'Space' &&
-        documentRef.current.studio.activeTool === 'palette' &&
-        !(event.target instanceof HTMLElement && event.target.closest('button, a, [role="button"]'))
-      ) {
-        event.preventDefault();
-        setStudio((previous) => ({ ...previous, palette: randomizePalette(previous.palette) }));
-      }
-    };
-    window.addEventListener('keydown', shortcut);
-    return () => window.removeEventListener('keydown', shortcut);
-  }, [undo, redo, handleSavePalette, setActiveTool, setStudio]);
 
   const handleImportPreset = async (file: File) => {
     try {
@@ -518,7 +347,7 @@ export function useStudioSession() {
 
   const handleRestoreProject = useCallback(
     (restored: StudioDocument) => {
-      update(() => restored);
+      update(() => ({ ...restored, studio: sync(migrate(restored.studio)) }));
       notify('Workspace restored. Undo is available if you want to return to your previous work.');
     },
     [update],
@@ -526,21 +355,17 @@ export function useStudioSession() {
 
   return {
     currentDocument: current,
+    update,
     handleRestoreProject,
     studio,
     setStudio,
-    setPlayground,
     settings,
     setSettings,
     customPresets,
     presetRegistry,
     notify,
-    setActiveTool,
     handleThemeToggle,
-    handleCycleAccent,
     handleCopy,
-    handleTestInContrast,
-    handleAddToGradient,
     handleImportPreset,
     handleRemovePreset,
     undo,
@@ -550,8 +375,6 @@ export function useStudioSession() {
     saveStatus,
     retrySave: flush,
     handleUsePalette,
-    handlePlayground,
-    handlePaletteGradient,
     handlePaletteScale,
     handleSavePalette,
     handleUpdateSaved,

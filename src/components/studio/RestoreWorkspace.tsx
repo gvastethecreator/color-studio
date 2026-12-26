@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { IconUpload } from '@tabler/icons-react';
+import { IconUpload } from '@/components/Icons';
 import { StudioDialog } from '@/components/studio/StudioDialog';
 import { PaletteStrip } from '@/components/studio/PaletteStrip';
 import { MAX_PROJECT_BYTES, parseProject, type StudioDocument } from '@/lib/project-file';

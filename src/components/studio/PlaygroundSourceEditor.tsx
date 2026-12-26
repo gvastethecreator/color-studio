@@ -1,5 +1,5 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
-import { IconPlayerPause, IconPlayerPlay, IconRefresh, IconX } from '@tabler/icons-react';
+import { IconPlayerPause, IconPlayerPlay, IconRefresh, IconX } from '@/components/Icons';
 import { PLAYGROUND_STARTER, SOURCE_LIMIT } from '@/data/playground-starter';
 import { prepareCustomMarkup } from '@/lib/playground-export';
 import type { PlaygroundSource } from '@/types/studio';

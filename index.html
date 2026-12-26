@@ -5,10 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A local-first color workbench for harmonious palettes, CSS gradients, OKLCH token scales, contrast testing, and color mixing."
+      content="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+    />
+    <link rel="canonical" href="https://gvastethecreator.github.io/color-studio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Color Studio — Build and test a color palette" />
+    <meta
+      property="og:description"
+      content="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+    />
+    <meta property="og:url" content="https://gvastethecreator.github.io/color-studio/" />
+    <meta
+      property="og:image"
+      content="https://gvastethecreator.github.io/color-studio/color-wall.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Color Studio pairs red, yellow and teal shades with a wrestling mask on a poster for LUCHA."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Color Studio — Build and test a color palette" />
+    <meta
+      name="twitter:description"
+      content="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+    />
+    <meta
+      name="twitter:image"
+      content="https://gvastethecreator.github.io/color-studio/color-wall.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Color Studio pairs red, yellow and teal shades with a wrestling mask on a poster for LUCHA."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#060606" />
+    <meta name="theme-color" content="#111111" />
     <title>Color Studio</title>
     <script>
       // Apply the saved theme before React mounts to prevent a first-paint flash.
@@ -19,7 +52,7 @@
         document.documentElement.style.colorScheme = theme;
         document
           .querySelector('meta[name="theme-color"]')
-          ?.setAttribute('content', theme === 'dark' ? '#12110F' : '#E9E5DC');
+          ?.setAttribute('content', theme === 'dark' ? '#111111' : '#e6e6e6');
       } catch (_error) {
         document.documentElement.classList.add('dark');
         document.documentElement.style.colorScheme = 'dark';

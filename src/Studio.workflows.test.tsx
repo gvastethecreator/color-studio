@@ -1,23 +1,29 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import App from '@/App';
-import * as clipboard from '@/lib/clipboard';
-import { createDefaultStudioState, STUDIO_STORAGE_KEY } from '@/lib/studio-storage';
-import { parseProject, serializeProject } from '@/lib/project-file';
-import { createDefaultSettings } from '@/types/palette';
-import { getContrastRatio } from '@/lib/accessibility';
-import { paletteShareHash } from '@/lib/palette-workflow';
-
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import App from './App';
+import { STUDIO_STORAGE_KEY, createDefaultStudioState } from './lib/studio-storage';
+import { serializeProject } from './lib/project-file';
+import { createDefaultSettings } from './types/palette';
+import { getContrastRatio } from './lib/accessibility';
+import { paletteShareHash } from './lib/palette-workflow';
+import * as clipboard from './lib/clipboard';
+const tap = (name: string) => fireEvent.click(screen.getAllByText(name)[0]!);
+const field = (name: string) => screen.getByLabelText(name);
+const change = (label: string, value: string) =>
+  fireEvent.change(field(label), { target: { value } });
+const escape = () => fireEvent.keyDown(document.body, { key: 'Escape' });
+const undo = () => fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true });
+const commit = (label: string, value: string) => {
+  change(label, value);
+  fireEvent.blur(field(label));
+};
 beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',
     class {
       observe() {}
-      unobserve() {}
       disconnect() {}
     },
   );
-  window.localStorage.clear();
   window.history.replaceState(null, '', '/');
 });
 afterEach(() => {
@@ -26,283 +32,199 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
-it('edits a locked palette, cancels a color draft, and undoes content without changing the theme', async () => {
-  const user = userEvent.setup();
+it('edits and reorders a locked color, cancels invalid drafts and keeps the surround across undo and reload', () => {
+  const app = render(<App />);
+  fireEvent.click(field('Lock red'));
+  fireEvent.keyDown(document.body, { code: 'Space', key: ' ' });
+  tap('#E0452C');
+  commit('Color', 'not a color');
+  expect(field('Color')).toHaveValue('not a color');
+  fireEvent.keyDown(field('Color'), { key: 'Escape' });
+  expect(field('Color')).toHaveValue('#E0452C');
+  change('Name', 'Ink');
+  tap('Move down');
+  expect(document.querySelectorAll('.nb')[1]).toHaveTextContent('Ink');
+  expect(field('Unlock Ink')).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(field('Dark or light surround'));
+  undo();
+  expect(document.querySelector('.nb')).toHaveTextContent('Ink');
+  expect(document.documentElement.dataset.sur).toBe('light');
+  app.unmount();
   render(<App />);
-  await user.click(screen.getByRole('button', { name: 'Lock color 1' }));
-  await user.click(screen.getByRole('button', { name: 'Shuffle' }));
-  expect(screen.getByLabelText('Color 1', { exact: true })).toHaveValue('#6D5DFC');
-  const color = screen.getByLabelText('Color 1', { exact: true });
-  await user.click(color);
-  fireEvent.change(color, { target: { value: '#FFFFFF' } });
-  await user.keyboard('{Escape}');
-  expect(color).toHaveValue('#6D5DFC');
-  await user.click(screen.getByRole('button', { name: 'Move color right' }));
-  expect(screen.getByLabelText('Color 2', { exact: true })).toHaveValue('#6D5DFC');
-  expect(screen.getByRole('button', { name: 'Unlock color 2' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await user.click(screen.getByRole('button', { name: 'Switch to light theme' }));
-  await user.click(screen.getByRole('button', { name: 'Undo edit' }));
-  expect(screen.getByRole('button', { name: 'Unlock color 1' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  expect(document.documentElement).not.toHaveClass('dark');
+  expect(document.documentElement.dataset.sur).toBe('light');
+  tap('Ink');
+  tap('Remove');
+  expect(screen.queryByText('Ink')).toBeNull();
+  undo();
+  expect(screen.getByText('Ink')).toBeInTheDocument();
 });
-
-it('imports, renames, favorites and reopens a palette from the library', async () => {
-  const user = userEvent.setup();
+it('imports, renames, favorites and reopens a palette, keeping invalid input for correction', () => {
   render(<App />);
-  await user.click(screen.getByRole('button', { name: /^Library/ }));
-  await user.click(await screen.findByRole('button', { name: 'Import colors' }));
-  fireEvent.change(screen.getByLabelText('Colors to import'), {
-    target: { value: '#123456, #FAFAFA, #E06040' },
-  });
-  await user.click(screen.getByRole('button', { name: 'Import to library' }));
-  const rename = await screen.findByLabelText('Rename Imported palette');
-  await user.click(rename);
-  fireEvent.change(rename, { target: { value: 'Harbor' } });
-  await user.keyboard('{Enter}');
-  await user.click(screen.getByRole('button', { name: 'Favorite Harbor' }));
-  await user.click(screen.getByRole('button', { name: 'Favorites' }));
-  fireEvent.change(screen.getByLabelText('Search palettes'), { target: { value: '#123456' } });
-  await user.click(screen.getByRole('button', { name: 'Open Harbor' }));
-  expect(screen.getByLabelText('Palette name')).toHaveValue('Harbor');
-  expect(screen.getAllByRole('button', { name: /Select palette color/ })).toHaveLength(3);
+  tap('Open');
+  const paste = screen.getByPlaceholderText('Paste colors or JSON');
+  fireEvent.change(paste, { target: { value: '#112233, #AABBCC, #oops' } });
+  tap('Import colors');
+  expect(screen.getByRole('alert')).toHaveTextContent(/not a color/);
+  fireEvent.change(paste, { target: { value: '#112233 #ABCDEF' } });
+  tap('Import colors');
+  commit('Saved palette name', 'Ink');
+  fireEvent.click(field('Favorite Ink'));
+  tap('Favorites');
+  expect(field('Favorite Ink')).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(field('Open Ink'));
+  expect(field('Name of this set')).toHaveValue('Ink');
+  tap('Save');
+  tap('Open');
+  expect(screen.getAllByLabelText('Open Ink')).toHaveLength(2);
+  tap('Remove');
+  expect(screen.getAllByLabelText('Open Ink')).toHaveLength(1);
 });
-
-it('connects semantic role editing to interactive previews and contrast checks', async () => {
-  const user = userEvent.setup();
-  render(<App />);
-  await user.click(screen.getByRole('button', { name: 'Open playground' }));
-  await user.click(await screen.findByRole('button', { name: 'Activity' }, { timeout: 5_000 }));
-  await user.click(screen.getByRole('checkbox', { name: 'Gather inspiration' }));
-  expect(screen.getByText('2 of 3 tasks complete')).toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'Members' }));
-  fireEvent.change(screen.getByLabelText('Search preview members'), { target: { value: 'zzzz' } });
-  expect(screen.getByText('No teammates match that name.')).toBeInTheDocument();
-  await user.selectOptions(screen.getByLabelText('Preview template'), 'editorial');
-  expect(screen.getByLabelText('editorial color preview')).toBeInTheDocument();
-  await user.selectOptions(screen.getByLabelText('Preview template'), 'poster');
-  await user.selectOptions(screen.getByLabelText('Preview color vision'), 'deuteranopia');
-  const primary = screen.getByLabelText('Primary', { exact: true });
-  fireEvent.change(primary, { target: { value: '#112233' } });
-  fireEvent.blur(primary);
-  await user.click(screen.getByRole('button', { name: /^Checks/ }));
-  await user.click(screen.getByRole('button', { name: /^Primary text:/ }));
-  await user.click(screen.getByRole('button', { name: 'Inspect in Contrast' }));
-  expect(await screen.findByLabelText('Foreground', { exact: true })).toHaveValue('#112233');
-});
-
-it('exports and restores an entire workspace with a reversible replacement', async () => {
-  const user = userEvent.setup();
+it('opens a published palette hash only once and copies the encoded name', async () => {
+  const hash = paletteShareHash(['#112233', '#ABCDEF'], 'Old set');
+  window.history.replaceState(null, '', '/' + hash);
   const copy = vi.spyOn(clipboard, 'copyTextToClipboard').mockResolvedValue(true);
-  render(<App />);
-  await user.click(screen.getByRole('button', { name: 'Save palette' }));
-  await user.click(screen.getByRole('button', { name: 'Export palette' }));
-  await user.click(screen.getByRole('button', { name: 'Workspace backup' }));
-  const exported = (screen.getByLabelText('Export code') as HTMLTextAreaElement).value;
-  expect(parseProject(exported).studio.library).toHaveLength(1);
-  await user.click(screen.getByRole('button', { name: 'Copy code' }));
-  expect(copy).toHaveBeenCalledWith(exported);
-  await user.click(screen.getByRole('button', { name: 'Close dialog' }));
-  await user.click(screen.getByRole('button', { name: /^Library/ }));
-  await user.click(await screen.findByRole('button', { name: 'Restore workspace' }));
-  const restored = {
-    studio: { ...createDefaultStudioState(), name: 'Restored project' },
-    settings: createDefaultSettings(),
-    customPresets: {},
-  };
-  const file = new File([serializeProject(restored)], 'backup.json', { type: 'application/json' });
-  Object.defineProperty(file, 'text', { value: async () => serializeProject(restored) });
-  await user.upload(screen.getByLabelText('Workspace backup file'), file);
-  await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'Restore this workspace' })).toBeEnabled(),
-  );
-  await user.click(screen.getByRole('button', { name: 'Restore this workspace' }));
-  expect(screen.getByLabelText('Palette name')).toHaveValue('Restored project');
-  await user.click(screen.getByRole('button', { name: 'Undo edit' }));
-  expect(await screen.findByRole('button', { name: 'Open Untitled palette' })).toBeInTheDocument();
-});
-
-it('opens a palette link once and persists subsequent changes on reload', async () => {
-  window.history.replaceState(null, '', paletteShareHash(['#000000', '#FFFFFF'], 'Shared'));
-  const { unmount } = render(<App />);
-  expect(screen.getByLabelText('Palette name')).toHaveValue('Shared');
+  const app = render(<App />);
   expect(window.location.hash).toBe('');
-  fireEvent.change(screen.getByLabelText('Color 1', { exact: true }), {
-    target: { value: '#112233' },
+  expect(field('Name of this set')).toHaveValue('Old set');
+  await act(async () => {
+    tap('Copy link');
   });
-  fireEvent.blur(screen.getByLabelText('Color 1', { exact: true }));
-  unmount();
+  expect(copy).toHaveBeenCalledWith(expect.stringContaining(hash));
+  tap('#112233');
+  commit('Color', '#994488');
+  app.unmount();
   render(<App />);
-  expect(screen.getByLabelText('Color 1', { exact: true })).toHaveValue('#112233');
+  expect(screen.getByText('#994488')).toBeInTheDocument();
+  tap('#994488');
+  tap('Contrast');
+  await act(async () => {
+    tap('Copy OKLCH');
+  });
+  expect(copy).toHaveBeenCalledWith(expect.stringMatching(/^oklch/));
 });
-
-it('reports failed local writes and retries without losing the document', async () => {
-  const write = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
-    throw new DOMException('Quota exceeded', 'QuotaExceededError');
+it('backs up the document and restores an earlier workspace reversibly', async () => {
+  const link = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const studio = createDefaultStudioState();
+  studio.name = 'Old set';
+  const json = serializeProject({ studio, settings: createDefaultSettings(), customPresets: {} });
+  render(<App />);
+  tap('Save');
+  tap('Open');
+  tap('Download backup');
+  expect(link).toHaveBeenCalled();
+  tap('Restore workspace');
+  fireEvent.change(await screen.findByLabelText('Workspace backup file'), {
+    target: { files: [new File([json], 'old.json')] },
+  });
+  await screen.findByText('Old set');
+  tap('Restore this workspace');
+  expect(field('Name of this set')).toHaveValue('Old set');
+  undo();
+  tap('Open');
+  expect(field('Open Untitled')).toBeInTheDocument();
+});
+it('retries a local write without losing the working palette', async () => {
+  const mocked = vi.spyOn(window.localStorage, 'setItem');
+  mocked.mockImplementationOnce(() => {
+    throw Error('quota');
   });
   render(<App />);
-  expect(await screen.findByText('Not saved')).toBeInTheDocument();
-  expect(screen.getByRole('alert')).toHaveTextContent(/workspace backup/);
-  write.mockRestore();
-  fireEvent.click(screen.getByRole('button', { name: 'Retry saving' }));
-  expect(screen.getByText('Saved on this device')).toBeInTheDocument();
-  expect(JSON.parse(window.localStorage.getItem(STUDIO_STORAGE_KEY)!).palette.colors).toHaveLength(
-    5,
-  );
+  const retry = await screen.findByText(/Not saved/);
+  fireEvent.click(retry);
+  await waitFor(() => expect(screen.queryByText(/Not saved/)).toBeNull());
+  expect(JSON.parse(localStorage.getItem(STUDIO_STORAGE_KEY)!).palette.colors).toHaveLength(3);
 });
-
-it('explains invalid palette imports and image files without changing the library', async () => {
-  const user = userEvent.setup({ applyAccept: false });
+it('keeps both modes through navigation, repairs just the selected pair and restores named versions', () => {
+  const app = render(<App />);
+  tap('Options');
+  tap('Theme colors');
+  commit('Primary light', '#112233');
+  commit('Primary dark', '#ABCDEF');
+  commit('Background light', '#FFFFFF');
+  commit('Text light', '#DDDDDD');
+  fireEvent.click(screen.getAllByText('Repair Body text')[0]!);
+  expect(
+    getContrastRatio((field('Text light') as HTMLInputElement).value, '#FFFFFF'),
+  ).toBeGreaterThanOrEqual(4.5);
+  expect(field('Primary dark')).toHaveValue('#ABCDEF');
+  escape();
+  tap('Keep this version');
+  tap('Theme colors');
+  commit('Text light', '#223344');
+  escape();
+  change('Type', 'serif');
+  fireEvent.click(screen.getByTitle('Version 1'));
+  expect(field('Compare versions')).toBeInTheDocument();
+  fireEvent.click(field('Manage versions'));
+  change('Version name', 'Design');
+  tap('Restore');
+  tap('Options');
+  expect(field('Type')).toHaveValue('sans');
+  undo();
+  expect(field('Type')).toHaveValue('serif');
+  app.unmount();
   render(<App />);
-  await user.click(screen.getByRole('button', { name: /^Library/ }));
-  await user.click(await screen.findByRole('button', { name: 'Import colors' }));
-  fireEvent.change(screen.getByLabelText('Colors to import'), {
-    target: { value: '#112233, #zzzzzz' },
-  });
-  await user.click(screen.getByRole('button', { name: 'Import to library' }));
-  expect(within(screen.getByRole('dialog')).getByRole('alert')).toHaveTextContent(/not a color/);
-  await user.click(screen.getByRole('button', { name: 'Close dialog' }));
-  await user.click(screen.getByRole('button', { name: /^Image/ }));
-  await user.upload(
-    await screen.findByLabelText('Source image'),
-    new File(['text'], 'bad.txt', { type: 'text/plain' }),
-  );
-  expect(await screen.findByRole('alert')).toHaveTextContent(/PNG/);
+  expect(screen.getByTitle('Design')).toBeInTheDocument();
+  tap('Options');
+  tap('Theme colors');
+  expect(field('Primary light')).toHaveValue('#112233');
+  expect(field('Text light')).toHaveValue('#223344');
+  expect(field('Primary dark')).toHaveValue('#ABCDEF');
 });
-
-it('keeps light and dark edits through navigation, undo and reload', async () => {
-  const user = userEvent.setup();
-  const { unmount } = render(<App />);
-  await user.click(screen.getByRole('button', { name: 'Open playground' }));
-  const light = await screen.findByLabelText('Primary', { exact: true }, { timeout: 5_000 });
-  fireEvent.change(light, { target: { value: '#112233' } });
-  fireEvent.blur(light);
-  await user.click(screen.getByRole('button', { name: 'Edit dark theme' }));
-  const dark = screen.getByLabelText('Primary', { exact: true });
-  const originalDark = (dark as HTMLInputElement).value;
-  fireEvent.change(dark, { target: { value: '#ABCDEF' } });
-  fireEvent.blur(dark);
-  await user.click(screen.getByRole('button', { name: 'Edit light theme' }));
-  await user.click(screen.getByRole('button', { name: /^PaletteCompose/ }));
-  await user.click(screen.getByRole('button', { name: 'Open playground' }));
-  expect(await screen.findByLabelText('Primary', { exact: true })).toHaveValue('#112233');
-  await user.click(screen.getByRole('button', { name: 'Undo edit' }));
-  expect(screen.getByRole('button', { name: 'Edit light theme' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue('#112233');
-  await user.click(screen.getByRole('button', { name: 'Edit dark theme' }));
-  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue(originalDark);
-  await user.click(screen.getByRole('button', { name: 'Redo edit' }));
-  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue('#ABCDEF');
-  unmount();
+it('runs paused local source in the sandbox and exports the rendered draft', () => {
   render(<App />);
-  expect(await screen.findByLabelText('Primary', { exact: true })).toHaveValue('#ABCDEF');
-  await user.click(screen.getByRole('button', { name: 'Edit light theme' }));
-  expect(screen.getByLabelText('Primary', { exact: true })).toHaveValue('#112233');
-});
-
-it(
-  'inspects a canvas token, compares a saved version, and reverses a restore',
-  { timeout: 10_000 },
-  async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Open playground' }));
-    await user.click(
-      await screen.findByRole('button', { name: 'Inspect colors' }, { timeout: 5000 }),
-    );
-    await user.click(screen.getByRole('heading', { name: /Good things take shape/ }));
-    expect(screen.getByRole('button', { name: 'Edit Text color' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await user.click(screen.getByRole('button', { name: /^Assign swatch: #6D5DFC/ }));
-    expect(screen.getByLabelText('Text', { exact: true })).toHaveValue('#6D5DFC');
-    await user.click(screen.getByRole('button', { name: /^Versions/ }));
-    fireEvent.change(screen.getByLabelText('Version name'), {
-      target: { value: 'First direction' },
-    });
-    await user.click(screen.getByRole('button', { name: 'Save version' }));
-    await user.click(screen.getByRole('button', { name: 'Theme' }));
-    const color = screen.getByLabelText('Text', { exact: true });
-    fireEvent.change(color, { target: { value: '#223344' } });
-    fireEvent.blur(color);
-    await user.selectOptions(screen.getByLabelText('Typeface'), 'serif');
-    await user.click(screen.getByRole('button', { name: /^Versions/ }));
-    await user.click(screen.getByRole('button', { name: 'Compare First direction' }));
-    expect(screen.getByText(/1 color token differs/)).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'First direction · Reference' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Restore First direction' }));
-    await user.click(screen.getByRole('button', { name: 'Theme' }));
-    expect(screen.getByLabelText('Text', { exact: true })).toHaveValue('#6D5DFC');
-    expect(screen.getByLabelText('Typeface')).toHaveValue('sans');
-    await user.click(screen.getByRole('button', { name: 'Undo edit' }));
-    expect(screen.getByLabelText('Text', { exact: true })).toHaveValue('#223344');
-    expect(screen.getByLabelText('Typeface')).toHaveValue('serif');
-    await user.click(screen.getByRole('button', { name: /^Versions/ }));
-    const rename = screen.getByLabelText('Rename version First direction');
-    fireEvent.change(rename, { target: { value: 'Reference A' } });
-    fireEvent.blur(rename);
-    expect(screen.getByRole('region', { name: 'Reference A · Reference' })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Remove version Reference A' }));
-    expect(
-      screen.queryByRole('region', { name: 'Reference A · Reference' }),
-    ).not.toBeInTheDocument();
-  },
-);
-
-it('repairs a failing theme pair in place without altering the other theme', async () => {
-  const user = userEvent.setup();
-  const state = createDefaultStudioState();
-  state.activeTool = 'playground';
-  state.playground.themes.light.text = '#DDDDDD';
-  state.playground.themes.light.background = '#FFFFFF';
-  window.localStorage.setItem(STUDIO_STORAGE_KEY, JSON.stringify(state));
-  render(<App />);
-  await user.click(await screen.findByRole('button', { name: /^Checks/ }, { timeout: 5000 }));
-  await user.click(screen.getByRole('button', { name: /^Fix Text/ }));
-  await user.click(screen.getByRole('button', { name: 'Theme' }));
-  const repaired = (screen.getByLabelText('Text', { exact: true }) as HTMLInputElement).value;
-  expect(getContrastRatio(repaired, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
-  await user.click(screen.getByRole('button', { name: 'Edit dark theme' }));
-  expect(screen.getByLabelText('Text', { exact: true })).toHaveValue(
-    state.playground.themes.dark.text,
-  );
-});
-
-it('runs paused custom source and exports the actual rendered draft', async () => {
-  const user = userEvent.setup();
-  const copy = vi.spyOn(clipboard, 'copyTextToClipboard').mockResolvedValue(true);
-  render(<App />);
-  await user.click(screen.getByRole('button', { name: 'Open playground' }));
-  await user.click(await screen.findByRole('button', { name: 'Custom code' }, { timeout: 5000 }));
-  await user.click(screen.getByRole('button', { name: 'Pause live preview' }));
-  const frame = screen.getByTitle('Light · Working theme custom HTML');
-  const original = frame.getAttribute('srcdoc');
-  fireEvent.change(screen.getByLabelText('Custom HTML'), {
-    target: { value: '<h1>My own direction</h1>' },
-  });
-  expect(frame).toHaveAttribute('srcdoc', original);
-  await user.click(screen.getByRole('button', { name: 'Run' }));
+  tap('Options');
+  change('Layout', 'custom');
+  const frame = screen.getByTitle('light custom HTML');
+  const before = frame.getAttribute('srcdoc');
+  fireEvent.click(field('Pause live preview'));
+  change('Custom HTML', '<h1>My own direction</h1>');
+  expect(frame).toHaveAttribute('srcdoc', before);
+  fireEvent.click(document.querySelector('.pg-source .studio-segmented button:nth-child(2)')!);
+  change('Custom CSS', 'h1 { color: var(--color-primary); }');
+  tap('Run');
   expect(frame.getAttribute('srcdoc')).toContain('<h1>My own direction</h1>');
   expect(frame).toHaveAttribute('sandbox', '');
-  await user.click(screen.getByRole('button', { name: 'CSS' }));
-  fireEvent.change(screen.getByLabelText('Custom CSS'), {
-    target: { value: 'h1 { color: var(--color-primary); }' },
-  });
-  await user.click(screen.getByRole('button', { name: 'Run' }));
-  await user.click(screen.getByRole('button', { name: 'Export theme' }));
-  await user.click(screen.getByRole('button', { name: 'HTML preview' }));
-  const exported = (screen.getByLabelText('Theme export code') as HTMLTextAreaElement).value;
-  expect(exported).toContain('<h1>My own direction</h1>');
-  expect(exported).toContain('h1 { color: var(--color-primary); }');
-  await user.click(screen.getByRole('button', { name: 'Copy code' }));
-  expect(copy).toHaveBeenCalledWith(exported);
+  tap('Interface');
+  fireEvent.click(screen.getAllByText('HTML').at(-1)!);
+  fireEvent.click(document.querySelector('#app > footer > .ln')!);
+  expect(document.querySelector('pre')?.textContent).toContain(
+    'h1 { color: var(--color-primary); }',
+  );
+});
+it('paints artwork by keyboard and returns to the original in a single undo', () => {
+  render(<App />);
+  tap('Poster');
+  fireEvent.keyDown(field('Mask'), { key: 'Enter' });
+  fireEvent.click(screen.getByLabelText(/^teal 700/));
+  expect(field('Mask')).toHaveAttribute('fill', '#1D5C5C');
+  undo();
+  expect(field('Mask')).toHaveAttribute('fill', '#E0452C');
+  tap('Scene');
+  fireEvent.click(field('Sofa'));
+  fireEvent.click(screen.getByLabelText(/^red 500/));
+  expect(field('Sofa')).toHaveAttribute('fill', '#E0452C');
+  tap('Charts');
+  change('Series', '6');
+  expect(field('Folk in dark')).toBeInTheDocument();
+  tap('Automatic');
+});
+it('repairs simulated contrast and audits a page in separate reversible steps', () => {
+  render(<App />);
+  fireEvent.click(screen.getByLabelText(/^Green-blind/));
+  tap('Fix');
+  expect(screen.getByText(/3 colors moved, 11.3%/)).toBeInTheDocument();
+  tap('Check a page');
+  tap('Try an example');
+  expect(screen.getByText('55')).toBeInTheDocument();
+  expect(screen.getByText('21')).toBeInTheDocument();
+  expect(screen.getByText(/13 texts/)).toBeInTheDocument();
+  tap('My wall');
+  expect(screen.getByText('#E0452C')).toBeInTheDocument();
+  undo();
+  expect(screen.getByText('#7A2C4D')).toBeInTheDocument();
+  undo();
+  expect(screen.getByText('Nothing to fix')).toBeInTheDocument();
+  undo();
+  expect(screen.getByText('Fix')).toBeInTheDocument();
 });

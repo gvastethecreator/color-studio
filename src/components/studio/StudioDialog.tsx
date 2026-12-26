@@ -1,5 +1,5 @@
 import { Dialog } from '@base-ui/react/dialog';
-import { IconX } from '@tabler/icons-react';
+import { IconX } from '@/components/Icons';
 import type { ReactNode } from 'react';
 
 export function StudioDialog({

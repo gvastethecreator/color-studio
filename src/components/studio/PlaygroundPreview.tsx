@@ -1,30 +1,19 @@
-import { useState, type CSSProperties, type Ref } from 'react';
-import {
-  IconArrowUpRight,
-  IconCheck,
-  IconChevronDown,
-  IconCirclePlus,
-  IconLayoutDashboard,
-  IconSearch,
-} from '@tabler/icons-react';
-import { FONT_FAMILIES, roleCssName } from '@/lib/playground-theme';
-import { ComponentPreview, type RoleBinding } from '@/components/studio/ComponentPreview';
-import { simulateVision } from '@/lib/color-vision';
+import type { Ref, ReactNode } from 'react';
+import { FONT_FAMILIES, roleCssName, roleLabel } from '@/lib/playground-theme';
+import { useWall } from '@/hooks/use-wall';
+import { ComponentPreview, type RoleBinding } from './ComponentPreview';
+import { vars } from '../wall/Controls';
 import type {
   PlaygroundDesign,
   PlaygroundRole,
-  PlaygroundRoles,
   PlaygroundTemplate,
   ThemeMode,
-  VisionMode,
 } from '@/types/studio';
-
 export function PlaygroundPreview({
   design,
   mode,
   template,
-  vision,
-  inspecting = false,
+  inspecting,
   selectedRole,
   onInspect,
   rootRef,
@@ -32,326 +21,133 @@ export function PlaygroundPreview({
   design: PlaygroundDesign;
   mode: ThemeMode;
   template: Exclude<PlaygroundTemplate, 'custom'>;
-  vision: VisionMode;
-  inspecting?: boolean;
-  selectedRole?: PlaygroundRole;
-  onInspect?: (role: PlaygroundRole) => void;
+  inspecting: boolean;
+  selectedRole: PlaygroundRole;
+  onInspect: (role: PlaygroundRole) => void;
   rootRef?: Ref<HTMLDivElement>;
 }) {
-  const [tab, setTab] = useState('Overview');
-  const [tasks, setTasks] = useState([false, true, false]);
-  const [projects, setProjects] = useState(12);
-  const [query, setQuery] = useState('');
-  const roles = Object.fromEntries(
-    Object.entries(design.themes[mode]).map(([role, color]) => [
-      role,
-      simulateVision(color, vision),
-    ]),
-  ) as PlaygroundRoles;
-  const style = {
+  const { problems, held } = useWall();
+  const gallery = template === 'components';
+  const style = vars({
     ...Object.fromEntries(
-      Object.entries(roles).map(([role, color]) => [`--preview-${roleCssName(role)}`, color]),
+      Object.entries(design.themes[mode]).map(([k, h]) => ['--preview-' + roleCssName(k), h]),
     ),
-    '--preview-radius': `${design.radius}px`,
-    '--preview-font': FONT_FAMILIES[design.font],
+    '--preview-font': design.font === 'sans' ? 'var(--ui,system-ui)' : FONT_FAMILIES[design.font],
     '--preview-type-scale': design.fontScale / 100,
+    '--preview-radius': design.radius + 'px',
     '--preview-space': design.density === 'compact' ? 0.8 : 1,
-  } as CSSProperties;
+  });
   const bindRole: RoleBinding = (role) => ({
     'data-color-role': role,
-    'data-role-selected': inspecting && selectedRole === role ? true : undefined,
+    'data-role-selected':
+      (inspecting && selectedRole === role && held?.kind === 'role' && held.mode === mode) ||
+      undefined,
     tabIndex: inspecting ? 0 : undefined,
   });
-  const inspectTarget = (target: EventTarget) => {
-    const element =
-      target instanceof Element ? target.closest<HTMLElement>('[data-color-role]') : null;
-    if (element?.dataset.colorRole) onInspect?.(element.dataset.colorRole as PlaygroundRole);
+  const bind = (role: PlaygroundRole) => ({
+    ...bindRole(role),
+    'data-role': role,
+    'data-lost':
+      problems.some(
+        (p) =>
+          p.mode === mode && (p.roles[0] === role || (p.kind === 'same' && p.roles.includes(role))),
+      ) || undefined,
+  });
+  const inspect = (el: EventTarget) => {
+    const id =
+      el instanceof Element && el.closest<HTMLElement>('[data-color-role]')?.dataset.colorRole;
+    if (id) onInspect(id as PlaygroundRole);
   };
+  const part = (r: PlaygroundRole, text: ReactNode, cls = '') => (
+    <button className={'pt ' + cls} {...bind(r)} aria-label={roleLabel(r) + ', ' + mode}>
+      {text}
+    </button>
+  );
   return (
     <div
-      className={`playground-preview preview-${template}`}
-      style={style}
+      className={gallery ? 'playground-preview' : 'playground-preview scr'}
       ref={rootRef}
       data-mode={mode}
-      data-font={design.font}
+      style={style}
       data-inspecting={inspecting || undefined}
-      {...bindRole(template === 'poster' ? 'primary' : 'background')}
-      onClickCapture={(event) => {
+      {...bind('background')}
+      onClickCapture={(e) => {
         if (inspecting) {
-          event.preventDefault();
-          event.stopPropagation();
-          inspectTarget(event.target);
+          e.stopPropagation();
+          e.preventDefault();
+          inspect(e.target);
         }
       }}
-      onKeyDownCapture={(event) => {
-        if (inspecting && (event.key === 'Enter' || event.key === ' ')) {
-          event.preventDefault();
-          event.stopPropagation();
-          inspectTarget(event.target);
+      onKeyDownCapture={(e) => {
+        if (inspecting && [' ', 'Enter'].includes(e.key)) {
+          e.stopPropagation();
+          e.preventDefault();
+          inspect(e.target);
         }
       }}
-      aria-label={`${template} color preview`}
     >
-      {template === 'components' ? (
+      {gallery ? (
         <ComponentPreview bindRole={bindRole} />
-      ) : template === 'interface' ? (
-        <>
-          <div className="preview-app-nav" {...bindRole('surface')}>
-            <strong {...bindRole('text')}>
-              <IconLayoutDashboard />
-              forma<span>Workspace</span>
-            </strong>
-            <span className="preview-avatar" {...bindRole('primary')}>
-              JD
-            </span>
-          </div>
-          <div className="preview-app-content" {...bindRole('background')}>
-            <div className="preview-greeting">
-              <div>
-                <span className="preview-kicker" {...bindRole('muted')}>
-                  YOUR SPACE TO CREATE
-                </span>
-                <h3 {...bindRole('text')}>
-                  Good things <br />
-                  take shape.
-                </h3>
-                <p {...bindRole('muted')}>A fresh perspective for your next big idea.</p>
-              </div>
-              <button
-                className="preview-primary-button"
-                {...bindRole('primary')}
-                type="button"
-                onClick={() => setProjects((n) => n + 1)}
-              >
-                <span {...bindRole('onPrimary')}>New project</span>
-                <IconCirclePlus />
-              </button>
-            </div>
-            <div className="preview-tabs">
-              {['Overview', 'Activity', 'Members'].map((name) => (
-                <button
-                  type="button"
-                  key={name}
-                  {...bindRole('text')}
-                  aria-pressed={tab === name}
-                  data-active={tab === name || undefined}
-                  onClick={() => setTab(name)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-            {tab === 'Overview' ? (
-              <>
-                <div className="preview-stats">
-                  <article {...bindRole('surface')}>
-                    <span>Active projects</span>
-                    <strong {...bindRole('text')}>
-                      {projects}
-                      <span>↗ 3 this week</span>
-                    </strong>
-                  </article>
-                  <article {...bindRole('surface')}>
-                    <span>Team focus</span>
-                    <strong {...bindRole('text')}>
-                      86<span>points / 100</span>
-                    </strong>
-                  </article>
-                  <article {...bindRole('surface')}>
-                    <span>Ideas in motion</span>
-                    <strong {...bindRole('text')}>
-                      24<span>and counting</span>
-                    </strong>
-                  </article>
-                </div>
-                <div className="preview-content-grid">
-                  <article className="preview-panel" {...bindRole('surface')}>
-                    <div className="preview-panel-heading">
-                      <strong {...bindRole('text')}>Creative momentum</strong>
-                      <span>
-                        This week
-                        <IconChevronDown />
-                      </span>
-                    </div>
-                    <div
-                      className="preview-chart"
-                      role="img"
-                      aria-label="Sample weekly activity chart"
-                    >
-                      {[38, 64, 46, 83, 58, 94, 73].map((height, i) => (
-                        <div key={i}>
-                          <span
-                            {...bindRole(i === 5 ? 'primary' : i % 2 ? 'secondary' : 'accent')}
-                            style={{
-                              height: `${height}%`,
-                              backgroundColor: `var(--preview-${i === 5 ? 'primary' : i % 2 ? 'secondary' : 'accent'})`,
-                            }}
-                          />
-                          <small>{['M', 'T', 'W', 'T', 'F', 'S', 'S'][i]}</small>
-                        </div>
-                      ))}
-                    </div>
-                    <span className="preview-chart-caption">
-                      Little steps. Noticeable progress.
-                    </span>
-                  </article>
-                  <article className="preview-panel" {...bindRole('surface')}>
-                    <strong {...bindRole('text')}>Make space for ideas</strong>
-                    <p {...bindRole('muted')}>Your next project starts with a little curiosity.</p>
-                    <div className="preview-orbit" aria-label="Theme color shapes">
-                      <i {...bindRole('secondary')} />
-                      <i {...bindRole('primary')} />
-                      <i {...bindRole('accent')} />
-                    </div>
-                    <button
-                      type="button"
-                      className="preview-text-button"
-                      {...bindRole('text')}
-                      onClick={() => setTab('Activity')}
-                    >
-                      Explore activity
-                      <IconArrowUpRight />
-                    </button>
-                  </article>
-                </div>
-              </>
-            ) : tab === 'Activity' ? (
-              <div className="preview-panel preview-activity" {...bindRole('surface')}>
-                <strong>Small steps, real progress</strong>
-                {['Gather inspiration', 'Build the color system', 'Share the first direction'].map(
-                  (name, index) => (
-                    <label key={name}>
-                      <input
-                        type="checkbox"
-                        checked={tasks[index]}
-                        onChange={(e) =>
-                          setTasks((previous) =>
-                            previous.map((done, i) => (i === index ? e.target.checked : done)),
-                          )
-                        }
-                      />
-                      <span>{name}</span>
-                      {tasks[index] && <IconCheck />}
-                    </label>
-                  ),
-                )}
-                <p {...bindRole('muted')}>{tasks.filter(Boolean).length} of 3 tasks complete</p>
-              </div>
-            ) : (
-              <div className="preview-panel preview-members" {...bindRole('surface')}>
-                <label>
-                  <IconSearch />
-                  <input
-                    aria-label="Search preview members"
-                    placeholder="Find a teammate…"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </label>
-                {['Jamie Davis', 'Alex Morgan', 'Sam Rivera']
-                  .filter((name) => name.toLowerCase().includes(query.toLowerCase()))
-                  .map((name) => (
-                    <div key={name}>
-                      <span className="preview-avatar" {...bindRole('primary')}>
-                        {name
-                          .split(' ')
-                          .map((s) => s[0])
-                          .join('')}
-                      </span>
-                      <strong>{name}</strong>
-                      <span>Designer</span>
-                    </div>
-                  ))}
-                {!['Jamie Davis', 'Alex Morgan', 'Sam Rivera'].some((name) =>
-                  name.toLowerCase().includes(query.toLowerCase()),
-                ) && <p {...bindRole('muted')}>No teammates match that name.</p>}
-              </div>
-            )}
-          </div>
-          <div className="preview-app-footer" {...bindRole('muted')}>
-            <span>Made of good ideas.</span>
-            <span>Sample workspace · Try the controls</span>
-          </div>
-        </>
       ) : template === 'editorial' ? (
         <>
-          <div className="preview-editorial-nav" {...bindRole('text')}>
-            <strong>somewhere.</strong>
-            <span>DESIGN & EVERYDAY THINGS</span>
-            <span>Issue 024 ↗</span>
+          {part('primary', 'Repairs', 'kick')}
+          {part('text', 'The last shop that still mends umbrellas', 'h big')}
+          {part('muted', 'By Inés Vidal, 6 min', 'sub')}
+          {part(
+            'text',
+            'The bench is older than the street lights. On dry weeks nobody comes in, so Marta sharpens scissors for the florist next door.',
+            'tx',
+          )}
+          <div className="li sel" {...bind('secondary')}>
+            {part('onSecondary', '“It only ever needs one good rib.”', 'qt')}
           </div>
-          <div className="preview-editorial-hero">
-            <span className="preview-kicker" {...bindRole('muted')}>
-              ON FINDING YOUR OWN WAY
-            </span>
-            <h3 {...bindRole('text')}>
-              A different
-              <br />
-              <em>point of view.</em>
-            </h3>
-            <p {...bindRole('muted')}>
-              Good design begins with paying attention. To the places we go, the things we notice,
-              and the colors we carry with us.
-            </p>
-            <div
-              className="preview-editorial-art"
-              {...bindRole('secondary')}
-              aria-label="Theme color composition"
-            >
-              <i {...bindRole('primary')} />
-              <i {...bindRole('accent')} />
-              <i {...bindRole('surface')} />
-            </div>
-            <div className="preview-editorial-caption">
-              <span>OBSERVATIONS / 07</span>
-              <span>Everyday, in a new light.</span>
-            </div>
-          </div>
-          <div className="preview-editorial-bottom">
-            <strong>01 — A slower kind of inspiration</strong>
-            <span>There is something to be found in looking a little closer.</span>
-            <IconArrowUpRight />
-          </div>
+          {part('text', 'Then it rains, and the queue goes around the corner.', 'tx')}
+          {part('accent', <span {...bind('onAccent')}>Photo story</span>, 'badge')}
+          {part('primary', 'Read the rest', 'a')}
         </>
       ) : (
         <>
-          <div className="preview-poster-top" {...bindRole('onPrimary')}>
-            <span>STUDIO EXPERIMENTS</span>
-            <span>VOL. 001</span>
+          <div className="top">
+            {part('text', 'Feeding Miso', 'h')}
+            {part('accent', <span {...bind('onAccent')}>Very hungry</span>, 'badge')}
           </div>
-          <div className="preview-poster-body">
-            <h3 {...bindRole('onPrimary')}>
-              MAKE
-              <br />
-              ROOM
-              <br />
-              FOR
-              <br />
-              <em>COLOR.</em>
-            </h3>
-            <div
-              className="preview-poster-art"
-              {...bindRole('primary')}
-              aria-label="Theme color shapes"
-            >
-              <i {...bindRole('accent')} />
-              <i {...bindRole('secondary')} />
-              <i {...bindRole('secondary')} />
-              <i {...bindRole('surface')} />
+          {part('muted', 'Day 3 with the sitter', 'sub')}
+          <div className="list">
+            {[
+              ['13:00', 'Tuna, warm', '40 g'],
+              ['18:00', 'Dry food', '30 g'],
+              ['22:00', 'One treat', '5 g'],
+            ].map(([time, meal, weight], i) => (
+              <div
+                key={time}
+                {...bind(i ? 'surface' : 'secondary')}
+                className={i ? 'li' : 'li sel'}
+              >
+                {part(
+                  i ? 'text' : 'onSecondary',
+                  <>
+                    <b>{time}</b>
+                    <span>{meal}</span>
+                    <b>{weight}</b>
+                  </>,
+                  'ln3',
+                )}
+              </div>
+            ))}
+          </div>
+          {part('warning', 'The water bowl is almost empty', 'note')}
+          <div className="fld">
+            {part('muted', 'Note for the family', 'lb')}
+            <div className="inp" {...bind('border')}>
+              {part('text', 'Asleep in the sink again')}
             </div>
+            {part('danger', 'The pill is still on the plate', 'er')}
           </div>
-          <div className="preview-poster-bottom" {...bindRole('onPrimary')}>
-            <span>
-              New perspectives.
-              <br />
-              Endless possibilities.
-            </span>
-            <span>
-              THE EVERYDAY
-              <br />
-              DESIGN CLUB ↗
-            </span>
-          </div>
+          {part('success', 'Litter changed at 9:15', 'note ok')}
+          <button className="cta" {...bind('primary')}>
+            <span className="pt">Serve lunch</span>
+          </button>
+          {part('primary', 'Call the vet', 'a')}
         </>
       )}
     </div>

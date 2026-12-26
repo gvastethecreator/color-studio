@@ -1,292 +1,146 @@
-import { lazy, Suspense, useState } from 'react';
-import {
-  IconArrowBackUp,
-  IconArrowForwardUp,
-  IconBookmark,
-  IconCheck,
-  IconDownload,
-  IconShare,
-  IconAlertTriangle,
-} from '@tabler/icons-react';
-import { BrandLogo } from '@/components/BrandLogo';
-import { ThemeToggle } from '@/components/ThemeToggle';
-import { PaletteComposer } from '@/components/studio/PaletteComposer';
-import { StudioNavigation } from '@/components/studio/StudioNavigation';
-import { PaletteExport } from '@/components/studio/PaletteExport';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { useStudioSession } from '@/hooks/use-studio-session';
-import type { StudioToolId } from '@/types/studio';
+import { useEffect } from 'react';
+import { ToastProvider } from './components/ui/toast';
+import { useController, Context, tabs, useWall } from './hooks/use-wall';
+import { SeenBy } from './components/wall/SeenBy';
+import { Ask } from './components/wall/Ask';
+import { Wall } from './components/wall/Wall';
+import { AddBar } from './components/wall/AddBar';
+import { HowPanel } from './components/wall/HowPanel';
+import { TunePanel } from './components/wall/TunePanel';
+import { FixBar } from './components/wall/FixBar';
+import { VersionCompare } from './components/wall/VersionCompare';
+import { AppPane, Options } from './components/wall/AppPane';
+import { ChartsPane } from './components/wall/ChartsPane';
+import { Poster } from './components/wall/Poster';
+import { Scene } from './components/wall/Scene';
+import { MixPane } from './components/wall/MixPane';
+import { GradientPane } from './components/wall/GradientPane';
+import { PicturePane, openImage } from './components/wall/PicturePane';
+import { PagePane } from './components/wall/PagePane';
+import { TakeAway } from './components/wall/TakeAway';
+import { OpenSheet, Scale } from './components/wall/OpenSheet';
+import { More } from './components/wall/More';
+import { modes, pasted } from './lib/wall';
+import { parseColorInput } from './lib/color-input';
+import { PAGE_MARK } from './lib/page-audit';
 
-const GradientEditor = lazy(() =>
-  import('@/components/studio/GradientEditor').then((m) => ({ default: m.GradientEditor })),
-);
-const ScaleWorkspace = lazy(() =>
-  import('@/components/studio/ScaleWorkspace').then((m) => ({ default: m.ScaleWorkspace })),
-);
-const ContrastTool = lazy(() =>
-  import('@/components/studio/ContrastTool').then((m) => ({ default: m.ContrastTool })),
-);
-const Playground = lazy(() =>
-  import('@/components/studio/Playground').then((m) => ({ default: m.Playground })),
-);
-const ImageExtractor = lazy(() =>
-  import('@/components/studio/ImageExtractor').then((m) => ({ default: m.ImageExtractor })),
-);
-const PaletteLibrary = lazy(() =>
-  import('@/components/studio/PaletteLibrary').then((m) => ({ default: m.PaletteLibrary })),
-);
-
-const TOOL_TITLES: Record<StudioToolId, string> = {
-  palette: 'Palette Composer',
-  gradient: 'Gradient Lab',
-  scale: 'Scale Lab',
-  contrast: 'Contrast + Mix',
-  playground: 'The Playground',
-  image: 'Image to palette',
-  library: 'Your color library',
+const panes = {
+  App: AppPane,
+  Charts: ChartsPane,
+  Poster,
+  Scene,
+  Mix: MixPane,
+  Gradient: GradientPane,
+  Picture: PicturePane,
+  Page: PagePane,
 };
-
-export default function App() {
-  const session = useStudioSession();
-  const {
-    studio,
-    setStudio,
-    settings,
-    setSettings,
-    customPresets,
-    presetRegistry,
-    notify,
-    setActiveTool,
-    handleCopy,
-    handleTestInContrast,
-    handleAddToGradient,
-  } = session;
-  const [exportOpen, setExportOpen] = useState(false);
-  const copy = (text: string, label: string) => {
-    void handleCopy(text, label);
-  };
-  const testPair = (foreground: string, background: string) =>
-    setStudio((previous) => ({
-      ...previous,
-      activeTool: 'contrast',
-      contrast: { foreground, background },
-    }));
-
+function Studio() {
+  const { s, side, go, panel, visited, options, update, openPhoto, notify, add, analyze, show } =
+    useWall();
+  const Pane = panes[side];
+  function image(f: File) {
+    void openImage(f)
+      .then(openPhoto)
+      .catch((e) => notify(e.message));
+  }
+  useEffect(() => {
+    function paste(e: ClipboardEvent) {
+      if (
+        e.defaultPrevented ||
+        (e.target instanceof HTMLElement &&
+          e.target.closest('input,textarea,select,[contenteditable]'))
+      )
+        return;
+      const file = e.clipboardData?.files[0];
+      if (file) {
+        image(file);
+        return;
+      }
+      const t = e.clipboardData?.getData('text') ?? '';
+      if (t.startsWith(PAGE_MARK) || /\{[^}]*:/.test(t)) return analyze(t);
+      const one = parseColorInput(t),
+        colors = one ? [one.hex] : pasted(t);
+      if (colors.length) add(colors, one?.mapped);
+      else notify('No colors in that text');
+    }
+    window.addEventListener('paste', paste);
+    return () => window.removeEventListener('paste', paste);
+  });
   return (
-    <TooltipProvider delay={120}>
-      <div className="studio-shell" data-workspace={studio.activeTool}>
-        <a className="studio-skip-link" href="#studio-workspace">
-          Skip to workspace
-        </a>
-        <header className="studio-global-header">
-          <div className="studio-brand-block">
-            <BrandLogo paletteId={settings.accentPalette} onCycle={session.handleCycleAccent} />
-            <div>
-              <h1>
-                Color Studio<span className="studio-brand-dot">.</span>
-              </h1>
-              <span>A space to play with color</span>
-            </div>
-          </div>
-          <div className="studio-project-name">
-            <input
-              aria-label="Palette name"
-              value={studio.name}
-              maxLength={80}
-              onChange={(event) =>
-                setStudio((previous) => ({ ...previous, name: event.target.value }))
-              }
-              onBlur={() => {
-                if (!studio.name.trim())
-                  setStudio((previous) => ({ ...previous, name: 'Untitled palette' }));
-              }}
-            />
-            <span
-              className="studio-save-state"
-              data-error={session.saveStatus === 'error' || undefined}
-              role="status"
-            >
-              {session.saveStatus === 'saved' ? (
-                <>
-                  <IconCheck />
-                  Saved on this device
-                </>
-              ) : session.saveStatus === 'saving' ? (
-                'Saving…'
-              ) : (
-                <>
-                  <IconAlertTriangle />
-                  Not saved
-                </>
-              )}
-            </span>
-          </div>
-          <div className="studio-global-actions">
-            <div className="studio-history-actions">
-              <button
-                type="button"
-                className="studio-icon-button"
-                aria-label="Undo edit"
-                title="Undo · Ctrl Z"
-                aria-keyshortcuts="Control+Z Meta+Z"
-                disabled={!session.canUndo}
-                onClick={session.undo}
-              >
-                <IconArrowBackUp />
+    <div
+      id="app"
+      data-side={side.toLowerCase()}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault();
+        const f = e.dataTransfer.files[0];
+        if (f) image(f);
+      }}
+      onPointerDown={(e) => {
+        if (
+          (panel === 'tune' || panel === 'how') &&
+          !(e.target as Element).closest('.pop,.add,.tn')
+        )
+          show(null);
+      }}
+    >
+      <SeenBy />
+      <Ask />
+      <Wall />
+      <AddBar />
+      <main className="view">
+        <nav className="vt">
+          {tabs
+            .filter((t) => t !== 'Page' || visited)
+            .map((t) => (
+              <button key={t} data-side={t} aria-pressed={side === t} onClick={() => go(t)}>
+                {t}
               </button>
+            ))}
+        </nav>
+        {side === 'App' && options && <Options />}
+        {(side === 'App' || side === 'Charts') && (
+          <div className="mob">
+            {modes.map((mode) => (
               <button
-                type="button"
-                className="studio-icon-button"
-                aria-label="Redo edit"
-                title="Redo · Ctrl Shift Z"
-                aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z"
-                disabled={!session.canRedo}
-                onClick={session.redo}
+                key={mode}
+                aria-pressed={s.playground.mode === mode}
+                onClick={() =>
+                  update(
+                    (doc) => ({
+                      ...doc,
+                      studio: { ...doc.studio, playground: { ...doc.studio.playground, mode } },
+                    }),
+                    { record: false },
+                  )
+                }
               >
-                <IconArrowForwardUp />
+                {mode === 'light' ? 'Light' : 'Dark'}
               </button>
-            </div>
-            <button
-              type="button"
-              className="studio-icon-button studio-share-action"
-              aria-label="Copy palette link"
-              title="Copy palette link"
-              onClick={session.handleShare}
-            >
-              <IconShare />
-            </button>
-            <button
-              type="button"
-              className="studio-button studio-save-action"
-              aria-label="Save palette"
-              title="Save palette"
-              onClick={session.handleSavePalette}
-            >
-              <IconBookmark />
-              <span>Save palette</span>
-            </button>
-            <button
-              type="button"
-              className="studio-button studio-button-primary"
-              aria-label="Export palette"
-              title="Export palette"
-              onClick={() => setExportOpen(true)}
-            >
-              <IconDownload />
-              <span>Export</span>
-            </button>
-            <ThemeToggle theme={settings.theme} onToggle={session.handleThemeToggle} />
-          </div>
-        </header>
-        {session.saveStatus === 'error' && (
-          <div className="studio-storage-warning" role="alert">
-            <span>
-              Local saving is unavailable. Download a workspace backup from Export before closing.
-            </span>
-            <button type="button" onClick={session.retrySave}>
-              Retry saving
-            </button>
+            ))}
           </div>
         )}
-        <div className="studio-body">
-          <StudioNavigation
-            activeTool={studio.activeTool}
-            onChange={setActiveTool}
-            libraryCount={studio.library.length}
-          />
-          <main id="studio-workspace" className="studio-workspace" tabIndex={-1}>
-            <Suspense
-              fallback={
-                <div className="studio-tool-loading" role="status">
-                  Loading {TOOL_TITLES[studio.activeTool]}…
-                </div>
-              }
-            >
-              {studio.activeTool === 'palette' && (
-                <PaletteComposer
-                  state={studio.palette}
-                  onChange={(palette) => setStudio((previous) => ({ ...previous, palette }))}
-                  onCopy={copy}
-                  onTestInContrast={handleTestInContrast}
-                  onAddToGradient={handleAddToGradient}
-                  onNotify={notify}
-                  onPlayground={session.handlePlayground}
-                  onBuildScale={session.handlePaletteScale}
-                  onBuildGradient={session.handlePaletteGradient}
-                />
-              )}
-              {studio.activeTool === 'gradient' && (
-                <GradientEditor
-                  state={studio.gradient}
-                  onChange={(gradient) => setStudio((previous) => ({ ...previous, gradient }))}
-                  onCopy={copy}
-                  onNotify={notify}
-                  paletteColors={studio.palette.colors}
-                />
-              )}
-              {studio.activeTool === 'scale' && (
-                <ScaleWorkspace
-                  settings={settings}
-                  setSettings={setSettings}
-                  presetRegistry={presetRegistry}
-                  customPresetIds={Object.keys(customPresets)}
-                  onImportPreset={session.handleImportPreset}
-                  onRemovePreset={session.handleRemovePreset}
-                  onNotify={notify}
-                  onTestInContrast={handleTestInContrast}
-                  onUsePalette={session.handleUsePalette}
-                />
-              )}
-              {studio.activeTool === 'contrast' && (
-                <ContrastTool
-                  contrast={studio.contrast}
-                  mixer={studio.mixer}
-                  onContrastChange={(contrast) =>
-                    setStudio((previous) => ({ ...previous, contrast }))
-                  }
-                  onMixerChange={(mixer) => setStudio((previous) => ({ ...previous, mixer }))}
-                  onCopy={copy}
-                  paletteColors={studio.palette.colors}
-                />
-              )}
-              {studio.activeTool === 'playground' && (
-                <Playground
-                  state={studio.playground}
-                  colors={studio.palette.colors}
-                  onChange={session.setPlayground}
-                  onCopy={copy}
-                  onTestPair={testPair}
-                  onNotify={notify}
-                />
-              )}
-              {studio.activeTool === 'image' && (
-                <ImageExtractor onUse={session.handleUsePalette} onCopy={copy} onNotify={notify} />
-              )}
-              {studio.activeTool === 'library' && (
-                <PaletteLibrary
-                  library={studio.library}
-                  onUse={session.handleUsePalette}
-                  onSaveCurrent={session.handleSavePalette}
-                  onUpdate={session.handleUpdateSaved}
-                  onRemove={session.handleRemoveSaved}
-                  onImport={session.handleImportPalettes}
-                  onRestore={session.handleRestoreProject}
-                  onNotify={notify}
-                />
-              )}
-            </Suspense>
-          </main>
-        </div>
-        <PaletteExport
-          open={exportOpen}
-          onOpenChange={setExportOpen}
-          colors={studio.palette.colors}
-          name={studio.name}
-          document={session.currentDocument}
-          onCopy={copy}
-          onNotify={notify}
-        />
-      </div>
-    </TooltipProvider>
+        <VersionCompare>
+          <Pane />
+        </VersionCompare>
+        {!['Gradient', 'Mix'].includes(side) && <FixBar />}
+      </main>
+      <TakeAway />
+      {panel === 'how' && <HowPanel />}
+      {panel === 'tune' && <TunePanel />}
+      {panel === 'Open' && <OpenSheet />}
+      {panel === 'Scale' && <Scale />}
+      <More />
+    </div>
+  );
+}
+export default function App() {
+  const value = useController();
+  return (
+    <ToastProvider>
+      <Context.Provider value={value}>
+        <Studio />
+      </Context.Provider>
+    </ToastProvider>
   );
 }

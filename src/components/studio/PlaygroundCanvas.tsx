@@ -80,7 +80,10 @@ export function PlaygroundCanvas({
       <div className="pg-board-viewport" ref={viewportRef}>
         <div
           className="pg-board-footprint"
-          style={{ width: width * scale, height: height * scale }}
+          style={{
+            width: width * scale,
+            height: state.viewport === 'fit' ? 'auto' : height * scale,
+          }}
         >
           <div
             ref={paperRef}
@@ -102,7 +105,6 @@ export function PlaygroundCanvas({
                 design={design}
                 mode={mode}
                 template={state.template}
-                vision={state.vision}
                 inspecting={!reference && inspecting}
                 selectedRole={selectedRole}
                 onInspect={onInspect}
