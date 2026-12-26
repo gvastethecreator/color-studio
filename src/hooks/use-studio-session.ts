@@ -156,10 +156,8 @@ export function useStudioSession() {
     [update],
   );
   const setSettings = useCallback(
-    (action: SetStateAction<GeneratorSettings>) => {
-      update((doc) => ({ ...doc, settings: resolve(action, doc.settings) }), {
-        group: 'scale-controls',
-      });
+    (action: SetStateAction<GeneratorSettings>, group?: string) => {
+      update((doc) => ({ ...doc, settings: resolve(action, doc.settings) }), { group });
     },
     [update],
   );

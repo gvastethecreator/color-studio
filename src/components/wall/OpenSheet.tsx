@@ -349,6 +349,7 @@ export function Scale() {
                 local
                   ? { ...t, overrides: { ...t.overrides, [a]: { ...values, [k]: v } } }
                   : { ...t, [k]: v },
+                `scale:${local ? a : 'global'}:${k}`,
               )
             }
           />
