@@ -1,8 +1,11 @@
+import { useWords, Language } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { VIEWS } from '@/lib/looks';
 import { BrandLogo } from '../BrandLogo';
 import { Icon } from './Controls';
 export function SeenBy() {
+  const { term, word, es } = useWords();
+
   const {
     s,
     edit,
@@ -24,13 +27,15 @@ export function SeenBy() {
   return (
     <header>
       <BrandLogo />
+      <Language />
       <button className="tb" onClick={() => show(panel === 'Open' ? null : 'Open')}>
-        Open
+        {word('Open')}
       </button>
       <input
         className="nm"
-        aria-label="Name of this set"
-        value={s.name}
+        aria-label={word('Name of this set')}
+        value={es && s.name === 'Untitled' ? '' : s.name}
+        placeholder={es && s.name === 'Untitled' ? word('Untitled') : undefined}
         maxLength={80}
         onChange={(e) => {
           const v = e.target.value;
@@ -39,15 +44,17 @@ export function SeenBy() {
           }, 'name');
         }}
       />
-      <div role="group" className="look" aria-label="Seen by">
-        <i>Seen by</i>
+      <div role="group" className="look" aria-label={word('Seen by')}>
+        <i>{word('Seen by')}</i>
         {VIEWS.map((v) => {
           const n = checks.get(v.id)!.length;
           return (
             <button
               key={v.id}
-              title={v.long}
-              aria-label={v.label + '. ' + v.long + '. ' + n + ' issues'}
+              title={term(v.long)}
+              aria-label={
+                term(v.label) + '. ' + term(v.long) + '. ' + n + (es ? ' problemas' : ' issues')
+              }
               aria-pressed={look === v.id}
               onClick={() => {
                 dismiss();
@@ -67,7 +74,7 @@ export function SeenBy() {
                 );
               }}
             >
-              {v.label}
+              {term(v.label)}
               {n > 0 && <b>{n}</b>}
             </button>
           );
@@ -77,8 +84,8 @@ export function SeenBy() {
         <button
           className="ib"
           disabled={!canUndo}
-          title="Undo (Ctrl Z)"
-          aria-label="Undo"
+          title={word('Undo (Ctrl Z)')}
+          aria-label={word('Undo')}
           onClick={() => back()}
         >
           <Icon d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
@@ -87,22 +94,22 @@ export function SeenBy() {
           className="ib"
           data-a="redo"
           disabled={!canRedo}
-          title="Redo (Ctrl Shift Z)"
-          aria-label="Redo"
+          title={word('Redo (Ctrl Shift Z)')}
+          aria-label={word('Redo')}
           onClick={() => back(true)}
         >
           <Icon d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />
         </button>
         <button className="tb" data-a="link" onClick={handleShare}>
-          Copy link
+          {word('Copy link')}
         </button>
         <button className="tb" onClick={handleSavePalette}>
-          Save
+          {word('Save')}
         </button>
         <button
           className="ib"
-          aria-label="Dark or light surround"
-          title="Dark or light surround"
+          aria-label={word('Dark or light surround')}
+          title={word('Dark or light surround')}
           onClick={handleThemeToggle}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -113,7 +120,7 @@ export function SeenBy() {
       </div>
       {saveStatus === 'error' && (
         <button className="toast" onClick={retrySave}>
-          Not saved · Retry save
+          {word('Not saved · Retry save')}
         </button>
       )}
     </header>

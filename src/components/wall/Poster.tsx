@@ -1,12 +1,15 @@
+import { useWords } from '@/Language';
 import { Piece } from './Piece';
 export function Poster() {
+  const { word } = useWords();
+
   return (
     <svg
       className="art"
       viewBox="0 0 572 690"
       preserveAspectRatio="xMidYMid meet"
       role="group"
-      aria-label="A poster with a wrestling mask"
+      aria-label={word('A poster with a wrestling mask')}
     >
       <defs>
         <clipPath id="sheet">
@@ -71,10 +74,10 @@ export function Poster() {
       </Piece>
       <Piece part="poster.9">
         <text x="26" y="44" fontSize="17" fontWeight="650">
-          Friday, 9 pm
+          {word('Friday, 9 pm')}
         </text>
         <text x="546" y="44" textAnchor="end" fontSize="17" fontWeight="650">
-          Three falls
+          {word('Three falls')}
         </text>
       </Piece>
     </svg>

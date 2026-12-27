@@ -1,9 +1,12 @@
+import { useWords } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { hueName, reorder } from '@/lib/wall';
 import { lch } from '@/lib/looks';
 import { fitOklch } from '@/lib/color-input';
 import { ColorInput, Range } from './Controls';
 export function RowEditor({ index: i }: { index: number }) {
+  const { term, word } = useWords();
+
   const { s, editRow, edit, color, notify, wall, show, gradient } = useWall(),
     p = s.palette,
     hex = p.colors[i]!,
@@ -35,7 +38,7 @@ export function RowEditor({ index: i }: { index: number }) {
             value={k === 'c' ? o.c : Math.round(o[k] * (k === 'l' ? 100 : 1))}
             min={0}
             max={max}
-            label={{ l: 'Lightness', c: 'Chroma', h: 'Hue' }[k]}
+            label={{ l: word('Lightness'), c: word('Chroma'), h: word('Hue') }[k]}
             step={{ l: 0.1, c: 0.001, h: 0.5 }[k]}
             unit={{ l: '%', c: '', h: '°' }[k]}
             track={
@@ -49,11 +52,11 @@ export function RowEditor({ index: i }: { index: number }) {
       })}
       <div className="ac">
         <label className="fl">
-          Name
+          {word('Name')}
           <input
             value={s.wall.names[i]}
             maxLength={24}
-            placeholder={hueName(hex)}
+            placeholder={term(hueName(hex))}
             onChange={(e) => {
               const v = e.target.value;
               edit((d) => {
@@ -62,15 +65,15 @@ export function RowEditor({ index: i }: { index: number }) {
             }}
           />
         </label>
-        <ColorInput label="Color" value={hex} change={set} />
+        <ColorInput label={word('Color')} value={hex} change={set} />
         <button className="ln" disabled={!i} onClick={() => move(i - 1)}>
-          Move up
+          {word('Move up')}
         </button>
         <button className="ln" disabled={i === p.count - 1} onClick={() => move(i + 1)}>
-          Move down
+          {word('Move down')}
         </button>
         <button className="ln" disabled={p.count === 1} onClick={() => move(null)}>
-          Remove
+          {word('Remove')}
         </button>
         <button
           className="ln"
@@ -81,10 +84,10 @@ export function RowEditor({ index: i }: { index: number }) {
             show('Contrast');
           }}
         >
-          Contrast
+          {word('Contrast')}
         </button>
         <button className="ln" onClick={() => gradient([wall.home(i)], true)}>
-          Add to gradient
+          {word('Add to gradient')}
         </button>
       </div>
     </div>

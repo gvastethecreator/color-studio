@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useRef, useState } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { generatePalettes } from '@/lib/color';
@@ -75,6 +76,8 @@ function importWall(text: string) {
   return parsePaletteImport(text);
 }
 export function OpenSheet() {
+  const { term, word, es } = useWords();
+
   const {
     s,
     openSet,
@@ -117,11 +120,11 @@ export function OpenSheet() {
     .sort((a, b) => Number(b.favorite) - Number(a.favorite));
   return (
     <Sheet
-      title="Open"
+      title={word('Open')}
       actions={
         <>
           <button className="ln" onClick={() => input.current?.click()}>
-            Import a file
+            {word('Import a file')}
           </button>
           <button
             className="ln"
@@ -133,7 +136,7 @@ export function OpenSheet() {
               )
             }
           >
-            Download backup
+            {word('Download backup')}
           </button>
         </>
       }
@@ -142,7 +145,7 @@ export function OpenSheet() {
         type="file"
         hidden
         ref={input}
-        aria-label="Palette file"
+        aria-label={word('Palette file')}
         accept=".css,.json,.txt"
         onChange={async (e) => {
           const f = e.target.files?.[0];
@@ -153,21 +156,21 @@ export function OpenSheet() {
           }
         }}
       />
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{term(error)}</p>}
       {!!s.library.length && (
         <>
-          <h3>Saved here</h3>
+          <h3>{word('Saved here')}</h3>
           <div className="ac">
             {s.library.length > 12 && (
               <input
-                placeholder="Find one"
-                aria-label="Find one"
+                placeholder={word('Find one')}
+                aria-label={word('Find one')}
                 value={query}
                 onChange={(e) => search(e.target.value)}
               />
             )}
             <button className="ln" aria-pressed={favorites} onClick={() => filter(!favorites)}>
-              Favorites
+              {word('Favorites')}
             </button>
             <button
               className="ln"
@@ -178,33 +181,33 @@ export function OpenSheet() {
                 )
               }
             >
-              Export library
+              {word('Export library')}
             </button>
           </div>
           <div className="sts">
             {saved.map((x) => (
               <div className="st" key={x.id}>
                 <Strip
-                  label={'Open ' + x.name}
+                  label={(es ? 'Abrir ' : 'Open ') + x.name}
                   colors={x.colors}
                   click={() => openSet(x.colors, x.name)}
                 />
                 <input
-                  aria-label="Saved palette name"
+                  aria-label={word('Saved palette name')}
                   maxLength={80}
                   defaultValue={x.name}
                   onBlur={(e) => handleUpdateSaved(x.id, { name: e.target.value.trim() || x.name })}
                 />
                 <div>
                   <button
-                    aria-label={'Favorite ' + x.name}
+                    aria-label={(es ? 'Marcar como favorita ' : 'Favorite ') + x.name}
                     aria-pressed={x.favorite}
                     onClick={() => handleUpdateSaved(x.id, { favorite: !x.favorite })}
                   >
                     {x.favorite ? '★' : '☆'}
                   </button>{' '}
                   <button className="ln" onClick={() => handleRemoveSaved(x.id)}>
-                    Remove
+                    {word('Remove')}
                   </button>
                 </div>
               </div>
@@ -212,25 +215,25 @@ export function OpenSheet() {
           </div>
         </>
       )}
-      <h3>Starting points</h3>
+      <h3>{word('Starting points')}</h3>
       <div className="sts">
         {starts.map(([name, colors]) => (
           <div key={name} className="st">
-            <Strip colors={colors} label={name} click={() => openSet(colors, name)} />
+            <Strip colors={colors} label={term(name)} click={() => openSet(colors, name)} />
             <div className="start-name">
-              {name}
+              {term(name)}
               <button
                 className="ln"
-                aria-label={'Save ' + name}
+                aria-label={(es ? 'Guardar ' : 'Save ') + term(name)}
                 onClick={() => read(JSON.stringify({ name, colors }))}
               >
-                Save
+                {word('Save')}
               </button>
             </div>
           </div>
         ))}
       </div>
-      <h3>Known scales</h3>
+      <h3>{word('Known scales')}</h3>
       <div className="sts">
         {Object.entries(presetRegistry).map(([id, p]) => {
           const colors = generatePalettes({ ...settings, preset: id }, presetRegistry).map(
@@ -248,7 +251,7 @@ export function OpenSheet() {
                 }}
               />
               {p.name}
-              {customPresets[id] && <small>Custom</small>}
+              {customPresets[id] && <small>{word('Custom')}</small>}
             </div>
           );
         })}
@@ -261,7 +264,7 @@ export function OpenSheet() {
           }}
         />
         <button className="ln" onClick={handleShare}>
-          Copy link
+          {word('Copy link')}
         </button>
         <button
           className="ln"
@@ -270,21 +273,21 @@ export function OpenSheet() {
             show('Scale');
           }}
         >
-          Build scales
+          {word('Build scales')}
         </button>
         {(['Scale', 'Contrast', 'Mixer', 'Versions'] as const).map((k) => (
           <button className="ln" key={k} onClick={() => show(k)}>
-            {k}
+            {term(k)}
           </button>
         ))}
         <button className="ln compact-only" disabled={!canRedo} onClick={() => back(true)}>
-          Redo
+          {word('Redo')}
         </button>
       </div>
       <div className="ac">
         <input
           className="paste"
-          placeholder="Paste colors or JSON"
+          placeholder={word('Paste colors or JSON')}
           value={paste}
           onChange={(e) => set(e.target.value)}
         />
@@ -292,13 +295,15 @@ export function OpenSheet() {
           className="ln"
           onClick={() => (paste ? read(paste) : notify('Paste some colors first'))}
         >
-          Import colors
+          {word('Import colors')}
         </button>
       </div>
     </Sheet>
   );
 }
 export function Scale() {
+  const { word, term } = useWords();
+
   const {
     settings: t,
     setSettings: set,
@@ -319,6 +324,7 @@ export function Scale() {
   const families = generatePalettes(t, presetRegistry),
     active = families[index] ?? families[0]!,
     a = active.id;
+  const familyName = (name: string) => (customPresets[t.preset] ? name : term(name));
   const output = (
     fmt === 'CSS'
       ? generateCSSVariables
@@ -335,10 +341,12 @@ export function Scale() {
           <Range
             key={k}
             label={
-              (local ? active.name + ' ' : '') +
-              { hueShift: 'Hue rotation', chromaScale: 'Saturation', lightnessScale: 'Brightness' }[
-                k
-              ]
+              (local ? familyName(active.name) + ' ' : '') +
+              {
+                hueShift: word('Hue rotation'),
+                chromaScale: word('Saturation'),
+                lightnessScale: word('Brightness'),
+              }[k]
             }
             min={k === 'hueShift' ? -180 : 0}
             max={k === 'hueShift' ? 180 : 2}
@@ -360,16 +368,16 @@ export function Scale() {
   const hex = (active.steps[sample] ?? active.steps[0]!).hex;
   return (
     <Sheet
-      title="Scale"
+      title={word('Scale')}
       actions={
         <button className="ln" onClick={() => show('Open')}>
-          Open
+          {word('Open')}
         </button>
       }
     >
       <div className="ac">
         <select
-          aria-label="Preset"
+          aria-label={word('Preset')}
           value={t.preset}
           onChange={(e) => {
             set({ ...t, preset: e.target.value, overrides: {} });
@@ -384,7 +392,7 @@ export function Scale() {
           ))}
         </select>
         <select
-          aria-label="Scale color format"
+          aria-label={word('Scale color format')}
           value={t.colorFormat}
           onChange={(e) => set({ ...t, colorFormat: e.target.value as ColorFormat })}
         >
@@ -395,7 +403,7 @@ export function Scale() {
           ))}
         </select>
         <label>
-          Import custom scale{' '}
+          {word('Import custom scale')}{' '}
           <input
             type="file"
             accept=".json"
@@ -407,20 +415,20 @@ export function Scale() {
         </label>
         {customPresets[t.preset] && (
           <button className="ln" onClick={() => handleRemovePreset(t.preset)}>
-            Remove preset
+            {word('Remove preset')}
           </button>
         )}
         <button className="ln" onClick={() => set({ ...t, ...DEFAULT_OVERRIDE, overrides: {} })}>
-          Reset all
+          {word('Reset all')}
         </button>
         <select
           value={layout}
-          aria-label="Scale layout"
+          aria-label={word('Scale layout')}
           onChange={(e) => setLayout(e.target.value)}
         >
-          <option>Rows</option>
-          <option>Columns</option>
-          <option>Compact</option>
+          <option value="Rows">{word('Rows')}</option>
+          <option value="Columns">{word('Columns')}</option>
+          <option value="Compact">{word('Compact')}</option>
         </select>
         <button
           className="ln"
@@ -430,10 +438,10 @@ export function Scale() {
             set({ ...t, overrides });
           }}
         >
-          Reset {active.name}
+          {word('Reset')} {familyName(active.name)}
         </button>
         <button className="ln" onClick={() => flip(!preview)}>
-          {preview ? 'Grid' : 'Preview'}
+          {preview ? word('Grid') : word('Preview')}
         </button>
       </div>
       <div className="scale-controls">
@@ -450,10 +458,10 @@ export function Scale() {
             )
           }
         >
-          Edit as palette
+          {word('Edit as palette')}
         </button>
         <button className="ln" onClick={() => add([hex])}>
-          Add {hex}
+          {word('Add')} {hex}
         </button>
         <button
           className="ln"
@@ -464,21 +472,25 @@ export function Scale() {
             show('Contrast');
           }}
         >
-          Test in Contrast
+          {word('Test in Contrast')}
         </button>
-        <select aria-label="Scale export" value={fmt} onChange={(e) => format(e.target.value)}>
+        <select
+          aria-label={word('Scale export')}
+          value={fmt}
+          onChange={(e) => format(e.target.value)}
+        >
           <option>CSS</option>
           <option>Tailwind 4</option>
           <option>JSON</option>
         </select>
         <button className="ln" onClick={() => handleCopy(output, 'Scales')}>
-          Copy scales
+          {word('Copy scales')}
         </button>
         <button
           className="ln"
           onClick={() => downloadTextFile(output, t.preset + (fmt === 'JSON' ? '.json' : '.css'))}
         >
-          Download file
+          {word('Download file')}
         </button>
       </div>
       {preview ? (
@@ -486,8 +498,11 @@ export function Scale() {
           className="scale-demo"
           style={{ background: active.steps[0]!.hex, color: active.steps.at(-1)!.hex }}
         >
-          <h2>Feeding Miso</h2>Day 3 with the sitter
-          <div style={{ background: hex, color: getReadableTextColor(hex) }}>Serve lunch</div>
+          <h2>{word('Feeding Miso')}</h2>
+          {word('Day 3 with the sitter')}
+          <div style={{ background: hex, color: getReadableTextColor(hex) }}>
+            {word('Serve lunch')}
+          </div>
         </div>
       ) : (
         <div className="scale-grid" data-layout={layout}>
@@ -500,7 +515,7 @@ export function Scale() {
                   choose(0);
                 }}
               >
-                {f.name}
+                {familyName(f.name)}
               </button>
               {f.steps.map((q, stepIndex) => (
                 <button

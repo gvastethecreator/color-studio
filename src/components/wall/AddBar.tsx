@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useState } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { lch } from '@/lib/looks';
@@ -15,6 +16,8 @@ const suggestions = [
   ['monochromatic', 'Same hue'],
 ] as const;
 export function AddBar() {
+  const { term, word } = useWords();
+
   const { s, add, go, show, panel, shuffle, notify, analyze, color } = useWall();
   const [value, set] = useState('');
   const have = s.palette.colors,
@@ -40,8 +43,8 @@ export function AddBar() {
     <div className="add">
       <input
         className="paste"
-        aria-label="Add a color"
-        placeholder="Add a color"
+        aria-label={word('Add a color')}
+        placeholder={word('Add a color')}
         value={value}
         onChange={(e) => set(e.target.value)}
         onKeyDown={(e) => {
@@ -56,10 +59,10 @@ export function AddBar() {
         }}
       />
       <button className="ln" onClick={() => go('Page')}>
-        Check a page
+        {word('Check a page')}
       </button>
       <button className="ln" onClick={() => go('Picture')}>
-        Open a picture
+        {word('Open a picture')}
       </button>
       <div className="sg">
         {suggestions.map(([harmony, label]) => {
@@ -92,20 +95,20 @@ export function AddBar() {
           return (
             <button key={harmony} onClick={() => add([h])}>
               <i style={{ background: color(h) }} />
-              {label}
+              {term(label)}
             </button>
           );
         })}
       </div>
       <button className="ln" onClick={shuffle}>
-        New colors <kbd>Space</kbd>
+        {word('New colors')} <kbd>{word('Space')}</kbd>
       </button>
       <button
         className="ln"
         onClick={() => show(panel === 'how' ? null : 'how')}
         aria-expanded={panel === 'how'}
       >
-        How
+        {word('How')}
       </button>
     </div>
   );

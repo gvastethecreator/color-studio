@@ -1,3 +1,4 @@
+import { englishTemplate } from '@/Language';
 import { hexToRgb } from '@/lib/color-formats';
 import { FONT_FAMILIES, roleCssName, THEME_ROLES } from '@/lib/playground-theme';
 import { simulateVision } from '@/lib/color-vision';
@@ -155,6 +156,7 @@ export function buildTemplateDocument(
   styles: string,
 ): string {
   const clone = preview.cloneNode(true) as HTMLElement;
+  englishTemplate(clone);
   clone.removeAttribute('data-inspecting');
   for (const element of [clone, ...clone.querySelectorAll<HTMLElement>('*')]) {
     element.removeAttribute('data-color-role');

@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useRef } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import {
@@ -10,6 +11,8 @@ import { mixHexColors } from '@/lib/studio-color';
 import type { GradientInterpolation, GradientType } from '@/types/studio';
 import { vars, ColorInput } from './Controls';
 export function GradientPane() {
+  const { word, es } = useWords();
+
   const { s, edit, gradient, wall, add, color, show } = useWall(),
     g = s.gradient,
     n = g.stops.length;
@@ -53,7 +56,7 @@ export function GradientPane() {
         <button
           className="lolly"
           data-none={!n || undefined}
-          aria-label="Press it to keep a color"
+          aria-label={word('Press it to keep a color')}
           style={{ background }}
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect(),
@@ -77,14 +80,14 @@ export function GradientPane() {
               <i />
             </>
           ) : (
-            <p>Drag across the wall to give it a flavor</p>
+            <p>{word('Drag across the wall to give it a flavor')}</p>
           )}
         </button>
         <div className="stick" />
       </div>
       <div className="se">
         <select
-          aria-label="Gradient type"
+          aria-label={word('Gradient type')}
           value={g.type}
           onChange={(e) => {
             const v = e.target.value as GradientType;
@@ -93,16 +96,16 @@ export function GradientPane() {
             });
           }}
         >
-          <option value="linear">Linear</option>
-          <option value="radial">Radial</option>
-          <option value="conic">Conic</option>
+          <option value="linear">{word('Linear')}</option>
+          <option value="radial">{word('Radial')}</option>
+          <option value="conic">{word('Conic')}</option>
         </select>
         {g.type !== 'radial' && (
           <>
             {' '}
-            at{' '}
+            {word('at')}{' '}
             <input
-              aria-label="Angle"
+              aria-label={word('Angle')}
               type="number"
               min="0"
               max="360"
@@ -117,9 +120,9 @@ export function GradientPane() {
             °
           </>
         )}{' '}
-        through{' '}
+        {word('through')}{' '}
         <select
-          aria-label="Interpolation"
+          aria-label={word('Interpolation')}
           value={g.interpolation}
           onChange={(e) => {
             const v = e.target.value as GradientInterpolation;
@@ -137,7 +140,9 @@ export function GradientPane() {
         {g.stops.map((q, i) => (
           <button
             key={q.id}
-            aria-label={'Stop ' + (i + 1) + ', ' + q.color + ', ' + q.position + '%'}
+            aria-label={
+              (es ? 'Punto ' : 'Stop ') + (i + 1) + ', ' + q.color + ', ' + q.position + '%'
+            }
             style={{ ...vars({ '--c': color(q.color) }), left: q.position + '%' }}
             onPointerDown={(e) => {
               dragStart.current = e.clientX;
@@ -186,7 +191,7 @@ export function GradientPane() {
             })
           }
         >
-          Reverse
+          {word('Reverse')}
         </button>
         <button
           className="ln"
@@ -200,10 +205,10 @@ export function GradientPane() {
             })
           }
         >
-          Space evenly
+          {word('Space evenly')}
         </button>
         <button className="ln" onClick={() => gradient([])}>
-          Clear
+          {word('Clear')}
         </button>
         <button
           className="ln"
@@ -218,20 +223,22 @@ export function GradientPane() {
             show('Stop');
           }}
         >
-          Add stop
+          {word('Add stop')}
         </button>
         <button
           className="ln"
           onClick={() => gradient(s.palette.colors.slice(0, 8).map((_, i) => wall.home(i)))}
         >
-          Use palette
+          {word('Use palette')}
         </button>
-        <small>Press it to keep a color</small>
+        <small>{word('Press it to keep a color')}</small>
       </div>
     </div>
   );
 }
 export function Stop() {
+  const { word } = useWords();
+
   const { s, edit, show } = useWall(),
     i = s.gradient.stops.findIndex((q) => q.id === s.gradient.selectedStopId),
     q = s.gradient.stops[i];
@@ -244,7 +251,7 @@ export function Stop() {
   return (
     <>
       <ColorInput
-        label="Stop color"
+        label={word('Stop color')}
         value={q.color}
         change={(h) =>
           edit((d) => {
@@ -254,10 +261,10 @@ export function Stop() {
         }
       />
       <div className="ac">
-        Position
+        {word('Position')}
         <input
           type="range"
-          aria-label="Stop position"
+          aria-label={word('Stop position')}
           value={q.position}
           min={0}
           max={100}
@@ -265,7 +272,7 @@ export function Stop() {
         />
         <input
           type="number"
-          aria-label="Stop position in percent"
+          aria-label={word('Stop position in percent')}
           min="0"
           max="100"
           value={q.position}
@@ -283,7 +290,7 @@ export function Stop() {
           show(null);
         }}
       >
-        Remove stop
+        {word('Remove stop')}
       </button>
     </>
   );

@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useState } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { modes } from '@/lib/wall';
@@ -40,6 +41,8 @@ export function AppPane() {
   );
 }
 export function Options() {
+  const { term, word } = useWords();
+
   const { s, edit, show, live, setLive, run } = useWall(),
     g = s.playground;
   const [editor, set] = useState(false);
@@ -49,9 +52,9 @@ export function Options() {
   return (
     <div className="op">
       <label className="fl">
-        Layout
+        {word('Layout')}
         <select
-          aria-label="Layout"
+          aria-label={word('Layout')}
           value={g.template}
           onChange={(e) => {
             const template = e.target.value as PlaygroundState['template'];
@@ -67,30 +70,30 @@ export function Options() {
             custom: 'Your HTML and CSS',
           }).map(([k, v]) => (
             <option key={k} value={k}>
-              {v}
+              {term(v)}
             </option>
           ))}
         </select>
       </label>
       <label className="fl">
-        Type
+        {word('Type')}
         <select
           value={g.font}
           onChange={(e) => change({ font: e.target.value as PlaygroundState['font'] })}
         >
-          <option>sans</option>
-          <option>serif</option>
-          <option>mono</option>
+          <option value="sans">{word('sans')}</option>
+          <option value="serif">{word('serif')}</option>
+          <option value="mono">{word('mono')}</option>
         </select>
       </label>
       <label className="fl">
-        Spacing
+        {word('Spacing')}
         <select
           value={g.density}
           onChange={(e) => change({ density: e.target.value as PlaygroundState['density'] })}
         >
-          <option>comfortable</option>
-          <option>compact</option>
+          <option value="comfortable">{word('comfortable')}</option>
+          <option value="compact">{word('compact')}</option>
         </select>
       </label>
       <button
@@ -102,10 +105,10 @@ export function Options() {
           })
         }
       >
-        Colors back to automatic
+        {word('Colors back to automatic')}
       </button>
       <label className="fl">
-        Corners
+        {word('Corners')}
         <input
           type="range"
           min="0"
@@ -115,7 +118,7 @@ export function Options() {
         />
       </label>
       <label className="fl">
-        Text size
+        {word('Text size')}
         <input
           type="range"
           min="85"
@@ -125,12 +128,12 @@ export function Options() {
         />
       </label>
       <label className="fl">
-        Width
+        {word('Width')}
         <select
           value={g.viewport}
           onChange={(e) => change({ viewport: e.target.value as PlaygroundState['viewport'] })}
         >
-          <option value="fit">Fit</option>
+          <option value="fit">{word('Fit')}</option>
           <option value="desktop">1100</option>
           <option value="tablet">768</option>
           <option value="mobile">390</option>
@@ -138,7 +141,7 @@ export function Options() {
       </label>
       <div className="ac">
         <button className="ln" onClick={() => show('Roles')}>
-          Theme colors
+          {word('Theme colors')}
         </button>
         {g.template === 'components' && (
           <button
@@ -146,12 +149,12 @@ export function Options() {
             aria-pressed={g.compare !== 'none'}
             onClick={() => change({ compare: g.compare === 'none' ? 'modes' : 'none' })}
           >
-            Inspect
+            {word('Inspect')}
           </button>
         )}
         {g.template === 'custom' && (
           <button className="ln" onClick={() => set(!editor)}>
-            Custom code
+            {word('Custom code')}
           </button>
         )}
       </div>

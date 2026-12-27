@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useEffect } from 'react';
 import { ToastProvider } from './components/ui/toast';
 import { useController, Context, tabs, useWall } from './hooks/use-wall';
@@ -35,6 +36,8 @@ const panes = {
   Page: PagePane,
 };
 function Studio() {
+  const { term, word } = useWords();
+
   const { s, side, go, panel, visited, options, update, openPhoto, notify, add, analyze, show } =
     useWall();
   const Pane = panes[side];
@@ -79,7 +82,7 @@ function Studio() {
       onPointerDown={(e) => {
         if (
           (panel === 'tune' || panel === 'how') &&
-          !(e.target as Element).closest('.pop,.add,.tn')
+          !(e.target as Element).closest('.pop,.add,.tn,.site-language')
         )
           show(null);
       }}
@@ -94,7 +97,7 @@ function Studio() {
             .filter((t) => t !== 'Page' || visited)
             .map((t) => (
               <button key={t} data-side={t} aria-pressed={side === t} onClick={() => go(t)}>
-                {t}
+                {term(t)}
               </button>
             ))}
         </nav>
@@ -115,7 +118,7 @@ function Studio() {
                   )
                 }
               >
-                {mode === 'light' ? 'Light' : 'Dark'}
+                {mode === 'light' ? word('Light') : word('Dark')}
               </button>
             ))}
           </div>

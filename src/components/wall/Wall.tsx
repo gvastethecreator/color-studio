@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { usePaintDrag } from '@/hooks/use-paint-drag';
@@ -6,6 +7,8 @@ import { PARTS } from '@/lib/art';
 import { WallRow } from './WallRow';
 export type Marks = Map<string, Array<{ label: string; dark: boolean }>>;
 export function Wall() {
+  const { word } = useWords();
+
   const { wall, s, side, held, show, panel, pixels, report, editor } = useWall(),
     drag = usePaintDrag();
   const [focus, setFocus] = useState('0,500'),
@@ -57,7 +60,7 @@ export function Wall() {
     <div
       ref={box}
       className="wall"
-      aria-label="Color wall"
+      aria-label={word('Color wall')}
       role="group"
       data-held={held ? '1' : ''}
       data-only={(side === 'Page' && report && !held) || undefined}
@@ -69,7 +72,7 @@ export function Wall() {
           aria-expanded={panel === 'tune'}
           onClick={() => show(panel === 'tune' ? null : 'tune')}
         >
-          Tune all
+          {word('Tune all')}
         </button>
         {steps.map((n) => (
           <span key={n}>{n}</span>

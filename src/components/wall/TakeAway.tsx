@@ -1,3 +1,4 @@
+import { useWords, englishTemplate } from '@/Language';
 import { useLayoutEffect, useState } from 'react';
 import { useWall, type Output } from '@/hooks/use-wall';
 import { code, formats, figma } from '@/lib/exports-extra';
@@ -18,6 +19,8 @@ const labels = {
   Page: 'Clean CSS',
 };
 export function TakeAway() {
+  const { term, word } = useWords();
+
   const {
     s,
     wall,
@@ -43,6 +46,7 @@ export function TakeAway() {
   );
   const f = choices.includes(fmt) ? fmt : choices[0]!;
   const text = f === 'HTML' ? html : code(s, wall, current, f, notation, pixels, report);
+  const previewText = text === 'Drag across the wall to make a gradient.' ? word(text) : text;
   const name =
     s.name
       .toLowerCase()
@@ -58,6 +62,7 @@ export function TakeAway() {
           | SVGElement
           | undefined;
         if (art) {
+          englishTemplate(art);
           for (const piece of art.querySelectorAll('g'))
             for (const attr of piece.getAttributeNames())
               if (attr.startsWith('data-') || attr === 'tabindex' || attr === 'role')
@@ -113,19 +118,19 @@ export function TakeAway() {
                     set(formats[k][0]!);
                   }}
                 >
-                  {k}
+                  {term(k)}
                 </button>
               ))}
           </div>
           <div>
             {choices.map((k) => (
               <button key={k} aria-pressed={f === k} onClick={() => set(k)}>
-                {k}
+                {term(k)}
               </button>
             ))}
             {f === 'HTML' && side === 'App' && s.playground.template !== 'poster' && (
               <select
-                aria-label="HTML theme"
+                aria-label={word('HTML theme')}
                 value={s.playground.mode}
                 onChange={(e) => {
                   const mode = e.target.value as 'light' | 'dark';
@@ -134,19 +139,19 @@ export function TakeAway() {
                   });
                 }}
               >
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
+                <option value="light">{word('Light')}</option>
+                <option value="dark">{word('Dark')}</option>
               </select>
             )}
             {['Colors', 'All tones'].includes(current) && (
               <select
-                aria-label="Color format"
+                aria-label={word('Color format')}
                 value={notation}
                 onChange={(e) => format(e.target.value as ColorFormat)}
               >
                 {['HEX', 'RGB', 'HSL', 'OKLCH', 'OKLab'].map((k) => (
                   <option key={k} value={k.toLowerCase()}>
-                    {k}
+                    {term(k)}
                   </option>
                 ))}
               </select>
@@ -164,45 +169,45 @@ export function TakeAway() {
               </button>
             )}
             <button className="compact-only" onClick={() => show('Code')}>
-              See all
+              {word('See all')}
             </button>
           </div>
         </div>
         <code className="cd">
-          {text
+          {previewText
             .split('\n')
             .map((x) => x.trim())
             .filter((l) => l && !/^[:@{}.[\]/]/.test(l))
             .join('  ')}
         </code>
         <button className="ln" onClick={() => show('Code')}>
-          See all
+          {word('See all')}
         </button>
         <button
           className="go"
           disabled={!text || (current === 'Gradient' && s.gradient.stops.length < 2)}
           onClick={() => copy()}
         >
-          {download ? 'Download file' : 'Copy'}
+          {download ? word('Download file') : word('Copy')}
         </button>
       </footer>
       {panel === 'Code' && (
         <Sheet
-          title={current + ' · ' + f}
+          title={term(current) + ' · ' + term(f)}
           actions={
             <>
               <button className="ln" onClick={() => copy(true)}>
-                Download file
+                {word('Download file')}
               </button>
               {(!download || f === 'HTML') && (
                 <button className="ln" onClick={() => void handleCopy(text, labels[current])}>
-                  Copy
+                  {word('Copy')}
                 </button>
               )}
             </>
           }
         >
-          <pre>{text}</pre>
+          <pre>{previewText}</pre>
           {f === 'Figma' && <pre>{figma(wall, 'dark')}</pre>}
         </Sheet>
       )}

@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useState, useEffect, useRef } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { getReadableTextColor } from '@/lib/accessibility';
@@ -6,6 +7,8 @@ import { vars } from './Controls';
 import { see } from '@/lib/looks';
 type Paint = typeof import('@/lib/paint');
 export function MixPane() {
+  const { term, word, es } = useWords();
+
   const { s, wall, choose, held, edit, color, show, add, look } = useWall();
   const [paint, load] = useState<Paint>(),
     [point, aim] = useState([0.42, 0.29] as const as [number, number]);
@@ -36,7 +39,10 @@ export function MixPane() {
   const recipe = new Map<string, number>();
   parts.forEach((n, i) => {
     if (n) {
-      const name = swatches[i]!.name.replace(/-(\d+)$/, ' $1');
+      const item = swatches[i]!;
+      const name = (
+        item.fam === 'gray' || !s.wall.names[item.fam]?.trim() ? term(item.name) : item.name
+      ).replace(/-(\d+)$/, ' $1');
       recipe.set(name, n + (recipe.get(name) ?? 0));
     }
   });
@@ -53,7 +59,7 @@ export function MixPane() {
           height="41"
           role="button"
           tabIndex={0}
-          aria-label="Mix colors. Use arrows to move, Enter to add."
+          aria-label={word('Mix colors. Use arrows to move, Enter to add.')}
           onPointerMove={(e) => aim(locate(e))}
           onClick={(e) => {
             if (paint) add([mix(...locate(e))]);
@@ -84,10 +90,13 @@ export function MixPane() {
               data-me={(held?.kind === 'paint' && held.index === i) || undefined}
               data-target={JSON.stringify(t)}
               style={vars({ '--c': color(c.hex), '--o': getReadableTextColor(see(c.hex, look)) })}
-              aria-label={'Paint ' + (i + 1)}
+              aria-label={word('Paint') + ' ' + (i + 1)}
               onClick={(e) => choose(t, !e.detail)}
             >
-              {c.name.replace(/-(\d+)$/, ' $1')}
+              {(c.fam === 'gray' || !s.wall.names[c.fam]?.trim() ? term(c.name) : c.name).replace(
+                /-(\d+)$/,
+                ' $1',
+              )}
             </button>
           );
         })}
@@ -109,7 +118,13 @@ export function MixPane() {
               {[...recipe]
                 .map(
                   ([k, n]) =>
-                    (recipe.size === 1 ? 'Only ' : n + ' part' + (n === 1 ? ' ' : 's ')) + k,
+                    (es
+                      ? recipe.size === 1
+                        ? 'Solo '
+                        : n + (n === 1 ? ' parte de ' : ' partes de ')
+                      : recipe.size === 1
+                        ? 'Only '
+                        : n + ' part' + (n === 1 ? ' ' : 's ')) + k,
                 )
                 .join(', ')}
             </span>
@@ -128,14 +143,14 @@ export function MixPane() {
                 })
               }
             >
-              As {k}
+              {word('As')} {k === 'light' && es ? 'luz' : term(k)}
             </button>
           ))}
         </div>
         <button className="ln" onClick={() => show('Mixer')}>
-          Two colors
+          {word('Two colors')}
         </button>
-        <small>Press the table to add that color to the wall</small>
+        <small>{word('Press the table to add that color to the wall')}</small>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import type { Ref, ReactNode } from 'react';
 import { FONT_FAMILIES, roleCssName, roleLabel } from '@/lib/playground-theme';
 import { useWall } from '@/hooks/use-wall';
@@ -26,6 +27,8 @@ export function PlaygroundPreview({
   onInspect: (role: PlaygroundRole) => void;
   rootRef?: Ref<HTMLDivElement>;
 }) {
+  const { term, word } = useWords();
+
   const { problems, held } = useWall();
   const gallery = template === 'components';
   const style = vars({
@@ -59,7 +62,11 @@ export function PlaygroundPreview({
     if (id) onInspect(id as PlaygroundRole);
   };
   const part = (r: PlaygroundRole, text: ReactNode, cls = '') => (
-    <button className={'pt ' + cls} {...bind(r)} aria-label={roleLabel(r) + ', ' + mode}>
+    <button
+      className={'pt ' + cls}
+      {...bind(r)}
+      aria-label={term(roleLabel(r)) + ', ' + term(mode)}
+    >
       {text}
     </button>
   );
@@ -90,28 +97,30 @@ export function PlaygroundPreview({
         <ComponentPreview bindRole={bindRole} />
       ) : template === 'editorial' ? (
         <>
-          {part('primary', 'Repairs', 'kick')}
-          {part('text', 'The last shop that still mends umbrellas', 'h big')}
-          {part('muted', 'By Inés Vidal, 6 min', 'sub')}
+          {part('primary', word('Repairs'), 'kick')}
+          {part('text', word('The last shop that still mends umbrellas'), 'h big')}
+          {part('muted', word('By Inés Vidal, 6 min'), 'sub')}
           {part(
             'text',
-            'The bench is older than the street lights. On dry weeks nobody comes in, so Marta sharpens scissors for the florist next door.',
+            word(
+              'The bench is older than the street lights. On dry weeks nobody comes in, so Marta sharpens scissors for the florist next door.',
+            ),
             'tx',
           )}
           <div className="li sel" {...bind('secondary')}>
-            {part('onSecondary', '“It only ever needs one good rib.”', 'qt')}
+            {part('onSecondary', word('“It only ever needs one good rib.”'), 'qt')}
           </div>
-          {part('text', 'Then it rains, and the queue goes around the corner.', 'tx')}
-          {part('accent', <span {...bind('onAccent')}>Photo story</span>, 'badge')}
-          {part('primary', 'Read the rest', 'a')}
+          {part('text', word('Then it rains, and the queue goes around the corner.'), 'tx')}
+          {part('accent', <span {...bind('onAccent')}>{word('Photo story')}</span>, 'badge')}
+          {part('primary', word('Read the rest'), 'a')}
         </>
       ) : (
         <>
           <div className="top">
-            {part('text', 'Feeding Miso', 'h')}
-            {part('accent', <span {...bind('onAccent')}>Very hungry</span>, 'badge')}
+            {part('text', word('Feeding Miso'), 'h')}
+            {part('accent', <span {...bind('onAccent')}>{word('Very hungry')}</span>, 'badge')}
           </div>
-          {part('muted', 'Day 3 with the sitter', 'sub')}
+          {part('muted', word('Day 3 with the sitter'), 'sub')}
           <div className="list">
             {[
               ['13:00', 'Tuna, warm', '40 g'],
@@ -127,7 +136,7 @@ export function PlaygroundPreview({
                   i ? 'text' : 'onSecondary',
                   <>
                     <b>{time}</b>
-                    <span>{meal}</span>
+                    <span>{term(meal!)}</span>
                     <b>{weight}</b>
                   </>,
                   'ln3',
@@ -135,19 +144,19 @@ export function PlaygroundPreview({
               </div>
             ))}
           </div>
-          {part('warning', 'The water bowl is almost empty', 'note')}
+          {part('warning', word('The water bowl is almost empty'), 'note')}
           <div className="fld">
-            {part('muted', 'Note for the family', 'lb')}
+            {part('muted', word('Note for the family'), 'lb')}
             <div className="inp" {...bind('border')}>
-              {part('text', 'Asleep in the sink again')}
+              {part('text', word('Asleep in the sink again'))}
             </div>
-            {part('danger', 'The pill is still on the plate', 'er')}
+            {part('danger', word('The pill is still on the plate'), 'er')}
           </div>
-          {part('success', 'Litter changed at 9:15', 'note ok')}
+          {part('success', word('Litter changed at 9:15'), 'note ok')}
           <button className="cta" {...bind('primary')}>
-            <span className="pt">Serve lunch</span>
+            <span className="pt">{word('Serve lunch')}</span>
           </button>
-          {part('primary', 'Call the vet', 'a')}
+          {part('primary', word('Call the vet'), 'a')}
         </>
       )}
     </div>

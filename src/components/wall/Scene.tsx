@@ -1,12 +1,15 @@
+import { useWords } from '@/Language';
 import { Piece } from './Piece';
 export function Scene() {
+  const { word } = useWords();
+
   return (
     <svg
       className="art"
       viewBox="0 0 572 690"
       preserveAspectRatio="xMidYMid slice"
       role="group"
-      aria-label="A living room"
+      aria-label={word('A living room')}
     >
       <Piece part="scene.0">
         <path d="M0 0h572v500H0z" />

@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { extractPalettePixels } from '@/lib/image-palette';
@@ -56,6 +57,8 @@ export function downloadPixels(img: ImageData, name: string) {
   }
 }
 export function PicturePane() {
+  const { term, word, es } = useWords();
+
   const { photo, openPhoto, notify, wall, edit, s, look, take, add, openSet, setPixels, color } =
       useWall(),
     p = s.wall.pix;
@@ -114,7 +117,7 @@ export function PicturePane() {
       <canvas
         ref={ref}
         tabIndex={p.on ? -1 : 0}
-        aria-label="Sample a pixel with arrows and Enter"
+        aria-label={word('Sample a pixel with arrows and Enter')}
         onKeyDown={(e) => {
           if (!photo) return;
           const [x, y] = sample as [number, number];
@@ -152,7 +155,7 @@ export function PicturePane() {
       {p.on ? (
         <div className="pxo">
           <Range
-            label="Colors of your wall"
+            label={word('Colors of your wall')}
             min={2}
             max={32}
             value={p.n}
@@ -163,7 +166,7 @@ export function PicturePane() {
             }
           />
           <Range
-            label="Pixels across"
+            label={word('Pixels across')}
             min={32}
             max={256}
             value={p.size}
@@ -181,7 +184,7 @@ export function PicturePane() {
               key={c.hex}
               style={{ background: color(c.hex) }}
               title={c.hex + ' · ' + Math.round(c.weight * 100) + '%'}
-              aria-label={'Add ' + c.hex}
+              aria-label={(es ? 'Agregar ' : 'Add ') + c.hex}
               onClick={() => add([c.hex])}
             />
           ))}
@@ -200,7 +203,7 @@ export function PicturePane() {
                 take(i ? 'Pixels' : 'Colors');
               }}
             >
-              {v}
+              {term(v)}
             </button>
           ))}
         </div>
@@ -213,12 +216,12 @@ export function PicturePane() {
               })
             }
           >
-            {p.dither ? 'Dotted' : 'Flat'}
+            {p.dither ? word('Dotted') : word('Flat')}
           </button>
         ) : (
           <>
             <label className="fl">
-              Colors {count}
+              {word('Colors')} {count}
               <input
                 type="range"
                 min={2}
@@ -237,14 +240,14 @@ export function PicturePane() {
                 )
               }
             >
-              Start again with these
+              {word('Start again with these')}
             </button>
           </>
         )}
         <input
           hidden
           type="file"
-          aria-label="Picture file"
+          aria-label={word('Picture file')}
           ref={input}
           accept="image/png,image/jpeg,image/webp,image/avif"
           onChange={(e) => {
@@ -257,7 +260,7 @@ export function PicturePane() {
           }}
         />
         <button className="ln" onClick={() => input.current?.click()}>
-          Choose image
+          {word('Choose image')}
         </button>
       </div>
     </div>

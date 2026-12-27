@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useState, type CSSProperties } from 'react';
 import { parseColorInput } from '@/lib/color-input';
 import { useWall } from '@/hooks/use-wall';
@@ -67,6 +68,8 @@ export function ColorInput({
   value: string;
   change: (hex: string) => void;
 }) {
+  const { es } = useWords();
+
   const { notify } = useWall(),
     [draft, set] = useState<string | null>(null);
   return (
@@ -74,7 +77,7 @@ export function ColorInput({
       <span>{label}</span>
       <input
         type="color"
-        aria-label={label + ' color picker'}
+        aria-label={es ? 'Selector de color de ' + label : label + ' color picker'}
         value={value}
         onChange={(e) => {
           set(null);

@@ -1,7 +1,10 @@
+import { useWords } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { makeThemeSnapshot } from '@/lib/playground-theme';
 import { vars } from './Controls';
 export function FixBar() {
+  const { word } = useWords();
+
   const {
       side,
       s,
@@ -35,10 +38,10 @@ export function FixBar() {
     <div className="bar">
       {side === 'Charts' && (
         <label className="fl">
-          Series
+          {word('Series')}
           <input
             type="range"
-            aria-label="Series"
+            aria-label={word('Series')}
             value={s.wall.chart.n}
             min={2}
             max={8}
@@ -54,18 +57,18 @@ export function FixBar() {
       )}
       <div className="ck">
         {side === 'Page' && report ? (
-          'Copy takes the clean CSS'
+          word('Copy takes the clean CSS')
         ) : n ? (
           <>
-            {n} to fix
+            {n} {word('to fix')}
             <button className="fx" onClick={fix}>
-              Fix
+              {word('Fix')}
             </button>
           </>
         ) : look === 'normal' ? (
-          'Everything reads'
+          word('Everything reads')
         ) : (
-          'Nothing to fix'
+          word('Nothing to fix')
         )}
         {fixed && (
           <div className="mv">
@@ -83,8 +86,8 @@ export function FixBar() {
         <div className="vs">
           {!!versions.length && (
             <>
-              <button onClick={() => show('Versions')} aria-label="Manage versions">
-                <i>Compare with</i>
+              <button onClick={() => show('Versions')} aria-label={word('Manage versions')}>
+                <i>{word('Compare with')}</i>
               </button>
               {versions.map((v, i) => (
                 <button
@@ -100,13 +103,13 @@ export function FixBar() {
             </>
           )}
           <button className="ln" onClick={keep}>
-            {versions.length ? 'Keep' : 'Keep this version'}
+            {versions.length ? word('Keep') : word('Keep this version')}
           </button>
         </div>
       )}
       {side === 'App' && (
         <button className="ln" aria-expanded={options} onClick={() => configure(!options)}>
-          Options
+          {word('Options')}
         </button>
       )}
       {side === 'Charts' && (
@@ -118,7 +121,7 @@ export function FixBar() {
             })
           }
         >
-          Automatic
+          {word('Automatic')}
         </button>
       )}
     </div>

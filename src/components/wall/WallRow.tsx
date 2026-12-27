@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { test, type Row } from '@/lib/wall';
 import { getReadableTextColor } from '@/lib/accessibility';
@@ -17,6 +18,8 @@ export function WallRow({
   focus: string;
   setFocus: (v: string) => void;
 }) {
+  const { word, term, es } = useWords();
+
   const {
     wall,
     held,
@@ -35,7 +38,8 @@ export function WallRow({
     hold,
     show,
   } = useWall();
-  const { id, tag } = row,
+  const { id } = row,
+    tag = id === 'gray' || !s.wall.names[id]?.trim() ? term(row.tag) : row.tag,
     open = editor === id,
     locked = id !== 'gray' && s.palette.locked[id],
     lost = id !== 'gray' && problems.some((p) => p.kind === 'rows' && p.indexes.includes(id));
@@ -44,7 +48,7 @@ export function WallRow({
       <div className="hd">
         {id === 'gray' ? (
           <>
-            <b>gray</b>
+            <b>{word('gray')}</b>
             <button
               className="mini"
               aria-pressed={s.wall.tint}
@@ -54,7 +58,7 @@ export function WallRow({
                 })
               }
             >
-              {s.wall.tint ? 'Tinted' : 'Neutral'}
+              {s.wall.tint ? word('Tinted') : word('Neutral')}
             </button>
           </>
         ) : (
@@ -74,8 +78,10 @@ export function WallRow({
             <button
               className="ib lk"
               aria-pressed={locked}
-              title={locked ? 'Locked. New colors leave it alone' : 'Lock'}
-              aria-label={(locked ? 'Unlock ' : 'Lock ') + tag}
+              title={locked ? word('Locked. New colors leave it alone') : word('Lock')}
+              aria-label={
+                (locked ? (es ? 'Desbloquear ' : 'Unlock ') : es ? 'Bloquear ' : 'Lock ') + tag
+              }
               onClick={() =>
                 edit((d) => {
                   d.palette.locked[id] = !locked;
@@ -114,9 +120,9 @@ export function WallRow({
                 c.step +
                 ', ' +
                 c.hex +
-                (t?.r ? ', ' + t.r.toFixed(1) + ' to 1' : '') +
-                (t && !t.ok ? ', does not read' : '') +
-                (m || me ? ', in use' : '')
+                (t?.r ? ', ' + t.r.toFixed(1) + (es ? ' a 1' : ' to 1') : '') +
+                (t && !t.ok ? (es ? ', no se lee' : ', does not read') : '') +
+                (m || me ? (es ? ', en uso' : ', in use') : '')
               }
               tabIndex={focus === c.key ? 0 : -1}
               onFocus={() => setFocus(c.key)}
@@ -143,10 +149,14 @@ export function WallRow({
               }}
             >
               <i />
-              {c.home && <u title="Your color, exact" />}
-              {s.wall.p3 && wide(c.hex).gain > 0.012 && <em title="More vivid on wide screens" />}
+              {c.home && <u title={word('Your color, exact')} />}
+              {s.wall.p3 && wide(c.hex).gain > 0.012 && (
+                <em title={word('More vivid on wide screens')} />
+              )}
               {held ? (
-                <span>{me ? (held.kind === 'cell' ? 'Aa' : 'In use') : t?.r?.toFixed(1)}</span>
+                <span>
+                  {me ? (held.kind === 'cell' ? 'Aa' : word('In use')) : t?.r?.toFixed(1)}
+                </span>
               ) : (
                 m && (
                   <s>

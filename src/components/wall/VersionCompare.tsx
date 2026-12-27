@@ -1,7 +1,10 @@
+import { useWords } from '@/Language';
 import { useState, type ReactNode } from 'react';
 import { Context, useWall } from '@/hooks/use-wall';
 import { vars } from './Controls';
 export function VersionCompare({ children }: { children: ReactNode }) {
+  const { word } = useWords();
+
   const ctx = useWall(),
     { old, s, compare, view } = ctx,
     [cut, set] = useState(50);
@@ -28,11 +31,11 @@ export function VersionCompare({ children }: { children: ReactNode }) {
             min="0"
             max="100"
             value={cut}
-            aria-label="Compare versions"
+            aria-label={word('Compare versions')}
             onChange={(e) => set(+e.target.value)}
           />
           <b className="t1">{snap.name}</b>
-          <b className="t2">Now</b>
+          <b className="t2">{word('Now')}</b>
         </div>
       )}
     </div>

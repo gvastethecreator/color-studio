@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { regeneratePalette } from '@/lib/palette-workflow';
 import { HARMONY_OPTIONS } from '@/lib/studio-color';
@@ -5,6 +6,8 @@ import { reorder } from '@/lib/wall';
 import type { HarmonyId, PaletteComposerState, PaletteSize } from '@/types/studio';
 import { Range } from './Controls';
 export function HowPanel() {
+  const { term, word } = useWords();
+
   const { s, wall, show, edit } = useWall(),
     p = s.palette,
     min = Math.max(1, p.locked.lastIndexOf(true) + 1);
@@ -24,22 +27,22 @@ export function HowPanel() {
   }
   return (
     <div className="pop how">
-      <h2>New colors</h2>
+      <h2>{word('New colors')}</h2>
       <div className="se">
         <select
-          aria-label="Harmony"
+          aria-label={word('Harmony')}
           value={p.harmony}
           onChange={(e) => apply({ harmony: e.target.value as HarmonyId })}
         >
           {HARMONY_OPTIONS.map((o) => (
             <option key={o.id} value={o.id}>
-              {o.label}
+              {term(o.label)}
             </option>
           ))}
         </select>{' '}
-        of {wall.rows[0]!.tag},{' '}
+        {word('of')} {wall.rows[0]!.tag},{' '}
         <select
-          aria-label="Color count"
+          aria-label={word('Color count')}
           value={p.count}
           onChange={(e) => apply({ count: +e.target.value as PaletteSize })}
         >
@@ -49,11 +52,13 @@ export function HowPanel() {
             </option>
           ))}
         </select>{' '}
-        in all
+        {word('in all')}
       </div>
-      <p className="ds">{HARMONY_OPTIONS.find((o) => p.harmony === o.id)?.shortDescription}</p>
+      <p className="ds">
+        {term(HARMONY_OPTIONS.find((o) => p.harmony === o.id)?.shortDescription ?? '')}
+      </p>
       <Range
-        label="Chroma"
+        label={word('Chroma')}
         min={0.04}
         max={0.29}
         value={p.chroma}
@@ -61,7 +66,7 @@ export function HowPanel() {
         change={(chroma) => apply({ chroma })}
       />
       <Range
-        label="Lightness"
+        label={word('Lightness')}
         min={0.35}
         max={0.85}
         value={p.lightness}
@@ -70,10 +75,10 @@ export function HowPanel() {
       />
       <div className="ac">
         <button className="ln" onClick={() => show(null)}>
-          Done
+          {word('Done')}
         </button>
         <button className="ln" onClick={() => apply({})}>
-          Generate
+          {word('Generate')}
         </button>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useState } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { suggestContrastColor } from '@/lib/contrast-suggestions';
@@ -16,6 +17,8 @@ import { Sheet } from './Sheet';
 import { ColorInput, Range } from './Controls';
 import { Stop } from './GradientPane';
 export function More() {
+  const { term, word, es } = useWords();
+
   const { s, edit, panel, show, add, handleCopy, look, choose, setCompare, go, color } = useWall();
   const [target, set] = useState(4.5);
   const { foreground: f, background: b } = s.contrast,
@@ -35,25 +38,27 @@ export function More() {
   const pair = panel === 'Contrast',
     h = pair ? f : mix;
   return (
-    <Sheet title={panel}>
+    <Sheet title={term(panel)}>
       {panel === 'Stop' ? (
         <Stop />
       ) : panel === 'Versions' ? (
         !s.playground.snapshots.length ? (
-          <p>Choose Keep this version in App, Charts, Poster or Scene to save a comparison.</p>
+          <p>
+            {word('Choose Keep this version in App, Charts, Poster or Scene to save a comparison.')}
+          </p>
         ) : (
           s.playground.snapshots.map((v, i) => (
             <div className="ac" key={v.id}>
               {modes.map((mode) => {
                 const changes = themeDifferences(s.playground, v.design, mode);
                 return (
-                  <small key={mode} title={changes.map(roleLabel).join(', ')}>
-                    {mode} · {changes.length} changed
+                  <small key={mode} title={changes.map((r) => term(roleLabel(r))).join(', ')}>
+                    {term(mode)} · {changes.length} {word('changed')}
                   </small>
                 );
               })}
               <input
-                aria-label="Version name"
+                aria-label={word('Version name')}
                 maxLength={60}
                 value={v.name}
                 onChange={(e) => {
@@ -70,7 +75,7 @@ export function More() {
                   setCompare(i);
                 }}
               >
-                Compare
+                {word('Compare')}
               </button>
               <button
                 className="ln"
@@ -83,7 +88,7 @@ export function More() {
                   go('App');
                 }}
               >
-                Restore
+                {word('Restore')}
               </button>
               <button
                 className="ln"
@@ -94,7 +99,7 @@ export function More() {
                   });
                 }}
               >
-                Remove
+                {word('Remove')}
               </button>
             </div>
           ))
@@ -103,14 +108,14 @@ export function More() {
         <div className="roles">
           {modes.map((mode) => (
             <div key={mode}>
-              <h3>{mode}</h3>
+              <h3>{term(mode)}</h3>
               {THEME_ROLES.map(({ id, label }) => {
                 const hex = s.playground.themes[mode][id];
                 return (
                   <div key={id} className="ac">
                     <button
                       className="swatch"
-                      aria-label={'Pick ' + label + ' ' + mode}
+                      aria-label={(es ? 'Elegí ' : 'Pick ') + term(label) + ' ' + term(mode)}
                       style={{ background: hex }}
                       onClick={() => {
                         show(null);
@@ -119,7 +124,7 @@ export function More() {
                     />
                     <ColorInput
                       value={hex}
-                      label={label + ' ' + mode}
+                      label={term(label) + ' ' + term(mode)}
                       change={(hex) =>
                         edit((d) => {
                           d.wall.map[mode][id] = { hex };
@@ -134,7 +139,7 @@ export function More() {
                         })
                       }
                     >
-                      Automatic
+                      {word('Automatic')}
                     </button>
                   </div>
                 );
@@ -144,7 +149,7 @@ export function More() {
                   h = suggestContrastColor(t[p.foreground], t[p.background], p.target);
                 return (
                   <div className="ac" key={p.label}>
-                    {p.label} {contrast(t[p.foreground], t[p.background]).toFixed(2)}{' '}
+                    {term(p.label)} {contrast(t[p.foreground], t[p.background]).toFixed(2)}{' '}
                     {h && h !== t[p.foreground] && (
                       <button
                         className="ln"
@@ -154,7 +159,7 @@ export function More() {
                           })
                         }
                       >
-                        Repair {p.label}
+                        {word('Repair')} {term(p.label)}
                       </button>
                     )}
                     <button
@@ -166,7 +171,7 @@ export function More() {
                         show('Contrast');
                       }}
                     >
-                      Contrast
+                      {word('Contrast')}
                     </button>
                   </div>
                 );
@@ -181,7 +186,7 @@ export function More() {
               <>
                 <ColorInput
                   value={f}
-                  label="Foreground"
+                  label={word('Foreground')}
                   change={(v) =>
                     edit((d) => {
                       d.contrast.foreground = v;
@@ -190,7 +195,7 @@ export function More() {
                 />
                 <ColorInput
                   value={b}
-                  label="Background"
+                  label={word('Background')}
                   change={(v) =>
                     edit((d) => {
                       d.contrast.background = v;
@@ -205,17 +210,17 @@ export function More() {
                     })
                   }
                 >
-                  Swap
+                  {word('Swap')}
                 </button>
                 <button className="ln" onClick={() => show('Mixer')}>
-                  Mixer
+                  {word('Mixer')}
                 </button>
               </>
             ) : (
               <>
                 <ColorInput
                   value={m.start}
-                  label="Start"
+                  label={word('Start')}
                   change={(v) =>
                     edit((d) => {
                       d.mixer.start = v;
@@ -224,7 +229,7 @@ export function More() {
                 />
                 <ColorInput
                   value={m.end}
-                  label="End"
+                  label={word('End')}
                   change={(v) =>
                     edit((d) => {
                       d.mixer.end = v;
@@ -232,7 +237,7 @@ export function More() {
                   }
                 />
                 <select
-                  aria-label="Mix in"
+                  aria-label={word('Mix in')}
                   value={m.space}
                   onChange={(e) => {
                     const v = e.target.value as GradientInterpolation;
@@ -246,7 +251,7 @@ export function More() {
                   <option value="oklch">OKLCH</option>
                 </select>
                 <Range
-                  label="Amount"
+                  label={word('Amount')}
                   value={m.amount}
                   min={0}
                   max={100}
@@ -258,7 +263,7 @@ export function More() {
                 />
                 <input
                   type="number"
-                  aria-label="Mix amount"
+                  aria-label={word('Mix amount')}
                   min="0"
                   max="100"
                   value={m.amount}
@@ -276,11 +281,11 @@ export function More() {
             className="scale-demo"
             style={{ background: color(pair ? b : h), color: color(pair ? f : b) }}
           >
-            {pair ? 'Feeding Miso · ' + r.toFixed(2) + ':1' : mix}
+            {pair ? word('Feeding Miso') + ' · ' + r.toFixed(2) + ':1' : mix}
           </div>
           <div className="ac">
             <button className="ln" onClick={() => add([h])}>
-              Add to wall
+              {word('Add to wall')}
             </button>
             {(['hex', 'oklch', 'css'] as const).map((fmt) => (
               <button
@@ -309,7 +314,7 @@ export function More() {
                   )
                 }
               >
-                Copy {fmt.toUpperCase()}
+                {word('Copy')} {fmt.toUpperCase()}
               </button>
             ))}
             {!pair &&
@@ -324,7 +329,7 @@ export function More() {
                     show('Contrast');
                   }}
                 >
-                  Use as {k}
+                  {word('Use as')} {term(k)}
                 </button>
               ))}
           </div>
@@ -338,10 +343,10 @@ export function More() {
                   ['Large AAA', 4.5],
                 ].map(([label, min]) => (
                   <button className="ln" key={label} onClick={() => set(Number(min))}>
-                    {label} {r >= Number(min) ? 'Pass' : 'Fail'}
+                    {term(String(label))} {r >= Number(min) ? word('Pass') : word('Fail')}
                   </button>
                 ))}
-                {r >= 3 && r < 4.5 && 'Large text only'}
+                {r >= 3 && r < 4.5 && word('Large text only')}
                 <button
                   className="ln"
                   disabled={!repair || repair === f}
@@ -351,17 +356,17 @@ export function More() {
                     })
                   }
                 >
-                  Repair to {target}:1
+                  {word('Repair to')} {target}:1
                 </button>
               </div>
               <div className="ac">
-                <h3>Palette pairs</h3>
+                <h3>{word('Palette pairs')}</h3>
                 <select
-                  aria-label="Matrix contrast target"
+                  aria-label={word('Matrix contrast target')}
                   value={target}
                   onChange={(e) => set(+e.target.value)}
                 >
-                  <option value="3">Large text · 3:1</option>
+                  <option value="3">{word('Large text · 3:1')}</option>
                   <option value="4.5">Normal AA · 4.5:1</option>
                   <option value="7">Normal AAA · 7:1</option>
                 </select>
@@ -371,13 +376,21 @@ export function More() {
                   <div className="family" key={i}>
                     {s.palette.colors.map((b, j) => {
                       const ratio = contrast(a, b, look),
-                        result = ratio >= target ? 'Pass' : 'Fail';
+                        result = ratio >= target ? word('Pass') : word('Fail');
                       return (
                         <button
                           key={j}
                           style={{ background: color(b), color: getReadableTextColor(b) }}
-                          title={a + ' on ' + b}
-                          aria-label={a + ' on ' + b + ', ' + ratio.toFixed(2) + ' to 1, ' + result}
+                          title={a + (es ? ' sobre ' : ' on ') + b}
+                          aria-label={
+                            a +
+                            (es ? ' sobre ' : ' on ') +
+                            b +
+                            ', ' +
+                            ratio.toFixed(2) +
+                            (es ? ' a 1, ' : ' to 1, ') +
+                            result
+                          }
                           onClick={() =>
                             edit((d) => {
                               d.contrast = { foreground: a, background: b };
@@ -394,7 +407,7 @@ export function More() {
               </div>
             </>
           )}
-          <h3>Choose from the wall</h3>
+          <h3>{word('Choose from the wall')}</h3>
           {s.palette.colors.map((hex, i) => (
             <div className="ac" key={i}>
               <span className="swatch" style={{ background: hex }} />
@@ -410,7 +423,7 @@ export function More() {
                         })
                       }
                     >
-                      Use as {k}
+                      {word('Use as')} {term(k)}
                     </button>
                   ))
                 : (['start', 'end'] as const).map((k) => (
@@ -423,7 +436,7 @@ export function More() {
                         })
                       }
                     >
-                      Use as {k}
+                      {word('Use as')} {term(k)}
                     </button>
                   ))}
             </div>

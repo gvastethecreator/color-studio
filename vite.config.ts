@@ -1,3 +1,4 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
@@ -9,11 +10,56 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 const repoSlug = 'color-studio';
 const pagesBase = `/${repoSlug}/`;
+const pagesSiteUrl = `https://gvastethecreator.github.io/${repoSlug}/`;
+const defaultSiteUrl = 'https://color-studio.gvaste.dev/';
 const isPagesBuild = process.env.GITHUB_PAGES === 'true';
 
+function normalizeBase(value: string): string {
+  if (!value || value === '/') {
+    return '/';
+  }
+  return `/${value.replace(/^\/+|\/+$/g, '')}/`;
+}
+
+function normalizeSiteUrl(value: string): string {
+  return value.endsWith('/') ? value : `${value}/`;
+}
+
+const base = normalizeBase(process.env.SITE_BASE ?? (isPagesBuild ? pagesBase : '/'));
+const siteUrl = normalizeSiteUrl(
+  process.env.SITE_URL ?? (isPagesBuild ? pagesSiteUrl : defaultSiteUrl),
+);
+
 export default defineConfig({
-  base: isPagesBuild ? pagesBase : '/',
-  plugins: [react(), tailwindcss()],
+  base,
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'site-url-html',
+      transformIndexHtml(html) {
+        return html.replaceAll('%SITE_URL%', siteUrl);
+      },
+      writeBundle(options, bundle) {
+        const index = bundle['index.html'];
+        if (!index || index.type !== 'asset' || typeof index.source !== 'string')
+          throw new Error('Missing index.html');
+        const es = index.source
+          .replace('lang="en"', 'lang="es"')
+          .replace(/<script>[^<]*navigator\.languages[^<]*<\/script>/, '')
+          .replace(
+            /<(?:meta|link|title)\s[^>]*data-es="([^"]+)"[^>]*>(?:[^<]*<\/title>)?/g,
+            (tag: string, text: string) =>
+              tag.startsWith('<title')
+                ? tag.replace(/>[^<]*</, '>' + text + '<')
+                : tag.replace(/(content|href)="[^"]*"/, '$1="' + text + '"'),
+          );
+        const dir = path.join(options.dir ?? 'dist', 'es');
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(path.join(dir, 'index.html'), es);
+      },
+    },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),
@@ -31,7 +77,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: true,
+    sourcemap: false,
     reportCompressedSize: true,
   },
   test: {

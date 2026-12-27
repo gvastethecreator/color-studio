@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { SERIES } from '@/lib/art';
 import { modes } from '@/lib/wall';
@@ -16,6 +17,8 @@ const DATA = SERIES.map((_, k) => {
   );
 });
 export function ChartsPane() {
+  const { term, word, es } = useWords();
+
   const { s, wall, color, held, choose, problems } = useWall();
   const X = (i: number) => 14 + (i * 214) / 11,
     Y = (v: number) => 196 - v * 1.72;
@@ -41,8 +44,8 @@ export function ChartsPane() {
         key={mode}
         style={{ background: color(T.surface), color: color(T.text) }}
       >
-        <b>Hours on repeat</b>
-        <svg viewBox="0 0 242 204" aria-label="Lines">
+        <b>{word('Hours on repeat')}</b>
+        <svg viewBox="0 0 242 204" aria-label={word('Lines')}>
           {[25, 50, 75, 100].map((v) => (
             <path key={v} d={'M14 ' + Y(v) + 'H228'} stroke={color(T.border)} opacity=".35" />
           ))}
@@ -79,14 +82,14 @@ export function ChartsPane() {
               key={k}
               {...bind(k)}
               style={{ color: color(T.text) }}
-              aria-label={SERIES[k] + ' in ' + mode}
+              aria-label={term(SERIES[k]!) + (es ? ' en modo ' : ' in ') + term(mode)}
             >
               <i style={vars({ '--c': color(c.hex) })} />
-              {SERIES[k]}
+              {term(SERIES[k]!)}
             </button>
           ))}
         </div>
-        <svg viewBox="0 0 242 150" aria-label="Stacked bars">
+        <svg viewBox="0 0 242 150" aria-label={word('Stacked bars')}>
           {list.map((_, k) => (
             <g key={k} {...bind(k)}>
               {Array.from({ length: 5 }, (_, i) => {

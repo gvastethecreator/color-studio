@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useRef } from 'react';
 import { useWall } from '@/hooks/use-wall';
 import { READER } from '@/lib/page-audit';
@@ -5,34 +6,38 @@ import { extract, openImage } from './PicturePane';
 import bakery from './bakery.txt?raw';
 import type { Studio } from '@/lib/wall';
 export function PagePane() {
+  const { word, es } = useWords();
+
   const { input, type, analyze, handleCopy, notify, page, setPage, report, edit, take, s, color } =
       useWall(),
     file = useRef<HTMLInputElement>(null);
   if (!page || !report)
     return (
       <div className="pg em">
-        <p className="se">Paste the CSS of a page. You get back the few colors it really needs.</p>
+        <p className="se">
+          {word('Paste the CSS of a page. You get back the few colors it really needs.')}
+        </p>
         <textarea
-          aria-label="Page CSS"
+          aria-label={word('Page CSS')}
           placeholder=".card { color: #6d6d74; background: #fafafa }"
           value={input}
           onChange={(e) => type(e.target.value)}
         />
         <div className="ac">
           <button className="bt" onClick={() => analyze(input)}>
-            Check it
+            {word('Check it')}
           </button>
           <button className="ln" onClick={() => analyze(bakery)}>
-            Try an example
+            {word('Try an example')}
           </button>
           <button className="ln" onClick={() => file.current?.click()}>
-            From a screenshot
+            {word('From a screenshot')}
           </button>
           <input
             type="file"
             hidden
             ref={file}
-            aria-label="Screenshot"
+            aria-label={word('Screenshot')}
             accept="image/*"
             onChange={(e) => {
               const f = e.target.files?.[0];
@@ -52,16 +57,16 @@ export function PagePane() {
             }}
           />
         </div>
-        <h3>From a page that is open</h3>
+        <h3>{word('From a page that is open')}</h3>
         <ol>
-          <li>Open the page and press F12, then Console.</li>
+          <li>{word('Open the page and press F12, then Console.')}</li>
           <li>
             <button className="ln" onClick={() => handleCopy(READER, 'Reader')}>
-              Copy this reader
+              {word('Copy this reader')}
             </button>{' '}
-            and paste it there. Nothing leaves your computer.
+            {word('and paste it there. Nothing leaves your computer.')}
           </li>
-          <li>Come back and paste what it copied here.</li>
+          <li>{word('Come back and paste what it copied here.')}</li>
         </ol>
       </div>
     );
@@ -76,15 +81,16 @@ export function PagePane() {
   return (
     <div className="pg">
       <p className="big">
-        <b>{page.uses.length}</b> colors in use. <b>{report.counts.size}</b> do the same work.
+        <b>{page.uses.length}</b> {word('colors in use.')} <b>{report.counts.size}</b>{' '}
+        {word('do the same work.')}
       </p>
       <div className="ac">
         <div className="sw">
           <button aria-pressed={!mine} onClick={() => apply(page.own)}>
-            Its own colors
+            {word('Its own colors')}
           </button>
           <button aria-pressed={mine} onClick={() => apply(page.mine)}>
-            My wall
+            {word('My wall')}
           </button>
         </div>
         <button
@@ -95,14 +101,17 @@ export function PagePane() {
             take('Colors');
           }}
         >
-          Another page
+          {word('Another page')}
         </button>
       </div>
       {!!page.pairs.length && (
         <h3>
           {report.fixes.length
-            ? report.fixes.length + ' texts are hard to read. Fixed here'
-            : 'Every text reads'}
+            ? report.fixes.length +
+              (es
+                ? ' textos difíciles de leer. Acá están corregidos'
+                : ' texts are hard to read. Fixed here')
+            : word('Every text reads')}
         </h3>
       )}
       {report.fixes.map((f, i) => (
@@ -117,7 +126,7 @@ export function PagePane() {
           </span>
         </div>
       ))}
-      <h3>What becomes what</h3>
+      <h3>{word('What becomes what')}</h3>
       {report.groups.map((g) => (
         <div className="mg" key={g.hex}>
           <div>

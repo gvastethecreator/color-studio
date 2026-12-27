@@ -1,15 +1,18 @@
+import { useWords } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { Range } from './Controls';
 export function TunePanel() {
+  const { word } = useWords();
+
   const { s, edit, show } = useWall();
   const t = s.wall.tune;
   return (
     <div className="pop tune">
-      <h2>Every tone at once</h2>
+      <h2>{word('Every tone at once')}</h2>
       {(['h', 'c', 'l'] as const).map((k) => (
         <Range
           key={k}
-          label={{ h: 'Turn the hue', c: 'Saturation', l: 'Brightness' }[k]}
+          label={{ h: word('Turn the hue'), c: word('Saturation'), l: word('Brightness') }[k]}
           min={k === 'h' ? -180 : 0}
           max={k === 'h' ? 180 : 2}
           unit={k === 'h' ? '°' : '×'}
@@ -31,10 +34,10 @@ export function TunePanel() {
             })
           }
         >
-          Back to exact
+          {word('Back to exact')}
         </button>
         <button className="ln" onClick={() => show(null)}>
-          Done
+          {word('Done')}
         </button>
       </div>
     </div>
