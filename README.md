@@ -10,7 +10,7 @@
   <a href="https://github.com/gvastethecreator/color-studio/stargazers"><img alt="GitHub stars" src="https://shieldcn.dev/github/stars/gvastethecreator/color-studio.svg?variant=secondary&size=xs" /></a>
   <a href="https://github.com/gvastethecreator/color-studio/commits/main"><img alt="Last commit" src="https://shieldcn.dev/github/last-commit/gvastethecreator/color-studio.svg?variant=secondary&size=xs" /></a>
   <a href="https://gvastethecreator.github.io/color-studio/"><img alt="Live app" src="https://shieldcn.dev/badge/demo-live-e27900.svg?logo=githubpages&variant=branded&size=xs" /></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://shieldcn.dev/github/license/gvastethecreator/color-studio.svg?variant=secondary&size=xs" /></a>
+  <a href="LICENSE"><img alt="AGPL-3.0 license" src="https://shieldcn.dev/github/license/gvastethecreator/color-studio.svg?variant=secondary&size=xs" /></a>
 </p>
 
 <p align="center">
@@ -101,7 +101,7 @@ VS Code exposes the same common commands in `.vscode/tasks.json`.
 
 - pnpm is the only supported package manager.
 - GitHub Pages deploys the production build from `main`.
-- The project is available under the [MIT License](LICENSE).
+- The project is available under the [AGPL-3.0 license](LICENSE).
 
 ## Support
 
