@@ -68,7 +68,7 @@ Authored colors are opaque sRGB values. Inputs accept HEX, RGB, HSL, OKLab and O
 
 ## Quick start
 
-Install Node.js 22.18+, 24.11+, or 26+ and pnpm 12.0.0.
+Install Node.js 22.18+, 24.11+, or 26+ and pnpm 12.31.0.
 
 ```sh
 pnpm install --frozen-lockfile

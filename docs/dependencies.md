@@ -1,6 +1,6 @@
 # Dependencies
 
-pnpm 12.0.0 is the only package manager. Vite+ 1.12 owns development, checks, and builds. Tests use the installed Vitest 5.1.2 runner through Node. Vite core, Vite+, Vitest, and its coverage provider are pinned together in the workspace catalog.
+pnpm 12.31.0 is the only package manager. Vite+ 1.12 owns development, checks, and builds. Tests use the installed Vitest 5.1.2 runner through Node. Vite core, Vite+, Vitest, and its coverage provider are pinned together in the workspace catalog.
 
 ## Runtime
 
