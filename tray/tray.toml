@@ -1,0 +1,5 @@
+name = "color-studio"
+id = "color-studio"
+icon = "icon.ico"
+url = "http://localhost:20021/"
+start = ["pnpm", "run", "dev", "--port", "20021"]

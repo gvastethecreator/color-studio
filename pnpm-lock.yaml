@@ -186,6 +186,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      trayserve:
+        specifier: 0.1.4
+        version: 0.1.4
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
@@ -1641,6 +1644,11 @@ packages:
     resolution: {integrity: sha512-BcDSDW+SIGWVOns1Zm6Yg91q9AEj7eaID0QDY9oIqJD1A8dscNwMcl9Sms2DeuWCNov1X0/oXanHGYQBSLwZsg==}
     engines: {node: ^22.14.0 || >=24.0.0}
 
+  trayserve@0.1.4:
+    resolution: {integrity: sha512-89cx5KVvADuSyRPGv64xnYc46XjPIO082idpfQiBLfCm7QWEZKM2BUfsASEBNRggHat1qf62ZuYjWY3aN/VLWg==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   tsrs@7.1.0-beta.tsrs7:
     resolution: {integrity: sha512-4icnd4E6UlDHfvKo/TgbdrIHl9ey3n0HlcIGKpy0WGLiud2/erKJs+QCJjZrEwNkeEPWPeR3Pu8oBo9yP71qoQ==}
     engines: {node: '>=16.20.0'}
@@ -2800,6 +2808,8 @@ snapshots:
   tr46@7.0.0:
     dependencies:
       punycode: 2.3.1
+
+  trayserve@0.1.4: {}
 
   tsrs@7.1.0-beta.tsrs7:
     optionalDependencies:

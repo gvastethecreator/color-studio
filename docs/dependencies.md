@@ -12,6 +12,7 @@ pnpm 12.0.0 is the only package manager. Vite+ 1.9 owns development, checks, and
 
 ## Development
 
+- `trayserve`: optional tray controls for the local development server.
 - `vite-plus`, its aliased `vite` core, and `@vitejs/plugin-react`: dev server and production build.
 - `vitest`, `@vitest/coverage-istanbul`, `jsdom`, and Testing Library: behavior tests and coverage.
 - `typescript` and `@types/*`: static contracts.
