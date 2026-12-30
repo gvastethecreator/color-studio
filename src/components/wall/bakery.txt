@@ -1,0 +1,156 @@
+/* Corner bakery, 2019 to 2026. Four people, three redesigns. */
+:root {
+  --brand: #7a2c4d;
+  --brand-dark: #5f1f3b;
+}
+body {
+  color: #2b2524;
+  background: #fcf9f4;
+}
+a {
+  color: #7d2e50;
+}
+a:hover {
+  color: #62213d;
+}
+.header {
+  background: #7a2c4d;
+  color: #ffffff;
+  border-bottom: 1px solid #6b2543;
+}
+.header .hours {
+  color: #c088a0;
+  background: #7a2c4d;
+}
+.nav a {
+  color: #f7ebf0;
+}
+.nav a.active {
+  background: #5f1f3b;
+  color: #fff;
+}
+h1,
+h2 {
+  color: #262020;
+}
+.lead {
+  color: #675e5b;
+}
+.loaf {
+  background: #ffffff;
+  border: 1px solid #e5dfd6;
+}
+.loaf .weight {
+  color: #a59d98;
+  background: #ffffff;
+}
+.loaf .price {
+  color: #b4530a;
+}
+.loaf.is-warm {
+  border-color: #bb580d;
+}
+.tag {
+  color: #948b86;
+  background: #f2ede5;
+}
+.tag--rye {
+  background: #fbe9d3;
+  color: #cf7420;
+}
+.btn {
+  background: #7c2d4f;
+  color: #fff;
+}
+.btn:hover {
+  background: #66233f;
+}
+.btn-secondary {
+  background: #f3e4ea;
+  color: #772b4b;
+}
+.btn-order {
+  background: #e0812a;
+  color: #ffffff;
+}
+.btn-order:hover {
+  background: #cc701d;
+}
+.btn[disabled] {
+  background: #d9d2c8;
+  color: #aba29b;
+}
+.input {
+  border: 1px solid #cbc3b8;
+  color: #2d2726;
+  background: #fff;
+}
+.input::placeholder {
+  color: #aea59e;
+}
+.input:focus {
+  border-color: #83325a;
+}
+.hint {
+  color: #978e88;
+  background: #fcf9f4;
+}
+.sold-out {
+  color: #dd3a30;
+  background: #fff;
+}
+.sold-out-box {
+  background: #fdeae8;
+  color: #d0352c;
+  border: 1px solid #f0b5b0;
+}
+.fresh {
+  color: #6b8e23;
+}
+.fresh-box {
+  background: #eff4e0;
+  color: #66891f;
+}
+.star {
+  color: #f4c02a;
+}
+.star--half {
+  color: #f1ba21;
+}
+.oven-news {
+  background: #f8d056;
+  color: #ffffff;
+}
+.week th {
+  background: #f5f1ea;
+  color: #756b67;
+}
+.week td {
+  border-top: 1px solid #e8e2d9;
+  color: #312a29;
+}
+.week tr:hover {
+  background: #f8f5ef;
+}
+.footer {
+  background: #241c1d;
+  color: #bfb6b2;
+}
+.footer a {
+  color: #d9a5b8;
+}
+.footer .allergens {
+  color: #6b605e;
+  background: #241c1d;
+}
+.badge {
+  background: #f1dfe7;
+  color: #742a49;
+}
+.modal {
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(36, 28, 29, 0.35);
+}
+.divider {
+  border-top: 1px solid #e0d9cf;
+}

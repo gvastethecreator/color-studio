@@ -1,3 +1,4 @@
+import { useWords } from '@/Language';
 import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { PlaygroundPreview } from '@/components/studio/PlaygroundPreview';
 import { buildCustomDocument } from '@/lib/playground-export';
@@ -35,6 +36,8 @@ export function PlaygroundCanvas({
   reference?: boolean;
   exportRef?: RefObject<HTMLDivElement | null>;
 }) {
+  const { term, word, es } = useWords();
+
   const viewportRef = useRef<HTMLDivElement>(null);
   const paperRef = useRef<HTMLDivElement>(null);
   const [available, setAvailable] = useState(640);
@@ -62,25 +65,28 @@ export function PlaygroundCanvas({
     [source, design, mode, state.vision, state.template],
   );
   return (
-    <section className="pg-board" data-reference={reference || undefined} aria-label={title}>
+    <section className="pg-board" data-reference={reference || undefined} aria-label={term(title)}>
       <header className="pg-board-heading">
         <div>
           <span className="pg-board-dot" data-mode={mode} />
-          <strong>{title}</strong>
+          <strong>{term(title)}</strong>
         </div>
         <span>
           {Math.round(width)}px <i>·</i> {Math.round(scale * 100)}%
         </span>
         {onActivate && (
           <button type="button" onClick={onActivate}>
-            Edit {mode}
+            {word('Edit')} {term(mode)}
           </button>
         )}
       </header>
       <div className="pg-board-viewport" ref={viewportRef}>
         <div
           className="pg-board-footprint"
-          style={{ width: width * scale, height: height * scale }}
+          style={{
+            width: width * scale,
+            height: state.viewport === 'fit' ? 'auto' : height * scale,
+          }}
         >
           <div
             ref={paperRef}
@@ -89,7 +95,7 @@ export function PlaygroundCanvas({
           >
             {state.template === 'custom' ? (
               <iframe
-                title={`${title} custom HTML`}
+                title={es ? 'HTML propio · ' + term(title) : `${title} custom HTML`}
                 className="pg-custom-frame"
                 sandbox=""
                 referrerPolicy="no-referrer"
@@ -102,7 +108,6 @@ export function PlaygroundCanvas({
                 design={design}
                 mode={mode}
                 template={state.template}
-                vision={state.vision}
                 inspecting={!reference && inspecting}
                 selectedRole={selectedRole}
                 onInspect={onInspect}

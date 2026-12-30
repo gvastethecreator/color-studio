@@ -1,14 +1,14 @@
 # Dependencies
 
-pnpm 12.0.0 is the only package manager. Vite+ 1.9 owns development, checks, and builds. Tests use the installed Vitest 5.1.2 runner through Node. Vite core, Vite+, Vitest, and its coverage provider are pinned together in the workspace catalog.
+pnpm 12.31.0 is the only package manager. Vite+ 1.12 owns development, checks, and builds. Tests use the installed Vitest 5.1.2 runner through Node. Vite core, Vite+, Vitest, and its coverage provider are pinned together in the workspace catalog.
 
 ## Runtime
 
 - `react` and `react-dom`: application rendering.
 - `@base-ui/react`: accessible, unstyled controls and popups.
-- `@fontsource-variable/inter`: local variable font assets.
-- `@tabler/icons-react`: icon components.
-- `class-variance-authority`, `clsx`, and `tailwind-merge`: reusable class composition.
+- `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` provide local font files.
+- `spectral.js` mixes pigments in the paint view.
+- `clsx`, and `tailwind-merge`: reusable class composition.
 
 ## Development
 
@@ -16,7 +16,7 @@ pnpm 12.0.0 is the only package manager. Vite+ 1.9 owns development, checks, and
 - `vite-plus`, its aliased `vite` core, and `@vitejs/plugin-react`: dev server and production build.
 - `vitest`, `@vitest/coverage-istanbul`, `jsdom`, and Testing Library: behavior tests and coverage.
 - `typescript` and `@types/*`: static contracts.
-- `tailwindcss`, `@tailwindcss/vite`, and `tw-animate-css`: design tokens and styles.
+- `tailwindcss`, `@tailwindcss/vite`, for the Tailwind integration.
 
 ## Setup rules
 

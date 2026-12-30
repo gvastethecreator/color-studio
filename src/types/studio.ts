@@ -16,7 +16,7 @@ export type HarmonyId =
   | 'tetradic'
   | 'square';
 
-export type PaletteSize = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type PaletteSize = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 export interface PaletteComposerState {
   seed: string;
@@ -57,6 +57,8 @@ export interface PlaygroundDesign {
 }
 
 export interface ThemeSnapshot {
+  wall?: WallState;
+  palette?: PaletteComposerState;
   id: string;
   name: string;
   createdAt: string;
@@ -116,7 +118,24 @@ export interface MixerStudioState {
   amount: number;
 }
 
+export type Ref = [number | 'gray', number];
+export type Binding = Ref | { hex: string };
+export interface WallState {
+  names: string[];
+  tint: boolean;
+  tune: { h: number; c: number; l: number };
+  map: Record<ThemeMode, Partial<Record<PlaygroundRole, Binding>>>;
+  stops: (Ref | null)[];
+  nudge: { at: Ref; from: string; hex: string }[];
+  art: Record<string, Ref>;
+  chart: { n: number; light: Record<number, Ref>; dark: Record<number, Ref> };
+  mix: { corners: Ref[]; kind: 'paint' | 'light' };
+  pix: { on: boolean; n: number; size: number; dither: boolean };
+  sun: boolean;
+  p3: boolean;
+}
 export interface StudioState {
+  wall?: WallState;
   version: 1;
   name: string;
   activeTool: StudioToolId;

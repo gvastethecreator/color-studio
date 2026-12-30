@@ -6,8 +6,8 @@ Palette data stays in the browser.
 ## Stack
 
 - Family: web
-- Package manager: pnpm@12.0.0 only.
-- Vite+ 1.9 (vp) owns dev, check, lint, fmt, and build.
+- Package manager: pnpm@12.31.0 only.
+- Vite+ 1.12 (vp) owns dev, check, lint, fmt, and build.
 - Tests run Vitest 5.1.2 through `pnpm run test`.
 - React 19, TypeScript 7, Tailwind 4.
 
@@ -30,7 +30,6 @@ Wrapped scripts write logs under logs/.
 - No backend, accounts, sync, or telemetry.
 - Keep existing localStorage keys compatible.
 - Ask before deleting public API or product paths.
-- Tickets live in .scratch/color-studio/issues/, never under tracked docs/.
 - Never print or commit secrets.
 - Preserve unrelated dirty work.
 

@@ -1,5 +1,6 @@
+import { useWords } from '@/Language';
 import { Dialog } from '@base-ui/react/dialog';
-import { IconX } from '@tabler/icons-react';
+import { IconX } from '@/components/Icons';
 import type { ReactNode } from 'react';
 
 export function StudioDialog({
@@ -15,6 +16,8 @@ export function StudioDialog({
   description: string;
   children: ReactNode;
 }) {
+  const { word } = useWords();
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -25,7 +28,7 @@ export function StudioDialog({
               <Dialog.Title>{title}</Dialog.Title>
               <Dialog.Description>{description}</Dialog.Description>
             </div>
-            <Dialog.Close className="studio-icon-button" aria-label="Close dialog">
+            <Dialog.Close className="studio-icon-button" aria-label={word('Close dialog')}>
               <IconX />
             </Dialog.Close>
           </div>

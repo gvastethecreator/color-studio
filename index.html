@@ -2,14 +2,101 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      {
+        let choice;
+        try {
+          choice = localStorage.getItem('site.language');
+        } catch {}
+        const preferred = navigator.languages.find((tag) => /^(en|es)(-|$)/i.test(tag));
+        const robot =
+          navigator.webdriver ||
+          /bot|crawler|spider|slurp|facebookexternalhit|preview|lighthouse|headless|whatsapp/i.test(
+            navigator.userAgent,
+          );
+        if (
+          location.pathname === '%BASE_URL%' &&
+          !robot &&
+          (choice === 'es' || (!choice && /^es/i.test(preferred || '')))
+        ) {
+          document.documentElement.hidden = true;
+          location.replace('%BASE_URL%es/' + location.search + location.hash);
+        }
+      }
+    </script>
+    <link rel="alternate" hreflang="en" href="%SITE_URL%" />
+    <link rel="alternate" hreflang="es" href="%SITE_URL%es/" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
+      data-en="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+      data-es="Elegí un tono y fijate qué se lee encima. Pintá un afiche, probá tu interfaz al sol o convertí los colores de una página en variables CSS."
       name="description"
-      content="A local-first color workbench for harmonious palettes, CSS gradients, OKLCH token scales, contrast testing, and color mixing."
+      content="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+    />
+    <link data-en="%SITE_URL%" data-es="%SITE_URL%es/" rel="canonical" href="%SITE_URL%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Color Studio" />
+    <meta data-en="en_US" data-es="es_AR" property="og:locale" content="en_US" />
+    <meta
+      data-en="Color Studio — Build and test a color palette"
+      data-es="Color Studio — Armá y probá una paleta de colores"
+      property="og:title"
+      content="Color Studio — Build and test a color palette"
+    />
+    <meta
+      data-en="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+      data-es="Elegí un tono y fijate qué se lee encima. Pintá un afiche, probá tu interfaz al sol o convertí los colores de una página en variables CSS."
+      property="og:description"
+      content="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+    />
+    <meta data-en="%SITE_URL%" data-es="%SITE_URL%es/" property="og:url" content="%SITE_URL%" />
+    <meta
+      data-en="%SITE_URL%color-wall.png"
+      data-es="%SITE_URL%color-wall-es.png"
+      property="og:image"
+      content="%SITE_URL%color-wall.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      data-en="Color Studio pairs red, yellow and teal shades with a wrestling mask on a poster for LUCHA."
+      data-es="Color Studio combina tonos rojos, amarillos y verde azulado con una máscara de lucha libre en el afiche de LUCHA."
+      property="og:image:alt"
+      content="Color Studio pairs red, yellow and teal shades with a wrestling mask on a poster for LUCHA."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      data-en="Color Studio — Build and test a color palette"
+      data-es="Color Studio — Armá y probá una paleta de colores"
+      name="twitter:title"
+      content="Color Studio — Build and test a color palette"
+    />
+    <meta
+      data-en="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+      data-es="Elegí un tono y fijate qué se lee encima. Pintá un afiche, probá tu interfaz al sol o convertí los colores de una página en variables CSS."
+      name="twitter:description"
+      content="Pick a shade to see what reads on it. Paint a poster, test your interface in sunlight, or turn a page full of similar colors into CSS variables."
+    />
+    <meta
+      data-en="%SITE_URL%color-wall.png"
+      data-es="%SITE_URL%color-wall-es.png"
+      name="twitter:image"
+      content="%SITE_URL%color-wall.png"
+    />
+    <meta
+      data-en="Color Studio pairs red, yellow and teal shades with a wrestling mask on a poster for LUCHA."
+      data-es="Color Studio combina tonos rojos, amarillos y verde azulado con una máscara de lucha libre en el afiche de LUCHA."
+      name="twitter:image:alt"
+      content="Color Studio pairs red, yellow and teal shades with a wrestling mask on a poster for LUCHA."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#060606" />
-    <title>Color Studio</title>
+    <meta name="theme-color" content="#111111" />
+    <title data-en="Color Studio" data-es="Color Studio — Armá y probá una paleta de colores">
+      Color Studio
+    </title>
     <script>
       // Apply the saved theme before React mounts to prevent a first-paint flash.
       try {
@@ -19,7 +106,7 @@
         document.documentElement.style.colorScheme = theme;
         document
           .querySelector('meta[name="theme-color"]')
-          ?.setAttribute('content', theme === 'dark' ? '#12110F' : '#E9E5DC');
+          ?.setAttribute('content', theme === 'dark' ? '#111111' : '#e6e6e6');
       } catch (_error) {
         document.documentElement.classList.add('dark');
         document.documentElement.style.colorScheme = 'dark';

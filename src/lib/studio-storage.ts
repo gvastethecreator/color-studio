@@ -1,3 +1,4 @@
+import { validWall } from './wall-storage';
 import { createDefaultPlayground } from '@/lib/playground-theme';
 import { parsePlayground } from '@/lib/playground-storage';
 import { generateHarmonyPalette, isValidHex, normalizeHex } from '@/lib/studio-color';
@@ -93,7 +94,8 @@ export const createDefaultStudioState = (): StudioState => {
 
 const parsePalette = (value: unknown, defaults: PaletteComposerState): PaletteComposerState => {
   if (!isRecord(value)) return defaults;
-  const count: PaletteSize = paletteSize(finite(value.count, defaults.count, 2, 12));
+  const count: PaletteSize =
+    value.count === 1 ? 1 : paletteSize(finite(value.count, defaults.count, 2, 12));
   const seed =
     typeof value.seed === 'string' && isValidHex(value.seed)
       ? normalizeHex(value.seed)
@@ -129,7 +131,7 @@ const parseLibrary = (value: unknown): SavedPalette[] => {
       ids.has(entry.id) ||
       typeof entry.name !== 'string' ||
       !Array.isArray(entry.colors) ||
-      entry.colors.length < 2 ||
+      entry.colors.length < 1 ||
       entry.colors.length > 12 ||
       !entry.colors.every((c) => typeof c === 'string' && isValidHex(c))
     )
@@ -147,7 +149,11 @@ const parseLibrary = (value: unknown): SavedPalette[] => {
   });
 };
 
-const parseGradient = (value: unknown, defaults: GradientStudioState): GradientStudioState => {
+const parseGradient = (
+  value: unknown,
+  defaults: GradientStudioState,
+  hasWall: boolean,
+): GradientStudioState => {
   if (!isRecord(value)) return defaults;
   const usedIds = new Set<string>();
   const parsedStops = Array.isArray(value.stops)
@@ -174,12 +180,12 @@ const parseGradient = (value: unknown, defaults: GradientStudioState): GradientS
         .filter((stop): stop is NonNullable<typeof stop> => stop !== null)
         .slice(0, 8)
     : [];
-  const stops = parsedStops.length >= 2 ? parsedStops : defaults.stops;
+  const stops = parsedStops.length >= (hasWall ? 0 : 2) ? parsedStops : defaults.stops;
   const selectedStopId =
     typeof value.selectedStopId === 'string' &&
     stops.some((stop) => stop.id === value.selectedStopId)
       ? value.selectedStopId
-      : (stops[0]?.id ?? defaults.selectedStopId);
+      : (stops[0]?.id ?? (hasWall ? '' : defaults.selectedStopId));
 
   return {
     type: known(value.type, GRADIENT_TYPES, defaults.type),
@@ -196,6 +202,22 @@ export const parseStudioState = (value: unknown): StoredRead<StudioState> => {
   try {
     if (!isRecord(value)) return { value: defaults, discarded: true };
 
+    const palette = parsePalette(value.palette, defaults.palette);
+    const wall = validWall(value.wall, palette.count) ? value.wall : undefined;
+    const playground = parsePlayground(value.playground);
+    if (isRecord(value.playground) && Array.isArray(value.playground.snapshots)) {
+      for (const item of playground.snapshots) {
+        const raw: unknown = value.playground.snapshots.find(
+          (s) => isRecord(s) && s.id === item.id,
+        );
+        if (!isRecord(raw) || !raw.palette) continue;
+        const colors = parsePalette(raw.palette, defaults.palette);
+        if (validWall(raw.wall, colors.count)) {
+          item.wall = raw.wall;
+          item.palette = colors;
+        }
+      }
+    }
     const contrast = isRecord(value.contrast) ? value.contrast : {};
     const mixer = isRecord(value.mixer) ? value.mixer : {};
 
@@ -207,8 +229,9 @@ export const parseStudioState = (value: unknown): StoredRead<StudioState> => {
             ? value.name.trim().slice(0, 80) || 'Untitled palette'
             : defaults.name,
         activeTool: known(value.activeTool, TOOLS, defaults.activeTool),
-        palette: parsePalette(value.palette, defaults.palette),
-        gradient: parseGradient(value.gradient, defaults.gradient),
+        palette,
+        ...(wall ? { wall } : {}),
+        gradient: parseGradient(value.gradient, defaults.gradient, !!wall),
         contrast: {
           foreground:
             typeof contrast.foreground === 'string' && isValidHex(contrast.foreground)
@@ -231,10 +254,10 @@ export const parseStudioState = (value: unknown): StoredRead<StudioState> => {
               : defaults.mixer.end,
           amount: finite(mixer.amount, defaults.mixer.amount, 0, 100),
         },
-        playground: parsePlayground(value.playground),
+        playground,
         library: parseLibrary(value.library),
       },
-      discarded: false,
+      discarded: value.wall !== undefined && !wall,
     };
   } catch {
     return { value: defaults, discarded: true };

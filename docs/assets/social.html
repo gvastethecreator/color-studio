@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Color Studio social card</title>
+    <style>
+      body {
+        margin: 0;
+        background: #111;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 339px 522px 339px;
+        width: 1200px;
+        height: 630px;
+      }
+      main > div {
+        background: url('./screenshots/poster.png') no-repeat;
+      }
+      .left,
+      .right {
+        background-image: url('./screenshots/wall.png');
+        background-size: 2043px 1191px;
+        background-position: -184px -169px;
+      }
+      .mask {
+        background-size: 1485px 866px;
+        background-position: -949px -103px;
+      }
+      .right {
+        background-position-x: -945px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="left"></div>
+      <div class="mask"></div>
+      <div class="right"></div>
+    </main>
+  </body>
+</html>

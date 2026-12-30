@@ -1,392 +1,198 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import App from '@/App';
-import { PRESETS } from '@/data/presets';
-import * as clipboard from '@/lib/clipboard';
-import { generatePalettes } from '@/lib/color';
-import { STORAGE_KEYS } from '@/lib/storage';
-import { STUDIO_STORAGE_KEY } from '@/lib/studio-storage';
-import { createDefaultSettings } from '@/types/palette';
-import { ToastProvider } from '@/components/ui/toast';
+import { fireEvent, render, screen } from '@testing-library/react';
+import App from './App';
+import { mixPaint, mixLight, partsOf, weights } from './lib/paint';
+import { VIEWS, issues, tellApart } from './lib/looks';
+import { original, replacePalette, buildWall, sync } from './lib/wall';
+import { createDefaultStudioState } from './lib/studio-storage';
+import { fixAll } from './lib/fix';
+import { code, figma } from './lib/exports-extra';
+import { parseProject, serializeProject } from './lib/project-file';
+import { createDefaultSettings } from './types/palette';
+import { serializePalette } from './lib/palette-workflow';
+import { makeThemeSnapshot } from './lib/playground-theme';
 
-describe('App', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-  });
+const start = () => sync(replacePalette(createDefaultStudioState(), original, 'Ink'));
+const tap = (name: string) => fireEvent.click(screen.getAllByText(name)[0]!);
+const field = (name: string) => screen.getByLabelText(name);
+const change = (label: string, value: string) =>
+  fireEvent.change(field(label), { target: { value } });
+const key = (key: string) => fireEvent.keyDown(document.body, { key });
+beforeEach(() => {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
-  it('opens on a functional five-color palette composer', () => {
-    render(<App />);
-
-    expect(screen.getByRole('heading', { name: /palette composer/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /select palette color/i })).toHaveLength(5);
-    expect(screen.getByRole('button', { name: /5 colors/i })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-  });
-
-  it('switches tools and exercises gradient stop limits', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^gradient/i }));
-    expect(
-      await screen.findByRole('heading', { name: /gradient lab/i }, { timeout: 5_000 }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /select stop/i })).toHaveLength(3);
-
-    await user.click(screen.getByRole('button', { name: /^add stop$/i }));
-    expect(screen.getAllByRole('button', { name: /select stop/i })).toHaveLength(4);
-  });
-
-  it('persists the palette recipe across remounts', async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<App />);
-
-    await user.selectOptions(screen.getByLabelText(/harmony/i), 'triadic');
-    await user.click(screen.getByRole('button', { name: /6 colors/i }));
-
-    await waitFor(() => {
-      expect(window.localStorage.getItem(STUDIO_STORAGE_KEY)).toContain('"harmony":"triadic"');
-      expect(window.localStorage.getItem(STUDIO_STORAGE_KEY)).toContain('"count":6');
+it('checks all six views, keeps brand colors exact and verifies chart separation after repairs', () => {
+  const s = start(),
+    w = buildWall(s);
+  expect(VIEWS.map((v) => issues(w, v.id).length)).toEqual([0, 3, 4, 0, 0, 3]);
+  for (const series of Object.values(w.charts)) {
+    expect(series).toHaveLength(4);
+    for (const [i, c] of series.entries())
+      for (const other of series.slice(i + 1))
+        expect(tellApart(c.hex, other.hex)).toBeGreaterThanOrEqual(1);
+  }
+  for (const view of VIEWS) {
+    const fixed = fixAll(s, view.id);
+    expect(fixed.left).toBe(0);
+    expect(fixed.next.palette.colors).toEqual(original);
+    if (view.id === 'deuteranopia') {
+      expect(fixed.list).toHaveLength(3);
+      expect(fixed.max).toBe('11.3');
+    }
+  }
+});
+it('keeps paint and light distinct for the same recipe', () => {
+  const pair: [string, number][] = [
+    ['#FCD200', 1],
+    ['#0A3D91', 1],
+  ];
+  expect(mixPaint(pair)).toBe('#4C9E3B');
+  expect(mixLight(pair)).toBe('#B99F69');
+  expect(partsOf(weights(0.5, 0))).toEqual([1, 1, 0, 0]);
+});
+it('preserves existing CSS and exports five chart variables and normalized sRGB for each mode', () => {
+  const s = start(),
+    w = buildWall(s);
+  const css = serializePalette(original, 'Ink', 'css');
+  expect(code(s, w, 'Colors', 'CSS', 'hex')).toBe(css);
+  s.wall.p3 = true;
+  expect(code(s, w, 'Colors', 'CSS', 'hex')).toContain(css + '\n\n@media (color-gamut: p3)');
+  expect(code(s, w, 'Interface', 'shadcn/ui', 'hex')).toContain('--color-chart-5: var(--chart-5)');
+  for (const m of ['light', 'dark'] as const) {
+    const tokens = JSON.parse(figma(w, m));
+    expect(tokens.color.teal['700']).toEqual({
+      $type: 'color',
+      $value: {
+        colorSpace: 'srgb',
+        components: [29 / 255, 92 / 255, 92 / 255],
+        alpha: 1,
+        hex: '#1D5C5C',
+      },
     });
-
-    unmount();
-    render(<App />);
-
-    expect(screen.getByLabelText(/harmony/i)).toHaveValue('triadic');
-    expect(screen.getAllByRole('button', { name: /select palette color/i })).toHaveLength(6);
-  });
-
-  it('explains invalid HEX input and restores the last valid color', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    const seed = screen.getByLabelText(/^seed color$/i);
-    const original = seed.getAttribute('value');
-
-    await user.clear(seed);
-    await user.type(seed, '#NOPE');
-
-    expect(seed).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByRole('alert')).toHaveTextContent(/3 or 6 digit hex/i);
-
-    await user.tab();
-    expect(seed).toHaveValue(original);
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  });
-
-  // These tests mount the lazily loaded Scale Lab and drive the Base UI select,
-  // which can exceed the default 5s budget on a loaded machine.
-  it('preserves existing scale settings and preset workflow', async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^scale/i }));
-    await user.click(await screen.findByTestId('preset-select-trigger', {}, { timeout: 10_000 }));
-    await waitFor(() => {
-      expect(screen.getByRole('option', { name: /neon punk/i })).toBeInTheDocument();
-    });
-    await user.click(screen.getByRole('option', { name: /neon punk/i }));
-
-    await waitFor(() => {
-      expect(window.localStorage.getItem(STORAGE_KEYS.settings)).toContain('"preset":"neon"');
-    });
-
-    unmount();
-    render(<App />);
-    await user.click(screen.getByRole('button', { name: /^scale/i }));
-    expect(
-      await screen.findByTestId('preset-select-trigger', {}, { timeout: 10_000 }),
-    ).toHaveTextContent(/neon punk/i);
-  }, 15_000);
-
-  it('swaps a contrast pair without losing the exact colors', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^contrast/i }));
-    const foreground = await screen.findByLabelText(/^foreground$/i);
-    const background = screen.getByLabelText(/^background$/i);
-    const foregroundBefore = foreground.getAttribute('value');
-    const backgroundBefore = background.getAttribute('value');
-
-    await user.click(screen.getByRole('button', { name: /swap pair/i }));
-
-    expect(foreground).toHaveValue(backgroundBefore);
-    expect(background).toHaveValue(foregroundBefore);
-  });
-
-  it('copies the selected color as OKLCH', async () => {
-    const user = userEvent.setup();
-    const copySpy = vi.spyOn(clipboard, 'copyTextToClipboard').mockResolvedValue(true);
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /copy oklch/i }));
-
-    await waitFor(() => {
-      expect(copySpy).toHaveBeenCalledWith(expect.stringMatching(/^oklch\(/));
-    });
-  });
-
-  it('sends the selected palette color to the Contrast tool', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /select palette color 1/i }));
-    await user.click(screen.getByRole('button', { name: /test in contrast/i }));
-
-    const foreground = await screen.findByLabelText(/^foreground$/i);
-    expect(foreground).toHaveValue('#6D5DFC');
-  });
-
-  it('restores the previous scale settings through the reset undo action', async () => {
-    const user = userEvent.setup();
-    render(
-      <ToastProvider>
-        <App />
-      </ToastProvider>,
-    );
-
-    await user.click(screen.getByRole('button', { name: /^scale/i }));
-    const trigger = await screen.findByTestId('preset-select-trigger', {}, { timeout: 10_000 });
-    await user.click(trigger);
-    await user.click(await screen.findByRole('option', { name: /neon punk/i }));
-    await waitFor(() => {
-      expect(trigger).toHaveTextContent(/neon punk/i);
-    });
-
-    await user.click(screen.getByRole('button', { name: /reset scale settings/i }));
-    await waitFor(() => {
-      expect(trigger).toHaveTextContent(/prism spectrum/i);
-    });
-
-    await user.click(screen.getByRole('button', { name: 'Undo' }));
-    await waitFor(() => {
-      expect(trigger).toHaveTextContent(/neon punk/i);
-    });
-  }, 15_000);
-
-  it('restores a removed gradient stop through the undo action', async () => {
-    const user = userEvent.setup();
-    render(
-      <ToastProvider>
-        <App />
-      </ToastProvider>,
-    );
-
-    await user.click(screen.getByRole('button', { name: /^gradient/i }));
-    expect(
-      await screen.findByRole('heading', { name: /gradient lab/i }, { timeout: 5_000 }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /select stop/i })).toHaveLength(3);
-
-    await user.click(screen.getByRole('button', { name: /^remove$/i }));
-    await waitFor(() => {
-      expect(screen.getAllByRole('button', { name: /select stop/i })).toHaveLength(2);
-    });
-
-    await user.click(screen.getByRole('button', { name: 'Undo' }));
-    await waitFor(() => {
-      expect(screen.getAllByRole('button', { name: /select stop/i })).toHaveLength(3);
-    });
-  });
-
-  it('accepts a typed gradient angle and updates the output CSS', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^gradient/i }));
-    expect(
-      await screen.findByRole('heading', { name: /gradient lab/i }, { timeout: 5_000 }),
-    ).toBeInTheDocument();
-
-    const angleInput = screen.getByLabelText('Angle in degrees');
-    await user.clear(angleInput);
-    await user.type(angleInput, '45');
-    await user.keyboard('{Enter}');
-
-    const angleSlider = screen.getByRole('slider', { name: 'Angle' }) as HTMLInputElement;
-    expect(angleSlider.value).toBe('45');
-    expect(screen.getAllByText(/linear-gradient/i)[0]?.textContent).toContain('45deg');
-  });
-
-  it('accepts a typed mix amount and updates the mixed color', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^contrast/i }));
-    const amountInput = await screen.findByLabelText('Mix amount in percent');
-    await user.clear(amountInput);
-    await user.type(amountInput, '75');
-    await user.keyboard('{Enter}');
-
-    const amountSlider = screen.getByRole('slider', { name: 'Mix amount' }) as HTMLInputElement;
-    expect(amountSlider.value).toBe('75');
-    expect(screen.queryAllByText('#B66CAB')).toHaveLength(0);
-  });
-
-  it('switches tools with number shortcuts outside text fields', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.keyboard('{3}');
-    expect(await screen.findByRole('heading', { name: /scale lab/i })).toBeInTheDocument();
-
-    await user.keyboard('{1}');
-    expect(await screen.findByRole('heading', { name: /palette composer/i })).toBeInTheDocument();
-  });
-
-  it('ignores number keys typed inside a text field', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.type(screen.getByLabelText(/^seed color$/i), '12');
-
-    expect(screen.getByRole('heading', { name: /palette composer/i })).toBeInTheDocument();
-  });
-
-  it('marks large-text-only contrast ratios as partial instead of failing', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^contrast/i }));
-    const foreground = await screen.findByLabelText(/^foreground$/i);
-    const background = screen.getByLabelText(/^background$/i);
-
-    await user.clear(foreground);
-    await user.type(foreground, '#808080');
-    await user.clear(background);
-    await user.type(background, '#FFFFFF');
-    await user.keyboard('{Enter}');
-
-    const pill = screen.getAllByText(/:1$/)[0]!;
-    expect(pill).toHaveAttribute('data-partial');
-    expect(pill).not.toHaveAttribute('data-pass');
-  });
-
-  it('persists the chosen theme across remounts', async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /switch to light theme/i }));
-    await waitFor(() => expect(document.documentElement).not.toHaveClass('dark'));
-
-    unmount();
-    render(<App />);
-
-    expect(document.documentElement).not.toHaveClass('dark');
-    expect(screen.getByRole('button', { name: /switch to dark theme/i })).toBeInTheDocument();
-  });
-
-  it('keeps the seed HEX in the first zero-offset palette slot', () => {
-    render(<App />);
-    expect(
-      screen.getByRole('button', { name: /select palette color 1: #6D5DFC/i }),
-    ).toBeInTheDocument();
-  });
-
-  it('adds the selected palette color to the gradient', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /add to gradient/i }));
-    expect(await screen.findByRole('heading', { name: /gradient lab/i })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /select stop/i })).toHaveLength(4);
-  });
-
-  it('restores the previous palette through Generate undo', async () => {
-    const user = userEvent.setup();
-    render(
-      <ToastProvider>
-        <App />
-      </ToastProvider>,
-    );
-
-    const selected = screen.getByLabelText(/^color 1$/i);
-    await user.clear(selected);
-    await user.type(selected, '#FF0000');
-    await user.keyboard('{Enter}');
-    expect(
-      screen.getByRole('button', { name: /select palette color 1: #FF0000/i }),
-    ).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /^generate$/i }));
-    expect(
-      screen.getByRole('button', { name: /select palette color 1: #6D5DFC/i }),
-    ).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Undo' }));
-    expect(
-      screen.getByRole('button', { name: /select palette color 1: #FF0000/i }),
-    ).toBeInTheDocument();
-  });
-
-  it('keeps the chroma number field in sync with the slider', () => {
-    render(<App />);
-
-    const slider = screen.getByRole('slider', { name: 'Chroma' });
-    fireEvent.change(slider, { target: { value: '0.2' } });
-
-    expect(slider).toHaveValue('0.2');
-    expect(
-      screen.getByRole('textbox', { name: 'Chroma' }).getAttribute('value')?.replace(',', '.'),
-    ).toBe('0.2');
-  });
-
-  it('moves palette selection with arrow keys', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    screen.getByRole('button', { name: /select palette color 1/i }).focus();
-    await user.keyboard('{ArrowRight}');
-    expect(screen.getByRole('button', { name: /select palette color 2/i })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-  });
-
-  it('uses the mixed color as contrast foreground', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^contrast/i }));
-    await user.click(await screen.findByRole('button', { name: /use as foreground/i }));
-    expect(screen.getByLabelText(/^foreground$/i)).toHaveValue('#B66CAB');
-  });
-
-  it('previews perceptual gradient interpolation by default', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^gradient/i }));
-    expect(await screen.findByRole('heading', { name: /gradient lab/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Perceptual' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await user.click(screen.getByRole('button', { name: 'HEX fallback' }));
-    expect(screen.getByRole('button', { name: 'HEX fallback' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-  });
-
-  it('sends a Scale Lab swatch to Contrast with shift-click', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole('button', { name: /^scale/i }));
-    const swatch = await screen.findByRole(
-      'button',
-      { name: /copy flamingo step 1/i },
-      { timeout: 10_000 },
-    );
-    fireEvent.click(swatch, { shiftKey: true });
-
-    expect(await screen.findByRole('heading', { name: /contrast \+ mix/i })).toBeInTheDocument();
-    const flamingo = generatePalettes(createDefaultSettings(), PRESETS).find(
-      (family) => family.id === 'flamingo',
-    );
-    expect(screen.getByLabelText(/^foreground$/i)).toHaveValue(flamingo?.steps[0]?.hex);
-  });
+    expect(tokens.role.primary.$value.hex).toBe(w.themes[m].primary);
+  }
+  expect(code(s, w, 'Charts', 'JSON', 'hex')).toContain(w.charts.dark[0]!.hex);
+  expect(code(s, w, 'All tones', 'Tailwind 4', 'oklch')).toContain('--color-teal-700: oklch(');
+  expect(JSON.parse(code(s, w, 'All tones', 'JSON', 'hex')).red[500]).toBe(original[0]);
+});
+it('restores a snapshot, repairs and references in a workspace backup', () => {
+  const studio = fixAll(start(), 'deuteranopia').next;
+  studio.wall.art['poster.2'] = [2, 700];
+  studio.playground.snapshots = [
+    {
+      ...makeThemeSnapshot(studio.playground, 'First'),
+      palette: studio.palette,
+      wall: studio.wall,
+    },
+  ];
+  const doc = { studio, settings: createDefaultSettings(), customPresets: {} };
+  expect(parseProject(serializeProject(doc))).toEqual(doc);
+});
+it('moves between tones by keyboard, filters readable text and assigns a primary', () => {
+  render(<App />);
+  const c = screen.getByLabelText(/^teal 600/);
+  fireEvent.keyDown(c, { key: 'ArrowRight' });
+  expect(document.activeElement).toHaveAttribute('aria-label', 'teal 700, #1D5C5C');
+  fireEvent.click(document.activeElement!);
+  expect(screen.getByText(/13 tones read/)).toBeInTheDocument();
+  tap('Done');
+  tap('Serve lunch');
+  expect(screen.getByText(/20 tones work/)).toBeInTheDocument();
+  expect(screen.getByText('In use')).toBeInTheDocument();
+  fireEvent.click(screen.getByLabelText(/^teal 700/));
+  tap('Interface');
+  expect(document.querySelector('.cd')).toHaveTextContent('--color-primary: #1D5C5C');
+});
+it('keeps the first color while changing a recipe and persists the controls on reload', () => {
+  const app = render(<App />);
+  tap('How');
+  change('Harmony', 'triadic');
+  change('Color count', '6');
+  change('Chroma', '0.2');
+  expect(screen.getByText('#E0452C')).toBeInTheDocument();
+  expect(document.querySelectorAll('.row')).toHaveLength(7);
+  app.unmount();
+  render(<App />);
+  tap('How');
+  expect(field('Harmony')).toHaveValue('triadic');
+  expect(field('Chroma')).toHaveValue('0.2');
+  tap('Done');
+  tap('Tune all');
+  change('Saturation', '0.5');
+  expect(screen.queryAllByTitle('Your color, exact')).toHaveLength(0);
+  tap('Back to exact');
+  expect(screen.getAllByTitle('Your color, exact')).toHaveLength(6);
+});
+it('uses shortcuts outside inputs and keeps stops reversible, bounded and editable', () => {
+  render(<App />);
+  fireEvent.keyDown(field('Name of this set'), { key: '2' });
+  expect(screen.queryByText('Add stop')).toBeNull();
+  key('2');
+  tap('Use palette');
+  change('Angle', '203');
+  expect(document.querySelector('.cd')).toHaveTextContent('203deg in oklab');
+  change('Interpolation', 'oklch');
+  tap('Reverse');
+  tap('Space evenly');
+  tap('HEX fallback');
+  expect(document.querySelector('.cd')).not.toHaveTextContent('in oklch');
+  for (let i = 0; i < 5; i++) {
+    tap('Add stop');
+    key('Escape');
+  }
+  expect(screen.getByText('Add stop')).toBeDisabled();
+  const q = screen.getByLabelText(/^Stop 1,/);
+  fireEvent.keyDown(q, { key: 'ArrowRight' });
+  fireEvent.click(q);
+  tap('Remove stop');
+  expect(screen.getByText('Add stop')).toBeEnabled();
+  fireEvent.click(field('Undo'));
+  expect(screen.getByText('Add stop')).toBeDisabled();
+  tap('Clear');
+  expect(document.querySelector('.go')).toBeDisabled();
+  key('1');
+  tap('red');
+  tap('Add to gradient');
+  expect(screen.getByLabelText(/^Stop 1, #E0452C/)).toBeInTheDocument();
+});
+it('routes a scale swatch into Contrast, swaps exact colors and uses the mixed foreground', () => {
+  render(<App />);
+  key('3');
+  change('Hue rotation', '25');
+  expect(field('Hue rotation')).toHaveValue('25');
+  tap('Reset all');
+  expect(field('Hue rotation')).toHaveValue('0');
+  fireEvent.click(field('Undo'));
+  key('3');
+  expect(field('Hue rotation')).toHaveValue('25');
+  tap('Preview');
+  tap('Grid');
+  const sample = document.querySelectorAll('.family button')[1]!;
+  fireEvent.click(sample, { shiftKey: true });
+  const hex = (field('Foreground') as HTMLInputElement).value;
+  tap('Swap');
+  expect(field('Background')).toHaveValue(hex);
+  tap('Mixer');
+  change('Mix amount', '25');
+  change('Mix in', 'oklab');
+  expect(field('Amount')).toHaveValue('25');
+  const mixed = document.querySelector('.scale-demo')!.textContent;
+  tap('Use as foreground');
+  expect(field('Foreground')).toHaveValue(mixed);
+  change('Foreground', '#888888');
+  fireEvent.blur(field('Foreground'));
+  change('Background', '#FFFFFF');
+  fireEvent.blur(field('Background'));
+  expect(screen.getByText(/Large text only/)).toBeInTheDocument();
+  tap('Repair to 4.5:1');
+  expect(field('Foreground')).not.toHaveValue('#888888');
 });

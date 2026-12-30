@@ -1,10 +1,13 @@
+import { useWords } from '@/Language';
 import { useRef, useState } from 'react';
-import { IconUpload } from '@tabler/icons-react';
+import { IconUpload } from '@/components/Icons';
 import { StudioDialog } from '@/components/studio/StudioDialog';
 import { PaletteStrip } from '@/components/studio/PaletteStrip';
 import { MAX_PROJECT_BYTES, parseProject, type StudioDocument } from '@/lib/project-file';
 
 export function RestoreWorkspace({ onRestore }: { onRestore: (document: StudioDocument) => void }) {
+  const { term, word } = useWords();
+
   const input = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [candidate, setCandidate] = useState<StudioDocument | null>(null);
@@ -14,20 +17,22 @@ export function RestoreWorkspace({ onRestore }: { onRestore: (document: StudioDo
     <>
       <button type="button" className="studio-button" onClick={() => setOpen(true)}>
         <IconUpload />
-        Restore workspace
+        {word('Restore workspace')}
       </button>
       <StudioDialog
         open={open}
         onOpenChange={setOpen}
-        title="Restore a workspace"
-        description="Bring back a full backup: palette, gradient, scales, playground, settings, and library."
+        title={word('Restore a workspace')}
+        description={word(
+          'Bring back a full backup: palette, gradient, scales, playground, settings, and library.',
+        )}
       >
         <input
           ref={input}
           type="file"
           accept=".json"
           className="sr-only"
-          aria-label="Workspace backup file"
+          aria-label={word('Workspace backup file')}
           onChange={async (event) => {
             const file = event.target.files?.[0];
             event.target.value = '';
@@ -53,11 +58,11 @@ export function RestoreWorkspace({ onRestore }: { onRestore: (document: StudioDo
           onClick={() => input.current?.click()}
         >
           <IconUpload />
-          {reading ? 'Reading backup…' : 'Choose backup file'}
+          {reading ? word('Reading backup…') : word('Choose backup file')}
         </button>
         {error && (
           <p className="studio-field-error" role="alert">
-            {error}
+            {term(error)}
           </p>
         )}
         {candidate && (
@@ -65,19 +70,20 @@ export function RestoreWorkspace({ onRestore }: { onRestore: (document: StudioDo
             <PaletteStrip colors={candidate.studio.palette.colors} />
             <strong>{candidate.studio.name}</strong>
             <p>
-              {candidate.studio.library.length} saved palettes ·{' '}
-              {candidate.studio.gradient.stops.length} gradient stops ·{' '}
-              {Object.keys(candidate.customPresets).length} custom scale presets
+              {candidate.studio.library.length} {word('saved palettes ·')}{' '}
+              {candidate.studio.gradient.stops.length} {word('gradient stops ·')}{' '}
+              {Object.keys(candidate.customPresets).length} {word('custom scale presets')}
             </p>
           </div>
         )}
         <p className="studio-caption">
-          Restoring replaces your current workspace and library. You can undo the restore while this
-          tab stays open. To add palettes to your library, use Import colors.
+          {word(
+            'Restoring replaces your current workspace and library. You can undo the restore while this tab stays open. To add palettes to your library, use Import colors.',
+          )}
         </p>
         <div className="studio-dialog-actions">
           <button type="button" className="studio-button" onClick={() => setOpen(false)}>
-            Cancel
+            {word('Cancel')}
           </button>
           <button
             type="button"
@@ -91,7 +97,7 @@ export function RestoreWorkspace({ onRestore }: { onRestore: (document: StudioDo
               }
             }}
           >
-            Restore this workspace
+            {word('Restore this workspace')}
           </button>
         </div>
       </StudioDialog>

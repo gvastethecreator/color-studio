@@ -7,7 +7,6 @@
       "command": "pnpm",
       "args": ["run", "dev"],
       "isBackground": true,
-      "group": "build",
       "problemMatcher": []
     },
     {
@@ -27,6 +26,13 @@
       "command": "pnpm",
       "args": ["run", "check"],
       "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Format",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "fmt"],
       "problemMatcher": []
     },
     {
