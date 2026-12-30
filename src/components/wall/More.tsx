@@ -14,7 +14,7 @@ import {
 } from '@/lib/playground-theme';
 import type { GradientInterpolation } from '@/types/studio';
 import { Sheet } from './Sheet';
-import { ColorInput, Range } from './Controls';
+import { Amount, ColorInput, Range } from './Controls';
 import { Stop } from './GradientPane';
 export function More() {
   const { term, word, es } = useWords();
@@ -261,18 +261,14 @@ export function More() {
                     }, 'mix')
                   }
                 />
-                <input
-                  type="number"
-                  aria-label={word('Mix amount')}
-                  min="0"
-                  max="100"
+                <Amount
+                  label={word('Mix amount')}
                   value={m.amount}
-                  onChange={(e) => {
-                    const v = Math.max(0, Math.min(100, +e.target.value));
+                  change={(v) =>
                     edit((d) => {
                       d.mixer.amount = v;
-                    }, 'mix');
-                  }}
+                    }, 'mix')
+                  }
                 />
               </>
             )}

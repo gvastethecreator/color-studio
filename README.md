@@ -110,3 +110,5 @@ VS Code exposes the same common commands in `.vscode/tasks.json`.
 </p>
 
 Support continued development through [GitHub Sponsors](https://github.com/sponsors/gvastethecreator) or [Ko-fi](https://ko-fi.com/gvaste).
+
+Built with [the-kit by GVASTE](https://github.com/gvastethecreator/the-kit)

@@ -1,3 +1,4 @@
+import { NumberField } from '@/kit/components/ui/number-field';
 import { useWords } from '@/Language';
 import { useState, type CSSProperties } from 'react';
 import { parseColorInput } from '@/lib/color-input';
@@ -57,6 +58,30 @@ export function Range({
         onChange={(e) => change(+e.target.value)}
       />
     </label>
+  );
+}
+export function Amount({
+  label,
+  value,
+  max = 100,
+  change,
+}: {
+  label: string;
+  value: number;
+  max?: number;
+  change: (value: number) => void;
+}) {
+  const { es } = useWords();
+  return (
+    <NumberField
+      aria-label={label}
+      min={0}
+      max={max}
+      value={value}
+      increaseLabel={es ? 'Aumentar' : 'Increase'}
+      decreaseLabel={es ? 'Disminuir' : 'Decrease'}
+      onValueChange={change}
+    />
   );
 }
 export function ColorInput({

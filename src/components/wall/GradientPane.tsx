@@ -9,7 +9,7 @@ import {
 } from '@/lib/gradient';
 import { mixHexColors } from '@/lib/studio-color';
 import type { GradientInterpolation, GradientType } from '@/types/studio';
-import { vars, ColorInput } from './Controls';
+import { Amount, vars, ColorInput } from './Controls';
 export function GradientPane() {
   const { word, es } = useWords();
 
@@ -104,18 +104,15 @@ export function GradientPane() {
           <>
             {' '}
             {word('at')}{' '}
-            <input
-              aria-label={word('Angle')}
-              type="number"
-              min="0"
-              max="360"
+            <Amount
+              label={word('Angle')}
+              max={360}
               value={g.angle}
-              onChange={(e) => {
-                const v = Math.min(360, Math.max(0, +e.target.value));
+              change={(v) =>
                 edit((d) => {
                   d.gradient.angle = v;
-                }, 'angle');
-              }}
+                }, 'angle')
+              }
             />
             °
           </>
@@ -270,14 +267,7 @@ export function Stop() {
           max={100}
           onChange={(e) => move(+e.target.value)}
         />
-        <input
-          type="number"
-          aria-label={word('Stop position in percent')}
-          min="0"
-          max="100"
-          value={q.position}
-          onChange={(e) => move(+e.target.value)}
-        />
+        <Amount label={word('Stop position in percent')} value={q.position} change={move} />
       </div>
       <button
         className="ln"

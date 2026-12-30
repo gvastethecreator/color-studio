@@ -106,7 +106,7 @@ export default defineConfig({
     semi: true,
     singleQuote: true,
     experimentalSortPackageJson: true,
-    ignorePatterns: ['.agents/**', '.local/**', '**/*.md'],
+    ignorePatterns: ['.agents/**', '.local/**', '**/*.md', 'src/kit/**', '.scratch/**'],
   },
   run: {
     cache: {

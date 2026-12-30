@@ -1,0 +1,105 @@
+[data-slot="number-field"] {
+  display: grid;
+  gap: var(--field-gap);
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+[data-slot="number-field-label"] {
+  justify-self: start;
+  color: var(--muted);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+[data-slot="number-field-control"] {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height-sm);
+  border-radius: var(--radius-control);
+  background: var(--well);
+  transition: background-color var(--motion-fast);
+}
+[data-slot="number-field-control"]:hover {
+  background: var(--tint);
+}
+[data-slot="number-field-control"]:focus-within {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+}
+[data-slot="number-field-control"] input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0 0 0 10px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="number-field-unit"] {
+  padding-inline: 6px;
+  color: var(--muted);
+  pointer-events: none;
+}
+[data-slot="number-field-steps"] {
+  display: grid;
+  align-self: stretch;
+  flex: none;
+  width: 24px;
+}
+[data-slot="number-field-steps"] button {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+[data-slot="number-field-steps"] button::before {
+  content: "";
+  width: 7px;
+  height: 4px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+[data-slot="number-field-steps"] button[data-way="up"] {
+  align-items: end;
+  padding-bottom: 4px;
+}
+[data-slot="number-field-steps"] button[data-way="down"] {
+  align-items: start;
+  padding-top: 4px;
+}
+[data-slot="number-field-steps"] button[data-way="down"]::before {
+  rotate: 180deg;
+}
+[data-slot="number-field-steps"] button:hover:not(:disabled) {
+  color: var(--ink);
+}
+[data-slot="number-field-steps"] button:disabled {
+  opacity: 0.35;
+}
+[data-slot="number-field"][data-disabled] {
+  opacity: var(--disabled-opacity);
+}
+[data-slot="number-field"][data-disabled] [data-slot="number-field-label"] {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  [data-slot="number-field-control"] {
+    border: 1px solid;
+  }
+}
+@media (pointer: coarse) {
+  [data-slot="number-field-control"] {
+    min-height: var(--control-height);
+    font-size: 1rem;
+  }
+  [data-slot="number-field-steps"] {
+    width: 40px;
+  }
+}

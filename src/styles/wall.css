@@ -531,15 +531,11 @@ kbd {
   letter-spacing: -0.03em;
   color: var(--dim);
 }
-.se select,
-.se input {
+.se select {
   color: var(--ink);
   border-bottom: 2px solid var(--dim);
   height: 40px;
   font-weight: 550;
-}
-.se input {
-  width: 3ch;
 }
 .trk {
   height: 22px;
@@ -2179,12 +2175,38 @@ kbd {
 .ac small {
   color: var(--dim);
 }
-.gr .se input {
-  appearance: textfield;
-  width: 3.3ch;
+#app [data-slot='number-field'] {
+  --muted: var(--dim);
+  --well: var(--line);
+  --tint: var(--line);
+  --signal: var(--ink);
+  --control-height-sm: 34px;
+  --control-height: 44px;
+  display: inline-grid;
+  vertical-align: middle;
+  font-size: inherit;
+  width: calc(3.6ch + 40px);
 }
-.gr .se input::-webkit-inner-spin-button {
-  appearance: none;
+#app [data-slot='number-field-control'] {
+  font-size: inherit;
+}
+#app .se [data-slot='number-field'] {
+  margin-inline-end: 4px;
+}
+.sheet .ac label:has(+ [data-slot='number-field']) .measurement {
+  display: none;
+}
+#app [data-slot='number-field-control'] input {
+  border: 0;
+  outline: none;
+}
+#app [data-slot='number-field-steps'] button {
+  min-height: 0;
+}
+@media (pointer: coarse) {
+  #app [data-slot='number-field'] {
+    width: calc(3.6ch + 56px);
+  }
 }
 .ph canvas {
   width: 100%;
