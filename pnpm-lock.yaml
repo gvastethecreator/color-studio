@@ -256,8 +256,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       trayserve:
-        specifier: 0.1.4
-        version: 0.1.4
+        specifier: 0.1.5
+        version: 0.1.5
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -1713,14 +1713,14 @@ packages:
     resolution: {integrity: sha512-BcDSDW+SIGWVOns1Zm6Yg91q9AEj7eaID0QDY9oIqJD1A8dscNwMcl9Sms2DeuWCNov1X0/oXanHGYQBSLwZsg==}
     engines: {node: ^22.14.0 || >=24.0.0}
 
+  trayserve@0.1.5:
+    resolution: {integrity: sha512-JKIgMGrv4A7SAGGvWWVKBWPQ5dTHnvAl+KJJwgkx04VhRXm43cnyS7jxRK5o1cQlL7mfAu1V8WGjnrQJS2XaUQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   tsrs@7.1.0:
     resolution: {integrity: sha512-6jCusprYTL125HEU/mbIkbNgGSz7WUCS5Hc6hWdRMffyNhJLOp/C0g83wl6To6woL+zIc7PKpHbMWSkQU+1DFA==}
     engines: {node: '>=16.20.0'}
-    hasBin: true
-
-  trayserve@0.1.4:
-    resolution: {integrity: sha512-89cx5KVvADuSyRPGv64xnYc46XjPIO082idpfQiBLfCm7QWEZKM2BUfsASEBNRggHat1qf62ZuYjWY3aN/VLWg==}
-    engines: {node: '>=18'}
     hasBin: true
 
   typescript@7.1.2:
@@ -2875,6 +2875,8 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
+  trayserve@0.1.5: {}
+
   tsrs@7.1.0:
     optionalDependencies:
       '@tsrs/darwin-arm64': 7.1.0
@@ -2885,8 +2887,6 @@ snapshots:
       '@tsrs/linux-x64-musl': 7.1.0
       '@tsrs/win32-arm64': 7.1.0
       '@tsrs/win32-x64': 7.1.0
-
-  trayserve@0.1.4: {}
 
   typescript@7.1.2:
     optionalDependencies:

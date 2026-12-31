@@ -38,7 +38,7 @@
     "@vitest/coverage-istanbul": "catalog:",
     "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.5",
-    "trayserve": "0.1.4",
+    "trayserve": "0.1.5",
     "typescript": "^7.1.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
