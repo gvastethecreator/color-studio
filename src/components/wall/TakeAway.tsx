@@ -1,4 +1,4 @@
-import { useWords, englishTemplate } from '@/Language';
+import { useWords, Language, englishTemplate } from '@/Language';
 import { useLayoutEffect, useState } from 'react';
 import { useWall, type Output } from '@/hooks/use-wall';
 import { code, formats, figma } from '@/lib/exports-extra';
@@ -103,6 +103,7 @@ export function TakeAway() {
   return (
     <>
       <footer>
+        <Language />
         <div className="fm">
           <div>
             {(Object.keys(formats) as Output[])

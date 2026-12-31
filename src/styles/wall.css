@@ -2470,12 +2470,12 @@ kbd {
   outline: 2px solid currentColor;
 }
 
-#app > header .site-language {
+#app footer .site-language {
   flex: none;
   gap: 0;
   margin: 0;
 }
-#app > header .site-language a {
+#app footer .site-language a {
   min-width: 30px;
 }
 @media (max-width: 1500px) {

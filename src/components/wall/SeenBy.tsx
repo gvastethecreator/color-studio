@@ -1,4 +1,4 @@
-import { useWords, Language } from '@/Language';
+import { useWords } from '@/Language';
 import { useWall } from '@/hooks/use-wall';
 import { VIEWS } from '@/lib/looks';
 import { BrandLogo } from '../BrandLogo';
@@ -27,7 +27,6 @@ export function SeenBy() {
   return (
     <header>
       <BrandLogo />
-      <Language />
       <button className="tb" onClick={() => show(panel === 'Open' ? null : 'Open')}>
         {word('Open')}
       </button>
