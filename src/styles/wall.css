@@ -2178,7 +2178,13 @@ kbd {
 #app [data-slot='number-field'] {
   --muted: var(--dim);
   --well: var(--line);
-  --tint: var(--line);
+  --well-hover: var(--line);
+  --raised: color-mix(in oklab, var(--ink) 14%, var(--line));
+  --accent: var(--ink);
+  --sunk-shadow: none;
+  --motion-fast: 120ms;
+  --motion-duration: 200ms;
+  --motion-press-duration: 60ms;
   --signal: var(--ink);
   --control-height-sm: 34px;
   --control-height: 44px;
@@ -2199,6 +2205,8 @@ kbd {
 #app [data-slot='number-field-control'] input {
   border: 0;
   outline: none;
+  font-family: inherit;
+  font-size: inherit;
 }
 #app [data-slot='number-field-steps'] button {
   min-height: 0;

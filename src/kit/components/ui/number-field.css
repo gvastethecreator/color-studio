@@ -1,54 +1,109 @@
 [data-slot="number-field"] {
   display: grid;
   gap: var(--field-gap);
-  font-size: 0.875rem;
   color: var(--ink);
+  font-size: 0.875rem;
 }
 [data-slot="number-field-label"] {
+  display: inline-flex;
+  align-items: center;
   justify-self: start;
-  color: var(--muted);
+  gap: 5px;
+  color: var(--label, var(--ink));
+  font-weight: var(--label-weight, 550);
   cursor: ew-resize;
   touch-action: none;
   user-select: none;
 }
+/* Two arrows, to tell that the name can be dragged. */
+[data-slot="number-field-label"]::after {
+  content: "";
+  width: 11px;
+  height: 7px;
+  background: currentColor;
+  clip-path: polygon(0 50%, 36% 0, 36% 100%, 0 50%, 100% 50%, 64% 0, 64% 100%, 100% 50%);
+  opacity: 0;
+  transition: opacity var(--motion-fast);
+}
+[data-slot="number-field"][data-moving] [data-slot="number-field-label"]::after {
+  opacity: 0.8;
+}
 [data-slot="number-field-control"] {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: var(--control-height-sm);
+  overflow: hidden;
   border-radius: var(--radius-control);
   background: var(--well);
+  box-shadow: var(--sunk-shadow);
+  cursor: text;
   transition: background-color var(--motion-fast);
 }
-[data-slot="number-field-control"]:hover {
-  background: var(--tint);
+[data-slot="number-field-control"]:focus-within,
+[data-slot="number-field"][data-moving] [data-slot="number-field-control"] {
+  background: var(--well-hover);
 }
 [data-slot="number-field-control"]:focus-within {
   outline: 2px solid var(--signal);
   outline-offset: 1px;
 }
+/* How far it is from its ends, while it moves. */
+[data-slot="number-field-control"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: calc(var(--part, 0) * 100%);
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--motion-duration);
+  pointer-events: none;
+}
+[data-slot="number-field"][data-moving] [data-slot="number-field-control"]::after {
+  opacity: 1;
+}
 [data-slot="number-field-control"] input {
   flex: 1;
+  align-self: stretch;
   width: 100%;
   min-width: 0;
-  align-self: stretch;
   padding: 0 0 0 10px;
   border: 0;
   outline: 0;
   background: transparent;
   color: inherit;
   font: inherit;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9286em;
   font-variant-numeric: tabular-nums;
 }
 [data-slot="number-field-unit"] {
-  padding-inline: 6px;
+  padding-inline: 4px 6px;
   color: var(--muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9286em;
   pointer-events: none;
+}
+/* The unit goes right after the number, not at the other end. */
+@supports (field-sizing: content) {
+  [data-slot="number-field-control"] input:has(+ [data-slot="number-field-unit"]) {
+    field-sizing: content;
+    flex: 0 1 auto;
+    width: auto;
+  }
+  [data-slot="number-field-unit"] {
+    flex: 1;
+  }
 }
 [data-slot="number-field-steps"] {
   display: grid;
-  align-self: stretch;
   flex: none;
+  align-self: stretch;
+  gap: 1px;
   width: 24px;
+  padding: 3px 3px 3px 0;
 }
 [data-slot="number-field-steps"] button {
   display: grid;
@@ -56,29 +111,39 @@
   min-height: 0;
   padding: 0;
   border: 0;
+  border-radius: 3px;
   background: transparent;
   color: var(--muted);
-}
-[data-slot="number-field-steps"] button::before {
-  content: "";
-  width: 7px;
-  height: 4px;
-  background: currentColor;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  touch-action: manipulation;
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
 }
 [data-slot="number-field-steps"] button[data-way="up"] {
-  align-items: end;
-  padding-bottom: 4px;
+  border-start-end-radius: 6px;
 }
 [data-slot="number-field-steps"] button[data-way="down"] {
-  align-items: start;
-  padding-top: 4px;
+  border-end-end-radius: 6px;
 }
-[data-slot="number-field-steps"] button[data-way="down"]::before {
-  rotate: 180deg;
+[data-slot="number-field-steps"] svg {
+  width: 9px;
+  height: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--motion-press-duration);
 }
-[data-slot="number-field-steps"] button:hover:not(:disabled) {
+[data-slot="number-field-steps"] button:active:not(:disabled) {
+  background: var(--raised);
   color: var(--ink);
+}
+[data-slot="number-field-steps"] button[data-way="up"]:active:not(:disabled) svg {
+  translate: 0 -1px;
+}
+[data-slot="number-field-steps"] button[data-way="down"]:active:not(:disabled) svg {
+  translate: 0 1px;
 }
 [data-slot="number-field-steps"] button:disabled {
   opacity: 0.35;
@@ -86,8 +151,21 @@
 [data-slot="number-field"][data-disabled] {
   opacity: var(--disabled-opacity);
 }
-[data-slot="number-field"][data-disabled] [data-slot="number-field-label"] {
+[data-slot="number-field"][data-disabled]
+  :is([data-slot="number-field-label"], [data-slot="number-field-control"]) {
   cursor: not-allowed;
+}
+@media (hover: hover) {
+  [data-slot="number-field"]:not([data-disabled]) [data-slot="number-field-label"]:hover::after {
+    opacity: 0.8;
+  }
+  [data-slot="number-field"]:not([data-disabled]) [data-slot="number-field-control"]:hover {
+    background: var(--well-hover);
+  }
+  [data-slot="number-field-steps"] button:hover:not(:disabled) {
+    background: var(--raised);
+    color: var(--ink);
+  }
 }
 @media (forced-colors: active) {
   [data-slot="number-field-control"] {
@@ -95,11 +173,17 @@
   }
 }
 @media (pointer: coarse) {
+  [data-slot="number-field-label"]::after {
+    opacity: 0.5;
+  }
   [data-slot="number-field-control"] {
-    min-height: var(--control-height);
+    /* Each arrow is as high as a finger needs. */
+    min-height: max(var(--control-height), 48px);
     font-size: 1rem;
   }
   [data-slot="number-field-steps"] {
+    gap: 0;
     width: 40px;
+    padding: 0;
   }
 }
